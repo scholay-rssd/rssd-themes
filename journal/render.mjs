@@ -1,7 +1,7 @@
 import {sectionRssFeeds} from '../../engine/section-rss.mjs';
 import {renderRssFeed} from '../../engine/rss-feed.mjs';
 import {pageMetadata,listingDescription,articleBodyHeadings} from '../../engine/page-metadata.mjs';
-import {clarityScript,verificationFiles} from '../../engine/site-services.mjs';
+import {verificationFiles} from '../../engine/site-services.mjs';
 import {imageSizeMap,publicationAssetBytes} from '../../engine/publication-assets.mjs';
 import {readImageSize} from '../../engine/image-size.mjs';
 import {createSeoState,sitemapXml,splitSitemap} from '../../../scripts/seo-state.mjs';
@@ -75,7 +75,7 @@ export async function renderJournal({job,target,site,source,previousRoot,now,con
       ...(path==='/'?[]:[{'@type':'BreadcrumbList',itemListElement:[{name:site.name,url:site.origin+'/'},...(record?[{name:column(record)||journalLabel,url:site.origin+(content.collections.find(c=>c.id===record.collectionId)?.route||'/archive/')}]:[]),{name:title,url}].map((item,i)=>({'@type':'ListItem',position:i+1,name:item.name,item:item.url}))}])
     ]};
     const json=JSON.stringify(schema).replace(/</g,'\\u003c');
-    return `<meta name="robots" content="${esc(metadata.robots||'index,follow,max-image-preview:large')}"><meta property="og:type" content="${record?'article':'website'}"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary"><script type="application/ld+json">${json}</script>${clarityScript(site)}`;
+    return `<meta name="robots" content="${esc(metadata.robots||'index,follow,max-image-preview:large')}"><meta property="og:type" content="${record?'article':'website'}"><meta property="og:site_name" content="${esc(site.name)}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(url)}"><meta name="twitter:card" content="summary"><script type="application/ld+json">${json}</script>`;
   };
   const shell=(title,path,body,description,styles=[])=>{
     if(path==='/'){title=blog.searchTitle||title;description=description||blog.description;}

@@ -10,7 +10,7 @@ Scholay 产品经理「学术海」的个人主页与项目档案。使用 Next.
 - 当前方案目录收录 **299 个方案包**，其中 **219 个通过 Mac 主机验证**、**152 个提供本站 ZIP 下载**。导入与许可边界、排除项及更新方法见 [输入方案维护说明](docs/input-schemes.md)。
 - 十个公开平台入口，以及个人定位与标语；顶部按钮连接 Today、Scholay、PM 和 GitHub。
 - 首页 `/#keyboard` 展示本机 Blender 分体键盘模型，支持点击键帽、下压回弹、旋转、俯视、按键演示和聚焦后的实体键盘联动。3D 资源滚动到附近后才加载，无 WebGL 时保留预览图。
-- 响应式布局、Open Graph、canonical、hreflang、sitemap、robots.txt，以及 Microsoft Clarity。
+- 响应式布局、Open Graph、canonical、hreflang、sitemap 与 robots.txt。
 - `content/posts` 与 Pages CMS 配置暂保留；仅 `published: true` 的文章参与生成。现有演示稿未发布，文章路由待真实内容启用时恢复。
 
 视觉布局与内容节奏参考 [Takuya Matsuyama 的主页](https://www.craftz.dog/) 和 [Craftzdog 开源项目](https://github.com/craftzdog/craftzdog-homepage)，页面组件与样式在本站实现。首屏使用本机 Scholay 3D 犀牛的渲染图与 2D 犀牛素材；工作台使用 D01 分体键盘的 GLB 模型，RIMES 项目页另用项目图标与原生模拟器截图。素材来源、帽子模型的 CC BY 3.0 署名与第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
