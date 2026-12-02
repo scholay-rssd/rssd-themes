@@ -227,7 +227,7 @@ body{color:var(--scene-ink,var(--ink))}
 .closing-friends img{width:53%;height:auto;object-fit:contain;pointer-events:none}
 .closing-friends img:last-child{width:47%;transform:none}
 footer strong{font:900 1.3rem system-ui,'PingFang SC','Microsoft YaHei',sans-serif}
-footer .site-family{display:flex;flex:1 0 100%;justify-content:flex-end;gap:8px;margin:14px 0 0}
+footer .site-family{display:flex;flex-wrap:wrap;min-width:0;flex:1 0 100%;justify-content:flex-end;gap:8px;margin:14px 0 0}
 footer .site-family a{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:#fff}
 footer .site-family img{width:18px;height:18px;object-fit:contain;display:block}
 @media(min-width:1550px){.hello-card{top:29%}.hero-portrait{right:3%;bottom:1%;width:48%}}

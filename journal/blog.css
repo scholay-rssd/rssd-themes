@@ -70,7 +70,7 @@ body[data-blog]{--paper:#fcfbf8;--ink:#292b28;--muted:#666b65;--line:#dedfd7;--s
 [data-blog] .column-links>a{background:var(--soft);border-radius:3px}
 @media(max-width:650px){[data-blog] .showcase-grid{grid-template-columns:1fr}}
 [data-blog] footer{margin-top:80px;padding-block:24px 30px;border-color:var(--line);font-size:11px;color:var(--muted);align-items:center;flex-wrap:wrap}
-[data-blog] .site-family{display:flex;flex:1 0 100%;justify-content:flex-end;align-items:center;gap:8px;margin:16px 0 0;padding:0}
+[data-blog] .site-family{display:flex;flex-wrap:wrap;min-width:0;flex:1 0 100%;justify-content:flex-end;align-items:center;gap:8px;margin:16px 0 0;padding:0}
 [data-blog] .site-family a{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:7px;background:light-dark(#fff,#eceee9)}
 [data-blog] .site-family img{width:18px;height:18px;object-fit:contain;display:block}
 .footer-links{display:flex;gap:20px;align-items:center}
