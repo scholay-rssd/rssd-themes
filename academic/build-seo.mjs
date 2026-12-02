@@ -3,7 +3,6 @@ import {renderRssFeed} from '../../engine/rss-feed.mjs';
 import {rssEntryTimes} from '../../engine/rss-entry-times.mjs';
 import {sectionRssFeeds} from '../../engine/section-rss.mjs';
 import {descriptionText,articleBodyHeadings,datedRecordTitle} from '../../engine/page-metadata.mjs';
-import {clarityScript} from '../../engine/site-services.mjs';
 import {DEFAULT_SITE} from '../../../scripts/site-config.mjs';
 import {fillNavigationSlot} from '../../engine/site-navigation.mjs';
 import {plainSummary} from '../../engine/content-feed.mjs';
@@ -91,7 +90,7 @@ function pageShell({title,description,route,body,schema,kind='website',lastmod,h
     '<meta property="og:title" content="'+html(title)+'"><meta property="og:description" content="'+html(description)+'"><meta property="og:url" content="'+html(canonical)+'"><meta property="og:image" content="'+siteOrigin+'/social-preview.png"><meta property="og:image:alt" content="'+html(SITE_NAME)+'：学术日历、学术史与学术开源">'+
     '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+html(title)+'"><meta name="twitter:description" content="'+html(description)+'"><meta name="twitter:image" content="'+siteOrigin+'/social-preview.png">'+
     (lastmod&&kind==='article'?'<meta property="article:modified_time" content="'+html(lastmod)+'">':'')+
-    clarityScript({id:'scholay-today',origin:siteOrigin})+'<script type="application/ld+json">'+json({'@context':'https://schema.org','@graph':graph})+'</script></head><body>'+header+body+'<footer class="seo-footer">'+
+    '<script type="application/ld+json">'+json({'@context':'https://schema.org','@graph':graph})+'</script></head><body>'+header+body+'<footer class="seo-footer">'+
     (lastmod?'<p>本页内容更新：<time datetime="'+html(lastmod)+'">'+html(new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',dateStyle:'medium',timeStyle:'short',hourCycle:'h23'}).format(new Date(lastmod)))+'（北京时间）</time></p>':'')+
     '<p>'+html(SITE_NAME)+' 以人工维护的固定快照呈现科研日程、学术史与开源研究项目；具体要求请以来源原文为准。</p><a href="/">返回首页</a> · <a href="/content-feed.xml">RSS 订阅</a>'+familyFooter(DEFAULT_SITE.id)+'</footer></body></html>';
 }
