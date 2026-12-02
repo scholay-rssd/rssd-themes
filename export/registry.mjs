@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 // Web export templates are independent of desktop note-card/WeChat templates.
 // Every entry owns a stable site + section + output identity.
 const designs={
- 'scholay-help':{paper:'#f4f7f5',ink:'#243b32',family:'sans',sections:{tutorials:['#28624d','guide'],demos:['#396781','technical'],archive:['#38624d','guide'],calendar:['#456e6b','ledger'],history:['#765c43','archive'],'open-source':['#4c6862','technical']}},
+ 'scholay-help':{paper:'#f4f7f5',ink:'#243b32',family:'sans',sections:{tutorials:['#28624d','guide'],demos:['#396781','technical'],methods:['#5a5a8c','technical'],updates:['#a0522d','guide'],archive:['#38624d','guide'],calendar:['#456e6b','ledger'],history:['#765c43','archive'],'open-source':['#4c6862','technical']}},
  'scholay-today':{paper:'#f8f5ed',ink:'#172b28',family:'serif',sections:{briefings:['#23634e','dispatch'],observations:['#6a473b','essay'],calendar:['#315d78','ledger'],history:['#79643e','archive'],resources:['#536938','guide'],'open-source':['#325f6c','technical'],collaboration:['#734d56','ledger'],courses:['#4c5276','guide']}},
  metho:{paper:'#f5f4ef',ink:'#203b3c',family:'sans',sections:{methods:['#35695f','guide'],statistics:['#365b82','ledger'],experiments:['#a55737','technical'],frontiers:['#60558a','dispatch']}},
  enter:{paper:'#f7f7f2',ink:'#283d37',family:'sans',sections:{forums:['#4e705b','dispatch'],software:['#3f7181','technical'],search:['#78723b','guide'],courses:['#645b84','ledger']}},
