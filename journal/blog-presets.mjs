@@ -9,6 +9,7 @@ export const BLOG_THEMES = Object.freeze({
   xmin: {name:'XMin',repository:'https://github.com/yihui/hugo-xmin'},
 });
 export const BLOG_SITES = Object.freeze({
+  'scholay-help': {theme:'papermod',feed:{all:'list',section:'list'},label:'Scholay 帮助中心',mark:'S',heading:'最新教程与演示',color:'#28624d',structures:['toc','neighbors']},
   xsime: {theme:'papermod',feed:{all:'mixed',section:'list',sections:{'input-skins':'waterfall'}},label:'INPUT & IDEAS',mark:'犀',heading:'输入之间',color:'#385b49',structures:['toc','neighbors']},
   piggytuck: {theme:'archie',feed:{all:'waterfall',section:'waterfall'},label:'DESIGN NOTEBOOK',mark:'猪',heading:'创作手记',color:'#3949ac',structures:['image-rows','wide-figures']},
   personal: {theme:'bear',feed:{all:'list',section:'list'},label:'A PERSONAL JOURNAL',mark:'海',heading:'最近写下的',color:'#376c68',structures:['post-meta','reading-progress','neighbors']},
