@@ -48,6 +48,9 @@
             box-shadow: 0 4px 12px rgba(197, 48, 48, 0.15);
         }
         .latest-entry.selected { background: linear-gradient(90deg, rgba(197,48,48,0.08), rgba(255,255,255,0)); border-left: 4px solid #c53030; }
+        .language-picker{position:relative;flex:none;}
+        .language-picker select{appearance:none;min-width:118px;height:34px;padding:0 31px 0 14px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;color:#1f1f1f;font-size:12px;font-weight:700;cursor:pointer;}
+        .language-picker::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid #b7791f;border-bottom:1.5px solid #b7791f;transform:rotate(45deg);pointer-events:none;}
     </style>
 </head>
 <body>
@@ -61,7 +64,10 @@
                         <p id="hero-subtitle" class="text-xs uppercase tracking-[0.45em] text-storeGray">emancipation and democratisation of knowledge</p>
                     </div>
                 </div>
+                <label class="language-picker"><span class="sr-only">Language</span><select id="language-select" aria-label="Language"><option value="en" selected>English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="fr">Français</option><option value="es">Español</option></select></label>
             </div>
+
+            <nav class="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold" aria-label="Navigation"><!-- site-navigation:start --><a href="/archive/portal/" data-i18n="portal">Mirror entry</a><a href="/archive/guides/" data-i18n="guides">Guides</a><a href="/archive/pages/" data-i18n="pages">Site pages</a><a href="/archive/notes/" data-i18n="notes">Site notes</a><a href="/archive/" data-i18n="articles">Articles</a><!-- site-navigation:end --></nav>
 
             <div class="flex flex-col gap-3">
                 <label id="search-label" for="search-input" class="text-sm font-semibold text-storeInk">Paste DOI / link</label>
@@ -87,16 +93,6 @@
             </div>
 
             <div class="flex flex-wrap gap-4 text-sm items-start">
-                <div class="flex flex-col gap-2">
-                    <div class="flex flex-wrap gap-2 items-center">
-                        <span class="uppercase text-xs tracking-[0.5em] text-storeGold">language</span>
-                        <button class="lang-btn" data-lang="en" aria-pressed="false"><span aria-hidden="true">🇺🇸</span><span>English</span></button>
-                        <button class="lang-btn" data-lang="zh" aria-pressed="false"><span aria-hidden="true">🇨🇳</span><span>简体中文</span></button>
-                        <button class="lang-btn" data-lang="ru" aria-pressed="false"><span aria-hidden="true">🇷🇺</span><span>Русский</span></button>
-                        <button class="lang-btn" data-lang="pt" aria-pressed="false"><span aria-hidden="true">🇵🇹</span><span>Português</span></button>
-                    </div>
-                    <p id="language-note" class="text-xs text-storeGray">English interface</p>
-                </div>
                 <div class="flex flex-wrap gap-2 items-center">
                     <span class="uppercase text-xs tracking-[0.5em] text-storeGold">mirrors</span>
                     <a href="https://sci-hub.store" target="_blank" rel="noopener" class="underline">sci-hub.store</a>
@@ -124,6 +120,18 @@
             </div>
         </section>
 
+        <section class="space-y-4" aria-labelledby="articles-heading">
+            <div class="flex items-center justify-between gap-3">
+                <h2 id="articles-heading" class="text-2xl font-semibold" data-i18n="articlesHeading">文章</h2>
+                <a href="/archive/" class="text-sm font-semibold text-storeRed" data-i18n="articlesAll">全部文章</a>
+            </div>
+            <div class="grid gap-4 md:grid-cols-3">
+                <a class="border border-slate-200 rounded-2xl p-5 bg-white" href="/news/open-with-a-doi/"><span class="text-xs uppercase tracking-[0.2em] text-storeGold" data-i18n="a1k">使用说明</span><strong class="block mt-2 text-lg" data-i18n="a1t">一个 DOI 怎样在镜像上打开</strong></a>
+                <a class="border border-slate-200 rounded-2xl p-5 bg-white" href="/news/which-pages/"><span class="text-xs uppercase tracking-[0.2em] text-storeGold" data-i18n="a2k">页面说明</span><strong class="block mt-2 text-lg" data-i18n="a2t">这个参考站上有哪些公开页面</strong></a>
+                <a class="border border-slate-200 rounded-2xl p-5 bg-white" href="/news/what-changed/"><span class="text-xs uppercase tracking-[0.2em] text-storeGold" data-i18n="a3k">站务记录</span><strong class="block mt-2 text-lg" data-i18n="a3t">本周入口页看得见的变化</strong></a>
+            </div>
+        </section>
+
         <section class="border-t border-b border-slate-200 py-10">
             <div class="max-w-4xl mx-auto space-y-4 text-lg font-serif">
                 <p class="text-5xl text-storeRed font-semibold">Sci-Hub</p>
@@ -147,7 +155,10 @@
                 placeholder: '10.1038/nphys1170 or https://doi.org/…',
                 heroTag: 'enter your reference',
                 heroSubtitle: 'emancipation and democratisation of knowledge',
-                latest: 'Latest reads'
+                latest: 'Latest reads',
+                portal: 'Mirror entry', guides: 'Guides', pages: 'Site pages', notes: 'Site notes', articles: 'Articles',
+                articlesHeading: 'Articles', articlesAll: 'All articles',
+                a1k: 'Guides', a1t: 'How a DOI opens on a mirror', a2k: 'Site pages', a2t: 'Which public pages this mirror keeps', a3k: 'Site notes', a3t: 'What changed on the entry this week'
             },
             zh: {
                 note: 'Chinese interface (beta)',
@@ -155,23 +166,43 @@
                 placeholder: '例如：10.1038/nphys1170 或 https://doi.org/…',
                 heroTag: '输入文献编号',
                 heroSubtitle: '知识自由共享',
-                latest: '最新检索'
+                latest: '最新检索',
+                portal: '镜像入口', guides: '使用说明', pages: '页面说明', notes: '站务记录', articles: '文章',
+                articlesHeading: '文章', articlesAll: '全部文章',
+                a1k: '使用说明', a1t: '一个 DOI 怎样在镜像上打开', a2k: '页面说明', a2t: '这个参考站上有哪些公开页面', a3k: '站务记录', a3t: '本周入口页看得见的变化'
             },
-            ru: {
-                note: 'Русский интерфейс',
-                searchLabel: 'Вставьте DOI / ссылку',
-                placeholder: '10.1038/nphys1170 или https://doi.org/…',
-                heroTag: 'введите ссылку',
-                heroSubtitle: 'освобождение и демократизация знаний',
-                latest: 'последние запросы'
+            ja: {
+                note: '日本語の表示',
+                searchLabel: 'DOI / リンクを貼る',
+                placeholder: '10.1038/nphys1170 または https://doi.org/…',
+                heroTag: '文献番号を入力',
+                heroSubtitle: '知識を自由に共有する',
+                latest: '最近の検索',
+                portal: 'ミラー入口', guides: '使い方', pages: 'ページ説明', notes: 'サイト記録', articles: '記事',
+                articlesHeading: '記事', articlesAll: 'すべての記事',
+                a1k: '使い方', a1t: '一つの DOI がミラーでどう開くか', a2k: 'ページ説明', a2t: 'この参照サイトにどの公開ページがあるか', a3k: 'サイト記録', a3t: '今週、入口ページで見えた変化'
             },
-            pt: {
-                note: 'Interface em Português',
-                searchLabel: 'Cole o DOI / link',
+            fr: {
+                note: 'Interface en français',
+                searchLabel: 'Collez un DOI / lien',
                 placeholder: '10.1038/nphys1170 ou https://doi.org/…',
-                heroTag: 'insira sua referência',
-                heroSubtitle: 'emancipação e democratização do conhecimento',
-                latest: 'leituras recentes'
+                heroTag: 'entrez une référence',
+                heroSubtitle: 'émancipation et démocratisation du savoir',
+                latest: 'lectures récentes',
+                portal: 'Entrée miroir', guides: 'Guides', pages: 'Pages du site', notes: 'Notes du site', articles: 'Articles',
+                articlesHeading: 'Articles', articlesAll: 'Tous les articles',
+                a1k: 'Guides', a1t: 'Comment un DOI s’ouvre sur un miroir', a2k: 'Pages du site', a2t: 'Quelles pages publiques ce miroir garde', a3k: 'Notes du site', a3t: 'Ce qui a changé sur l’entrée cette semaine'
+            },
+            es: {
+                note: 'Interfaz en español',
+                searchLabel: 'Pegue un DOI / enlace',
+                placeholder: '10.1038/nphys1170 o https://doi.org/…',
+                heroTag: 'introduzca una referencia',
+                heroSubtitle: 'emancipación y democratización del conocimiento',
+                latest: 'lecturas recientes',
+                portal: 'Entrada del espejo', guides: 'Guías', pages: 'Páginas del sitio', notes: 'Notas del sitio', articles: 'Artículos',
+                articlesHeading: 'Artículos', articlesAll: 'Todos los artículos',
+                a1k: 'Guías', a1t: 'Cómo se abre un DOI en un espejo', a2k: 'Páginas del sitio', a2t: 'Qué páginas públicas guarda este espejo', a3k: 'Notas del sitio', a3t: 'Qué cambió en la entrada esta semana'
             }
         };
 
@@ -180,24 +211,20 @@
         const heroTaglineEl = document.getElementById('hero-tagline');
         const heroSubtitleEl = document.getElementById('hero-subtitle');
         const latestLabelEl = document.getElementById('latest-label');
-        const languageNoteEl = document.getElementById('language-note');
 
         function setLanguage(lang) {
-            document.querySelectorAll('.lang-btn').forEach(btn => {
-                const active = btn.dataset.lang === lang;
-                btn.setAttribute('aria-pressed', active);
-            });
             const copy = LANGUAGE_TEXT[lang] || LANGUAGE_TEXT.en;
-            languageNoteEl.textContent = copy.note;
             searchLabelEl.textContent = copy.searchLabel;
             searchInputEl.placeholder = copy.placeholder;
             heroTaglineEl.textContent = copy.heroTag;
             heroSubtitleEl.textContent = copy.heroSubtitle;
             latestLabelEl.textContent = copy.latest;
-            document.documentElement.setAttribute('lang', lang);
+            document.querySelectorAll('[data-i18n]').forEach(el => { if (copy[el.dataset.i18n] != null) el.textContent = copy[el.dataset.i18n]; });
+            document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : lang);
         }
-        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
-        setLanguage('en');
+        const picker = document.getElementById('language-select');
+        picker.addEventListener('change', () => setLanguage(picker.value));
+        setLanguage(picker.value || 'en');
 
         const RECENT_ENDPOINT = 'https://www.scholay.com/api/v1/public/hot-content/papers?limit=30';
         const FALLBACK_RECENT = [

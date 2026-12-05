@@ -60,16 +60,33 @@
             border-radius: 999px;
             background: #22c55e;
         }
+        .mirror-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;max-width:64rem;margin:0 auto;padding:22px 20px 0;}
+        .mirror-bar nav{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;}
+        .mirror-bar nav a{color:#0f172a;text-decoration:none;font-weight:600;}
+        .language-picker{position:relative;margin-left:auto;flex:none;}
+        .language-picker select{appearance:none;min-width:118px;height:34px;padding:0 31px 0 14px;border:1px solid rgba(148,163,184,.6);border-radius:7px;background:#fff;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;}
+        .language-picker::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid #e11d48;border-bottom:1.5px solid #e11d48;transform:rotate(45deg);pointer-events:none;}
+        .mirror-articles-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+        .mirror-articles-head a{color:#e11d48;font-size:14px;font-weight:600;}
+        .mirror-article-list{display:grid;gap:12px;}
+        .mirror-article-list a{display:block;text-decoration:none;color:inherit;}
+        @media (min-width:768px){.mirror-article-list{grid-template-columns:repeat(3,minmax(0,1fr));}}
+        .mirror-article-list article span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#e11d48;}
+        .mirror-article-list strong{display:block;margin-top:6px;font-size:18px;}
     </style>
 </head>
 
 <body class="text-ink min-h-screen">
+    <header class="mirror-bar">
+        <nav aria-label="Navigation"><!-- site-navigation:start --><a href="/archive/portal/" data-i18n="portal">Mirror entry</a><a href="/archive/guides/" data-i18n="guides">Guides</a><a href="/archive/pages/" data-i18n="pages">Site pages</a><a href="/archive/notes/" data-i18n="notes">Site notes</a><a href="/archive/" data-i18n="articles">Articles</a><!-- site-navigation:end --></nav>
+        <label class="language-picker"><span class="sr-only">Language</span><select id="language-select" aria-label="Language"><option value="en" selected>English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+    </header>
     <main class="max-w-5xl mx-auto px-5 py-10">
         <section class="text-center mb-12">
             <div class="inline-flex px-6 py-3 bg-white rounded-full shadow-sm border border-slate/40">
                 <div class="text-left">
                     <p class="text-xs uppercase tracking-[0.4em] text-slate">Sci-Hub Wiki Monitor</p>
-                    <h1 class="text-xl md:text-2xl font-semibold text-charcoal">
+                    <h1 class="text-xl md:text-2xl font-semibold text-charcoal" data-i18n="hero">
                         Three working access points — always ready
                     </h1>
                 </div>
@@ -77,9 +94,8 @@
             <div class="mt-8 flex justify-center">
                 <img src="scihub.png" alt="Sci-Hub emblem" class="h-32 md:h-40 drop-shadow-lg">
             </div>
-            <p class="mt-4 text-lg text-slate md:w-3/4 mx-auto">
-                We only surface the mirrors that we keep alive internally. If one of them glitches, refresh this page
-                or jump to the fallback checklist below.
+            <p class="mt-4 text-lg text-slate md:w-3/4 mx-auto" data-i18n="lead">
+                We only surface the mirrors that we keep alive internally. If one of them glitches, refresh this page or jump to the fallback checklist below.
             </p>
         </section>
 
@@ -126,6 +142,18 @@
                     We rebuild the list whenever our uptime monitor detects three consecutive failures on any mirror. The
                     last manual verification happened at <span id="stamp" class="font-mono text-charcoal"></span>.
                 </p>
+            </div>
+        </section>
+
+        <section class="mt-12 grid-card p-6" aria-labelledby="articles-heading">
+            <div class="mirror-articles-head mb-3">
+                <h2 id="articles-heading" class="text-2xl font-semibold text-charcoal" data-i18n="articlesHeading">Articles</h2>
+                <a href="/archive/" data-i18n="articlesAll">All articles</a>
+            </div>
+            <div class="mirror-article-list">
+                <a href="/news/open-with-a-doi/"><article class="grid-card p-5"><span data-i18n="a1k">Guides</span><strong data-i18n="a1t">How a DOI opens on a mirror</strong></article></a>
+                <a href="/news/which-pages/"><article class="grid-card p-5"><span data-i18n="a2k">Site pages</span><strong data-i18n="a2t">Which public pages this monitor keeps</strong></article></a>
+                <a href="/news/what-changed/"><article class="grid-card p-5"><span data-i18n="a3k">Site notes</span><strong data-i18n="a3t">What changed on the mirror list this week</strong></article></a>
             </div>
         </section>
 
@@ -217,6 +245,24 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "vbwfvoczfs");
 </script>
+    <script>
+        const MIRROR_COPY = {
+            en: { portal:'Mirror entry', guides:'Guides', pages:'Site pages', notes:'Site notes', articles:'Articles', articlesHeading:'Articles', articlesAll:'All articles', hero:'Three working access points — always ready', lead:'We only surface the mirrors that we keep alive internally. If one of them glitches, refresh this page or jump to the fallback checklist below.', a1k:'Guides', a1t:'How a DOI opens on a mirror', a2k:'Site pages', a2t:'Which public pages this monitor keeps', a3k:'Site notes', a3t:'What changed on the mirror list this week' },
+            zh: { portal:'镜像入口', guides:'使用说明', pages:'页面说明', notes:'站务记录', articles:'文章', articlesHeading:'文章', articlesAll:'全部文章', hero:'三个还能打开的入口', lead:'这里只列出还开着的镜像。某一个打不开时，刷新这一页，或看下面的核对清单。', a1k:'使用说明', a1t:'一个 DOI 怎样在镜像上打开', a2k:'页面说明', a2t:'这个导航站上有哪些公开页面', a3k:'站务记录', a3t:'本周入口列表看得见的变化' },
+            ja: { portal:'ミラー入口', guides:'使い方', pages:'ページ説明', notes:'サイト記録', articles:'記事', articlesHeading:'記事', articlesAll:'すべての記事', hero:'まだ開く三つの入口', lead:'ここには動いているミラーだけを出します。どれかが開けないときは、このページを読み直すか、下の確認リストを見てください。', a1k:'使い方', a1t:'一つの DOI がミラーでどう開くか', a2k:'ページ説明', a2t:'この案内にどの公開ページがあるか', a3k:'サイト記録', a3t:'今週、入口リストで見えた変化' },
+            fr: { portal:'Entrée miroir', guides:'Guides', pages:'Pages du site', notes:'Notes du site', articles:'Articles', articlesHeading:'Articles', articlesAll:'Tous les articles', hero:'Trois entrées qui s’ouvrent encore', lead:'Seuls les miroirs encore ouverts sont listés ici. Si l’un ne répond pas, rechargez cette page ou suivez la liste de contrôle plus bas.', a1k:'Guides', a1t:'Comment un DOI s’ouvre sur un miroir', a2k:'Pages du site', a2t:'Quelles pages publiques ce suivi garde', a3k:'Notes du site', a3t:'Ce qui a changé sur la liste cette semaine' },
+            es: { portal:'Entrada del espejo', guides:'Guías', pages:'Páginas del sitio', notes:'Notas del sitio', articles:'Artículos', articlesHeading:'Artículos', articlesAll:'Todos los artículos', hero:'Tres entradas que todavía abren', lead:'Aquí solo se listan los espejos que siguen abiertos. Si uno no responde, recargue esta página o mire la lista de comprobación de abajo.', a1k:'Guías', a1t:'Cómo se abre un DOI en un espejo', a2k:'Páginas del sitio', a2t:'Qué páginas públicas guarda este monitor', a3k:'Notas del sitio', a3t:'Qué cambió en la lista esta semana' }
+        };
+        const HTML_LANG = { en:'en', zh:'zh-CN', ja:'ja', fr:'fr', es:'es' };
+        function applyMirrorLocale(lang) {
+            const copy = MIRROR_COPY[lang] || MIRROR_COPY.en;
+            document.documentElement.lang = HTML_LANG[lang] || 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => { if (copy[el.dataset.i18n] != null) el.textContent = copy[el.dataset.i18n]; });
+        }
+        const picker = document.getElementById('language-select');
+        picker.addEventListener('change', () => applyMirrorLocale(picker.value));
+        applyMirrorLocale(picker.value || 'en');
+    </script>
 </body>
 
 </html>

@@ -12,16 +12,35 @@
     <style>
         body{font-family:'Sora',Inter,sans-serif;background:#020617;color:#e2e8f0;}
         .console{border-radius:36px;background:rgba(2,6,23,0.85);border:1px solid rgba(226,232,240,0.1);box-shadow:0 35px 70px rgba(2,6,23,0.6);backdrop-filter:blur(16px);}
-        .input-shell{background:rgba(15,23,42,0.8);border:1px solid rgba(37,99,235,0.4);}    </style>
+        .input-shell{background:rgba(15,23,42,0.8);border:1px solid rgba(37,99,235,0.4);}
+        .mirror-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;max-width:64rem;margin:0 auto;padding:22px 24px 0;}
+        .mirror-bar nav{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;}
+        .mirror-bar nav a{color:#22d3ee;text-decoration:none;}
+        .language-picker{position:relative;margin-left:auto;flex:none;}
+        .language-picker select{appearance:none;min-width:118px;height:34px;padding:0 31px 0 14px;border:1px solid rgba(34,211,238,.45);border-radius:7px;background:#0f172a;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer;color-scheme:dark;}
+        .language-picker::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid #22d3ee;border-bottom:1.5px solid #22d3ee;transform:rotate(45deg);pointer-events:none;}
+        .mirror-articles{border:1px solid rgba(226,232,240,.12);border-radius:28px;padding:24px;}
+        .mirror-articles-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;}
+        .mirror-articles-head a{color:#22d3ee;font-size:14px;}
+        .mirror-articles p{color:#94a3b8;margin-bottom:16px;}
+        .mirror-article-list{display:grid;gap:12px;}
+        .mirror-article-list a{display:block;padding:16px 18px;border-radius:18px;background:rgba(15,23,42,.8);text-decoration:none;color:inherit;}
+        .mirror-article-list span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#22d3ee;}
+        .mirror-article-list strong{display:block;margin-top:6px;font-size:18px;}
+    </style>
 </head>
 <body>
+    <header class="mirror-bar">
+        <nav aria-label="Navigation"><!-- site-navigation:start --><a href="/archive/portal/" data-i18n="portal">Mirror entry</a><a href="/archive/guides/" data-i18n="guides">Guides</a><a href="/archive/pages/" data-i18n="pages">Site pages</a><a href="/archive/notes/" data-i18n="notes">Site notes</a><a href="/archive/" data-i18n="articles">Articles</a><!-- site-navigation:end --></nav>
+        <label class="language-picker"><span class="sr-only">Language</span><select id="language-select" aria-label="Language"><option value="en" selected>English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+    </header>
     <main class="max-w-5xl mx-auto px-6 py-12 space-y-10">
         <section class="console p-8 flex flex-col items-center text-center space-y-6">
             <img src="scihub.png" alt="Sci-Hub" class="h-32 w-auto drop-shadow-[0_0_25px_rgba(34,211,238,0.6)]">
             <div class="space-y-3">
                 <p class="text-xs uppercase tracking-[0.7em] text-neonCyan">Sci-Hub Email</p>
-                <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">Neon console for instant access</h1>
-                <p class="text-slate-300 max-w-3xl text-base">Paste your DOI or article link. We’ll route it through email/bond/store mirrors. No distractions.</p>
+                <h1 class="text-3xl md:text-4xl font-semibold tracking-tight" data-i18n="hero">Neon console for instant access</h1>
+                <p class="text-slate-300 max-w-3xl text-base" data-i18n="lead">Paste your DOI or article link. We’ll route it through email/bond/store mirrors. No distractions.</p>
             </div>
             <div class="w-full max-w-3xl input-shell rounded-2xl p-4 space-y-2">
                 <div class="flex items-center justify-between text-xs uppercase tracking-[0.5em] text-neonCyan/70">
@@ -68,6 +87,18 @@
                     <p class="text-sm text-slate-400">Latency 320 ms</p>
                     <span class="font-mono text-xs text-neonCyan mt-3 inline-block">https://sci-hub.store</span>
                 </a>
+            </div>
+        </section>
+
+        <section class="mirror-articles" aria-labelledby="articles-heading">
+            <div class="mirror-articles-head">
+                <h2 id="articles-heading" class="text-2xl font-semibold" data-i18n="articlesHeading">Articles</h2>
+                <a href="/archive/" data-i18n="articlesAll">All articles</a>
+            </div>
+            <div class="mirror-article-list">
+                <a href="/news/open-with-a-doi/"><span data-i18n="a1k">Guides</span><strong data-i18n="a1t">How a DOI opens on a mirror</strong></a>
+                <a href="/news/which-pages/"><span data-i18n="a2k">Site pages</span><strong data-i18n="a2t">Which public pages this entry keeps</strong></a>
+                <a href="/news/what-changed/"><span data-i18n="a3k">Site notes</span><strong data-i18n="a3t">What changed on the entry this week</strong></a>
             </div>
         </section>
 
@@ -177,5 +208,23 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "vbwfvoczfs");
 </script>
+    <script>
+        const MIRROR_COPY = {
+            en: { portal:'Mirror entry', guides:'Guides', pages:'Site pages', notes:'Site notes', articles:'Articles', articlesHeading:'Articles', articlesAll:'All articles', hero:'Neon console for instant access', lead:'Paste your DOI or article link. We’ll route it through email/bond/store mirrors. No distractions.', a1k:'Guides', a1t:'How a DOI opens on a mirror', a2k:'Site pages', a2t:'Which public pages this entry keeps', a3k:'Site notes', a3t:'What changed on the entry this week' },
+            zh: { portal:'镜像入口', guides:'使用说明', pages:'页面说明', notes:'站务记录', articles:'文章', articlesHeading:'文章', articlesAll:'全部文章', hero:'深色控制台，贴上编号就能打开', lead:'贴上 DOI 或文章链接，从这几个镜像里打开。页面本身不保存文献。', a1k:'使用说明', a1t:'一个 DOI 怎样在镜像上打开', a2k:'页面说明', a2t:'这个入口站上有哪些公开页面', a3k:'站务记录', a3t:'本周入口页看得见的变化' },
+            ja: { portal:'ミラー入口', guides:'使い方', pages:'ページ説明', notes:'サイト記録', articles:'記事', articlesHeading:'記事', articlesAll:'すべての記事', hero:'暗いコンソール。番号を貼れば開きます', lead:'DOI か論文リンクを貼ると、これらのミラーから開きます。このページ自体は文献を保存しません。', a1k:'使い方', a1t:'一つの DOI がミラーでどう開くか', a2k:'ページ説明', a2t:'この入口にどの公開ページがあるか', a3k:'サイト記録', a3t:'今週、入口ページで見えた変化' },
+            fr: { portal:'Entrée miroir', guides:'Guides', pages:'Pages du site', notes:'Notes du site', articles:'Articles', articlesHeading:'Articles', articlesAll:'Tous les articles', hero:'Console sombre : collez un identifiant pour ouvrir', lead:'Collez un DOI ou un lien d’article pour l’ouvrir depuis ces miroirs. Cette page ne conserve pas le document.', a1k:'Guides', a1t:'Comment un DOI s’ouvre sur un miroir', a2k:'Pages du site', a2t:'Quelles pages publiques cette entrée garde', a3k:'Notes du site', a3t:'Ce qui a changé sur l’entrée cette semaine' },
+            es: { portal:'Entrada del espejo', guides:'Guías', pages:'Páginas del sitio', notes:'Notas del sitio', articles:'Artículos', articlesHeading:'Artículos', articlesAll:'Todos los artículos', hero:'Consola oscura: pegue un identificador para abrir', lead:'Pegue un DOI o un enlace de artículo para abrirlo desde estos espejos. Esta página no guarda el documento.', a1k:'Guías', a1t:'Cómo se abre un DOI en un espejo', a2k:'Páginas del sitio', a2t:'Qué páginas públicas guarda esta entrada', a3k:'Notas del sitio', a3t:'Qué cambió en la entrada esta semana' }
+        };
+        const HTML_LANG = { en:'en', zh:'zh-CN', ja:'ja', fr:'fr', es:'es' };
+        function applyMirrorLocale(lang) {
+            const copy = MIRROR_COPY[lang] || MIRROR_COPY.en;
+            document.documentElement.lang = HTML_LANG[lang] || 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => { if (copy[el.dataset.i18n] != null) el.textContent = copy[el.dataset.i18n]; });
+        }
+        const picker = document.getElementById('language-select');
+        picker.addEventListener('change', () => applyMirrorLocale(picker.value));
+        applyMirrorLocale(picker.value || 'en');
+    </script>
 </body>
 </html>

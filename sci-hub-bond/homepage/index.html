@@ -36,9 +36,25 @@
             border: 1px solid #e5e7eb;
             background: #ffffff;
         }
+        .mirror-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;max-width:64rem;margin:0 auto;padding:22px 24px 0;}
+        .mirror-bar nav{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;}
+        .mirror-bar nav a{color:#0f172a;text-decoration:none;font-weight:600;}
+        .language-picker{position:relative;margin-left:auto;flex:none;}
+        .language-picker select{appearance:none;min-width:118px;height:34px;padding:0 31px 0 14px;border:1px solid #e5e7eb;border-radius:7px;background:#fff;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;}
+        .language-picker::after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;margin-top:-5px;border-right:1.5px solid #c0352b;border-bottom:1.5px solid #c0352b;transform:rotate(45deg);pointer-events:none;}
+        .mirror-articles-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
+        .mirror-articles-head a{color:#c0352b;font-size:14px;font-weight:600;}
+        .mirror-article-list{display:grid;gap:12px;}
+        .mirror-article-list a{display:block;text-decoration:none;color:inherit;}
+        .mirror-article-list span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#c0352b;}
+        .mirror-article-list strong{display:block;margin-top:6px;font-size:18px;}
     </style>
 </head>
 <body>
+    <header class="mirror-bar">
+        <nav aria-label="Navigation"><!-- site-navigation:start --><a href="/archive/portal/" data-i18n="portal">Mirror entry</a><a href="/archive/guides/" data-i18n="guides">Guides</a><a href="/archive/pages/" data-i18n="pages">Site pages</a><a href="/archive/notes/" data-i18n="notes">Site notes</a><a href="/archive/" data-i18n="articles">Articles</a><!-- site-navigation:end --></nav>
+        <label class="language-picker"><span class="sr-only">Language</span><select id="language-select" aria-label="Language"><option value="en" selected>English</option><option value="zh">中文</option><option value="ja">日本語</option><option value="fr">Français</option><option value="es">Español</option></select></label>
+    </header>
     <main class="max-w-5xl mx-auto px-6 py-12 space-y-10">
         <section class="flex justify-center">
             <img src="scihub.png" alt="Sci-Hub" class="h-28 w-auto" loading="lazy">
@@ -76,8 +92,8 @@
 
         <section class="flex flex-col items-center text-center space-y-4">
             <p class="text-xs uppercase tracking-[0.6em] text-bondGray">Sci-Hub Bond Mirror</p>
-            <h1 class="text-3xl md:text-4xl font-semibold">Whiteboard-fast portal inspired by sci-hub.sg</h1>
-            <p class="text-base text-bondGray max-w-2xl">Only one purpose: accept a DOI, PMID, arXiv, or publisher URL and push it to the PDF relay. No extra effects, no hidden assets — just the logo upfront and a blank background for maximum responsiveness.</p>
+            <h1 class="text-3xl md:text-4xl font-semibold" data-i18n="hero">Whiteboard-fast portal inspired by sci-hub.sg</h1>
+            <p class="text-base text-bondGray max-w-2xl" data-i18n="lead">Only one purpose: accept a DOI, PMID, arXiv, or publisher URL and push it to the PDF relay. No extra effects, no hidden assets — just the logo upfront and a blank background for maximum responsiveness.</p>
         </section>
 
         <section id="mirror-grid" class="grid gap-4 md:grid-cols-3">
@@ -119,6 +135,18 @@
                     <li>• 0 takedowns last 24h</li>
                     <li>• Same workflow as sci-hub.sg</li>
                 </ul>
+            </div>
+        </section>
+
+        <section class="card p-6 space-y-4" aria-labelledby="articles-heading">
+            <div class="mirror-articles-head">
+                <h2 id="articles-heading" class="text-2xl font-semibold" data-i18n="articlesHeading">Articles</h2>
+                <a href="/archive/" data-i18n="articlesAll">All articles</a>
+            </div>
+            <div class="mirror-article-list">
+                <a class="card p-5" href="/news/open-with-a-doi/"><span data-i18n="a1k">Guides</span><strong data-i18n="a1t">How a DOI opens on a mirror</strong></a>
+                <a class="card p-5" href="/news/which-pages/"><span data-i18n="a2k">Site pages</span><strong data-i18n="a2t">Which public pages this entry keeps</strong></a>
+                <a class="card p-5" href="/news/what-changed/"><span data-i18n="a3k">Site notes</span><strong data-i18n="a3t">What changed on the entry this week</strong></a>
             </div>
         </section>
 
@@ -236,5 +264,23 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "vbwfvoczfs");
 </script>
+    <script>
+        const MIRROR_COPY = {
+            en: { portal:'Mirror entry', guides:'Guides', pages:'Site pages', notes:'Site notes', articles:'Articles', articlesHeading:'Articles', articlesAll:'All articles', hero:'Whiteboard-fast portal inspired by sci-hub.sg', lead:'Only one purpose: accept a DOI, PMID, arXiv, or publisher URL and push it to the PDF relay. No extra effects, no hidden assets — just the logo upfront and a blank background for maximum responsiveness.', a1k:'Guides', a1t:'How a DOI opens on a mirror', a2k:'Site pages', a2t:'Which public pages this entry keeps', a3k:'Site notes', a3t:'What changed on the entry this week' },
+            zh: { portal:'镜像入口', guides:'使用说明', pages:'页面说明', notes:'站务记录', articles:'文章', articlesHeading:'文章', articlesAll:'全部文章', hero:'白底入口，贴上编号就能打开', lead:'只做一件事：收下 DOI、PMID 或文章链接，送到公开的镜像页。页面本身不保存文献。', a1k:'使用说明', a1t:'一个 DOI 怎样在镜像上打开', a2k:'页面说明', a2t:'这个入口站上有哪些公开页面', a3k:'站务记录', a3t:'本周入口页看得见的变化' },
+            ja: { portal:'ミラー入口', guides:'使い方', pages:'ページ説明', notes:'サイト記録', articles:'記事', articlesHeading:'記事', articlesAll:'すべての記事', hero:'白い入口。番号を貼れば開きます', lead:'することは一つです。DOI、PMID、または論文リンクを受け取り、公開されているミラーページへ渡します。このページ自体は文献を保存しません。', a1k:'使い方', a1t:'一つの DOI がミラーでどう開くか', a2k:'ページ説明', a2t:'この入口にどの公開ページがあるか', a3k:'サイト記録', a3t:'今週、入口ページで見えた変化' },
+            fr: { portal:'Entrée miroir', guides:'Guides', pages:'Pages du site', notes:'Notes du site', articles:'Articles', articlesHeading:'Articles', articlesAll:'Tous les articles', hero:'Portail blanc : collez un identifiant pour ouvrir', lead:'Une seule chose : recevoir un DOI, un PMID ou un lien d’article et l’envoyer vers la page miroir publique. Cette page ne conserve pas le document.', a1k:'Guides', a1t:'Comment un DOI s’ouvre sur un miroir', a2k:'Pages du site', a2t:'Quelles pages publiques cette entrée garde', a3k:'Notes du site', a3t:'Ce qui a changé sur l’entrée cette semaine' },
+            es: { portal:'Entrada del espejo', guides:'Guías', pages:'Páginas del sitio', notes:'Notas del sitio', articles:'Artículos', articlesHeading:'Artículos', articlesAll:'Todos los artículos', hero:'Portal en blanco: pegue un identificador para abrir', lead:'Una sola cosa: recibir un DOI, un PMID o un enlace y enviarlo a la página espejo pública. Esta página no guarda el documento.', a1k:'Guías', a1t:'Cómo se abre un DOI en un espejo', a2k:'Páginas del sitio', a2t:'Qué páginas públicas guarda esta entrada', a3k:'Notas del sitio', a3t:'Qué cambió en la entrada esta semana' }
+        };
+        const HTML_LANG = { en:'en', zh:'zh-CN', ja:'ja', fr:'fr', es:'es' };
+        function applyMirrorLocale(lang) {
+            const copy = MIRROR_COPY[lang] || MIRROR_COPY.en;
+            document.documentElement.lang = HTML_LANG[lang] || 'en';
+            document.querySelectorAll('[data-i18n]').forEach(el => { if (copy[el.dataset.i18n] != null) el.textContent = copy[el.dataset.i18n]; });
+        }
+        const picker = document.getElementById('language-select');
+        picker.addEventListener('change', () => applyMirrorLocale(picker.value));
+        applyMirrorLocale(picker.value || 'en');
+    </script>
 </body>
 </html>
