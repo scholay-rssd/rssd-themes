@@ -9,6 +9,7 @@ export const BLOG_THEMES = Object.freeze({
   xmin: {name:'XMin',repository:'https://github.com/yihui/hugo-xmin'},
 });
 export const BLOG_SITES = Object.freeze({
+  'scholay-med': {theme:'xmin',feed:{all:'mixed',section:'list'},label:'EVIDENCE-BASED MEDICINE',mark:'医',heading:'证据与医学',structures:['fact-sheet','citations','see-also'],color:'#2f6f68'},
   'scholay-univ': {theme:'bear',feed:{all:'mixed',section:'list'},label:'GRADUATE SCHOOLS',mark:'校',heading:'高校与读研',structures:['infobox','fact-sheet','see-also'],color:'#2e5f6b'},
   'mbti': {theme:'bear',feed:{all:'mixed',section:'list'},label:'PERSONALITY & ACADEMIA',mark:'型',heading:'类型与成长',structures:['infobox','see-also'],color:'#4f5d8f'},
   'scholay-mba': {theme:'papermod',feed:{all:'mixed',section:'list'},label:'BUSINESS & MANAGEMENT',mark:'商',heading:'商学与管理',structures:['byline','tables','neighbors'],color:'#7a3f32'},

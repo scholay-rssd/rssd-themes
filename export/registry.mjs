@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs';
 // Web export templates are independent of desktop note-card/WeChat templates.
 // Every entry owns a stable site + section + output identity.
 const designs={
+ 'scholay-med':{paper:'#f5f4ef',ink:'#203b3c',family:'sans',sections:{popular:['#2f6f68','guide'],frontiers:['#3d5a80','dispatch'],guidelines:['#7a5a2e','ledger'],'clinical-research':['#5b4f78','technical'],archive:['#476c65','essay'],calendar:['#3d6b72','ledger'],history:['#5f6c5a','archive'],'open-source':['#447266','technical']}},
  'scholay-journal':{paper:'#f8f5ed',ink:'#172b28',family:'serif',sections:{journals:['#2f5d7c','guide'],submission:['#3d6a5a','technical'],calls:['#7a5a2e','ledger'],publishing:['#6b4a6e','dispatch'],archive:['#466564','essay'],calendar:['#305d79','ledger'],history:['#5f6254','archive'],'open-source':['#315e72','technical']}},
  'scholay-mba':{paper:'#f8f6f2',ink:'#342e2c',family:'serif',sections:{programs:['#7a3f32','guide'],exams:['#3f5f7a','technical'],research:['#5b5a32','essay'],doctoral:['#4e4f73','archive'],archive:['#725649','essay'],calendar:['#615960','ledger'],history:['#7e5644','archive'],'open-source':['#5a5e58','technical']}},
  'mbti':{paper:'#f4f6f5',ink:'#233936',family:'sans',sections:{types:['#4f5d8f','guide'],research:['#6a4f7a','dispatch'],academia:['#3f6a62','essay'],careers:['#7a5a3a','ledger'],archive:['#54656d','essay'],calendar:['#4e6985','ledger'],history:['#68656b','archive'],'open-source':['#4e6c70','guide']}},
