@@ -1,0 +1,9 @@
+# Robots.txt for sci-hub.store
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://sci-hub.store/sitemap.xml
+
+# Crawl-delay (optional, be nice to servers)
+Crawl-delay: 1

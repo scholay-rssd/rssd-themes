@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci-Hub Store | Reference Mirror</title>
+    <meta name="description" content="Sci-Hub Store landing page mirroring sci-hub.in — multilingual console, open button, latest reads log, manifesto.">
+    <link rel="canonical" href="https://sci-hub.store/">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        storeInk: '#1f1f1f',
+                        storeRed: '#c53030',
+                        storeGold: '#b7791f',
+                        storeShell: '#f8f9fb',
+                        storeGray: '#6b7280'
+                    },
+                    fontFamily: {
+                        serif: ['"Crimson Text"', 'Times New Roman', 'serif'],
+                        sans: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap');
+        body { font-family: 'Space Grotesk', system-ui, sans-serif; background-color: #ffffff; color: #1f1f1f; }
+        .lang-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            font-size: 0.9rem;
+            line-height: 1.2;
+            background: #fff;
+        }
+        .lang-btn[aria-pressed="true"] {
+            border-color: #c53030;
+            color: #c53030;
+            box-shadow: 0 4px 12px rgba(197, 48, 48, 0.15);
+        }
+        .latest-entry.selected { background: linear-gradient(90deg, rgba(197,48,48,0.08), rgba(255,255,255,0)); border-left: 4px solid #c53030; }
+    </style>
+</head>
+<body>
+    <header class="bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-6 py-8 space-y-6">
+            <div class="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                <div class="flex items-center gap-4">
+                    <img src="scihub.png" alt="Sci-Hub logo" class="h-20 w-auto" loading="lazy">
+                    <div class="space-y-1">
+                        <p id="hero-tagline" class="text-sm uppercase tracking-[0.5em] text-storeGold">enter your reference</p>
+                        <p id="hero-subtitle" class="text-xs uppercase tracking-[0.45em] text-storeGray">emancipation and democratisation of knowledge</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <label id="search-label" for="search-input" class="text-sm font-semibold text-storeInk">Paste DOI / link</label>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <button type="button" onclick="pasteFromClipboard()" class="absolute left-4 top-1/2 -translate-y-1/2 text-storeGray hover:text-storeRed transition" aria-label="Paste from clipboard">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 4h12v16H4V8h4z"/>
+                                <path d="M8 4V2h8v2"/>
+                                <path d="M12 11v6"/>
+                                <path d="M9 14h6"/>
+                            </svg>
+                        </button>
+                        <input id="search-input" type="text" placeholder="10.1038/nphys1170 or https://doi.org/..." class="w-full rounded-xl border border-slate-200 bg-white pl-12 pr-4 py-4 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-storeGold">
+                    </div>
+                    <button onclick="handleOpen()" class="flex items-center gap-2 bg-storeRed text-white px-6 py-3 rounded-full font-semibold uppercase tracking-[0.5em] shadow-lg hover:bg-[#8f150c]" aria-label="Open reference">
+                        <img src="assets/key-icon.svg" alt="Key icon" class="h-5 w-5" aria-hidden="true">
+                        <span>open</span>
+                    </button>
+                </div>
+                <p id="search-error" class="text-sm text-red-500 hidden">Paste a DOI, PMID, or URL first.</p>
+                <p id="clipboard-hint" class="text-xs text-storeRed hidden">Clipboard reference auto-filled.</p>
+            </div>
+
+            <div class="flex flex-wrap gap-4 text-sm items-start">
+                <div class="flex flex-col gap-2">
+                    <div class="flex flex-wrap gap-2 items-center">
+                        <span class="uppercase text-xs tracking-[0.5em] text-storeGold">language</span>
+                        <button class="lang-btn" data-lang="en" aria-pressed="false"><span aria-hidden="true">🇺🇸</span><span>English</span></button>
+                        <button class="lang-btn" data-lang="zh" aria-pressed="false"><span aria-hidden="true">🇨🇳</span><span>简体中文</span></button>
+                        <button class="lang-btn" data-lang="ru" aria-pressed="false"><span aria-hidden="true">🇷🇺</span><span>Русский</span></button>
+                        <button class="lang-btn" data-lang="pt" aria-pressed="false"><span aria-hidden="true">🇵🇹</span><span>Português</span></button>
+                    </div>
+                    <p id="language-note" class="text-xs text-storeGray">English interface</p>
+                </div>
+                <div class="flex flex-wrap gap-2 items-center">
+                    <span class="uppercase text-xs tracking-[0.5em] text-storeGold">mirrors</span>
+                    <a href="https://sci-hub.store" target="_blank" rel="noopener" class="underline">sci-hub.store</a>
+                    <a href="https://sci-hub.email" target="_blank" rel="noopener" class="underline">sci-hub.email</a>
+                    <a href="https://sci-hub.bond" target="_blank" rel="noopener" class="underline">sci-hub.bond</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-10 space-y-12">
+        <section class="space-y-4">
+            <div class="flex items-center gap-3 text-xs uppercase tracking-[0.5em] text-storeGray">
+                <span class="inline-flex h-2 w-2 rounded-full bg-storeRed"></span>
+                <span id="latest-label">Latest reads</span>
+                <span class="h-px flex-1 bg-slate-200"></span>
+            </div>
+            <p id="recent-status" class="text-xs text-storeGray">Loading live activity…</p>
+            <div class="border border-slate-200 rounded-3xl overflow-hidden bg-white shadow-[0_20px_60px_rgba(0,0,0,0.05)]">
+                <div class="bg-storeShell px-6 py-3 text-sm font-mono text-storeGray flex items-center justify-between">
+                    <span>timestamp</span>
+                    <span>reference</span>
+                </div>
+                <div id="recent-list" class="divide-y divide-slate-100"></div>
+            </div>
+        </section>
+
+        <section class="border-t border-b border-slate-200 py-10">
+            <div class="max-w-4xl mx-auto space-y-4 text-lg font-serif">
+                <p class="text-5xl text-storeRed font-semibold">Sci-Hub</p>
+                <p><strong>is the most controversial project in modern science.</strong> The goal of Sci-Hub is to provide <em>free and unrestricted</em> access to all scientific knowledge ever published.</p>
+                <p>The traditional culture of knowledge is restricted by high prices. Many students and researchers cannot afford academic journals locked behind paywalls. Sci-Hub emerged in 2011 to tackle this problem and has since changed how science is shared.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center text-xs text-storeGray py-6">
+        &copy; <span id="year"></span> Sci-Hub Store · static mirror · No PDFs stored locally.
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const LANGUAGE_TEXT = {
+            en: {
+                note: 'English interface',
+                searchLabel: 'Paste DOI / link',
+                placeholder: '10.1038/nphys1170 or https://doi.org/…',
+                heroTag: 'enter your reference',
+                heroSubtitle: 'emancipation and democratisation of knowledge',
+                latest: 'Latest reads'
+            },
+            zh: {
+                note: 'Chinese interface (beta)',
+                searchLabel: '粘贴 DOI / 链接',
+                placeholder: '例如：10.1038/nphys1170 或 https://doi.org/…',
+                heroTag: '输入文献编号',
+                heroSubtitle: '知识自由共享',
+                latest: '最新检索'
+            },
+            ru: {
+                note: 'Русский интерфейс',
+                searchLabel: 'Вставьте DOI / ссылку',
+                placeholder: '10.1038/nphys1170 или https://doi.org/…',
+                heroTag: 'введите ссылку',
+                heroSubtitle: 'освобождение и демократизация знаний',
+                latest: 'последние запросы'
+            },
+            pt: {
+                note: 'Interface em Português',
+                searchLabel: 'Cole o DOI / link',
+                placeholder: '10.1038/nphys1170 ou https://doi.org/…',
+                heroTag: 'insira sua referência',
+                heroSubtitle: 'emancipação e democratização do conhecimento',
+                latest: 'leituras recentes'
+            }
+        };
+
+        const searchLabelEl = document.getElementById('search-label');
+        const searchInputEl = document.getElementById('search-input');
+        const heroTaglineEl = document.getElementById('hero-tagline');
+        const heroSubtitleEl = document.getElementById('hero-subtitle');
+        const latestLabelEl = document.getElementById('latest-label');
+        const languageNoteEl = document.getElementById('language-note');
+
+        function setLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                const active = btn.dataset.lang === lang;
+                btn.setAttribute('aria-pressed', active);
+            });
+            const copy = LANGUAGE_TEXT[lang] || LANGUAGE_TEXT.en;
+            languageNoteEl.textContent = copy.note;
+            searchLabelEl.textContent = copy.searchLabel;
+            searchInputEl.placeholder = copy.placeholder;
+            heroTaglineEl.textContent = copy.heroTag;
+            heroSubtitleEl.textContent = copy.heroSubtitle;
+            latestLabelEl.textContent = copy.latest;
+            document.documentElement.setAttribute('lang', lang);
+        }
+        document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => setLanguage(btn.dataset.lang)));
+        setLanguage('en');
+
+        const RECENT_ENDPOINT = 'https://www.scholay.com/api/v1/public/hot-content/papers?limit=30';
+        const FALLBACK_RECENT = [
+            { time: '12:28:58', title: 'Quantified Lives and Vital Data || Co-Designing for Care', ref: 'Lynch, Rebecca; Farrington, Conor · 2018', selected: true },
+            { time: '12:28:57', title: 'The Bowlby-Ainsworth attachment theory', ref: 'Ainsworth, Mary D. Salter · 1979' },
+            { time: '12:28:57', title: 'Avidin induction by tissue injury and inflammation', ref: 'Comparative Biochemistry B · 1979' },
+            { time: '12:28:56', title: 'Effects of mixology courses on dental caries', ref: 'Yang; Tsou; Chiu · 2010' },
+            { time: '12:28:56', title: 'The Two-Way Polyphenols-Microbiota Interactions', ref: 'Frontiers in Nutrition · 2019' },
+            { time: '12:28:55', title: 'Theoretical investigation of electronic structure of boron nitride', ref: 'Physics B · 2015' },
+            { time: '12:28:55', title: 'Dynamic rheological properties of rice flour-starch blends', ref: 'Joun · 2016' },
+            { time: '12:28:55', title: 'Acceptance and commitment therapy for chronic illness', ref: 'Clinical Psychology · 2021' },
+            { time: '12:28:55', title: 'Determination of vanillin in vanilla bean extracts', ref: 'Journal of Agricultural Chemistry · 1990' },
+            { time: '12:28:55', title: 'Laminar Burning Velocity of Chlorella oil/RP-3', ref: 'ACS Omega · 2020' }
+        ];
+
+        function renderRecent(data) {
+            const container = document.getElementById('recent-list');
+            container.innerHTML = '';
+            data.forEach(entry => {
+                const wrapper = document.createElement(entry.link ? 'a' : 'article');
+                wrapper.className = 'latest-entry px-6 py-4 text-sm flex flex-col gap-1 transition ' + (entry.selected ? 'selected' : '');
+                if (entry.link) {
+                    wrapper.href = entry.link;
+                    wrapper.target = '_blank';
+                    wrapper.rel = 'noopener';
+                    wrapper.classList.add('hover:bg-storeShell/60');
+                }
+                wrapper.innerHTML = `
+                    <div class="flex items-center justify-between text-xs text-storeGray font-mono">
+                        <span>${entry.time || '—'}</span>
+                        ${entry.tag ? `<span class="uppercase tracking-[0.3em] text-storeRed/70">${entry.tag}</span>` : ''}
+                    </div>
+                    <div class="font-serif text-base">${entry.title}</div>
+                    <div class="text-xs text-storeGray">${entry.ref || ''}</div>`;
+                container.appendChild(wrapper);
+            });
+        }
+        renderRecent(FALLBACK_RECENT);
+
+        async function loadRecentHot() {
+            const statusEl = document.getElementById('recent-status');
+            try {
+                const response = await fetch(RECENT_ENDPOINT);
+                if (!response.ok) throw new Error(`API ${response.status}`);
+                const payload = await response.json();
+                const items = payload?.data?.items || [];
+                if (!items.length) throw new Error('No items returned');
+                const mapped = items.slice(0, 9).map((item, idx) => ({
+                    time: item.year || '',
+                    tag: `#${String(idx + 1).padStart(2, '0')}`,
+                    title: item.title || 'Untitled paper',
+                    ref: [item.authors, item.venue].filter(Boolean).join(' · '),
+                    link: item.paper_id ? `https://www.scholay.com/search-results?paperId=${item.paper_id}` : '',
+                    selected: idx === 0
+                }));
+                renderRecent(mapped);
+                if (statusEl) statusEl.textContent = 'Live hot papers delivered by Scholay.';
+            } catch (error) {
+                console.error('Failed to load Scholay hot papers', error);
+                if (statusEl) statusEl.textContent = 'Showing fallback data (Scholay API unavailable).';
+                renderRecent(FALLBACK_RECENT);
+            }
+        }
+        loadRecentHot();
+
+        function isDOI(str) {
+            const doiPattern = /^10\.\d{4,}\/[\w\-\.\/()]+$/i;
+            const doiUrlPattern = /(?:https?:\/\/)?(?:dx\.)?doi\.org\/(10\.\d{4,}\/[\w\-\.\/()]+)/i;
+            if (doiPattern.test(str)) return { isDoi: true, doi: str };
+            const match = str.match(doiUrlPattern);
+            if (match) return { isDoi: true, doi: match[1] };
+            return { isDoi: false, doi: null };
+        }
+
+        function isURL(str) {
+            try {
+                const url = new URL(str);
+                return url.protocol === 'http:' || url.protocol === 'https:';
+            } catch { return false; }
+        }
+
+        const clipboardHintEl = document.getElementById('clipboard-hint');
+        let clipboardHintTimer = null;
+
+        function showClipboardHint(message) {
+            if (!clipboardHintEl) return;
+            clipboardHintEl.textContent = message;
+            clipboardHintEl.classList.remove('hidden');
+            clearTimeout(clipboardHintTimer);
+            clipboardHintTimer = setTimeout(() => clipboardHintEl.classList.add('hidden'), 4000);
+        }
+
+        async function pasteFromClipboard() {
+            if (!navigator.clipboard?.readText) {
+                showClipboardHint('Clipboard access not supported.');
+                return;
+            }
+            try {
+                const text = (await navigator.clipboard.readText()).trim();
+                if (!text) {
+                    showClipboardHint('Clipboard was empty.');
+                    return;
+                }
+                const input = document.getElementById('search-input');
+                if (!input) return;
+                input.value = text;
+                showClipboardHint('Pasted from clipboard.');
+            } catch {
+                showClipboardHint('Clipboard access was blocked.');
+            }
+        }
+
+        function handleOpen() {
+            const input = document.getElementById('search-input');
+            if (!input) return;
+            const error = document.getElementById('search-error');
+            const value = input.value.trim();
+            if (!value) {
+                error.classList.remove('hidden');
+                return;
+            }
+            error.classList.add('hidden');
+            const doiCheck = isDOI(value);
+            if (doiCheck.isDoi) {
+                window.location.href = `paper.html?doi=${encodeURIComponent(doiCheck.doi)}`;
+                return;
+            }
+            if (isURL(value)) {
+                window.location.href = `paper.html?url=${encodeURIComponent(value)}`;
+                return;
+            }
+            window.location.href = '404.html';
+        }
+
+        document.getElementById('search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleOpen();
+        });
+
+    </script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vbwfvoczfs");
+</script>
+</body>
+</html>

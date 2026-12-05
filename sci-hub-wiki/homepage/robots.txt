@@ -1,0 +1,9 @@
+# Robots.txt for sci-hub.wiki
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://sci-hub.wiki/sitemap.xml
+
+# Crawl-delay (optional, be nice to servers)
+Crawl-delay: 1

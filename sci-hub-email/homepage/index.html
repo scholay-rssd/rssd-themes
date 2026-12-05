@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci-Hub Email | Neon Search Console</title>
+    <meta name="description" content="Paste a DOI into our neon console and open the Sci-Hub mirrors instantly.">
+    <link rel="canonical" href="https://sci-hub.email/">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {theme:{extend:{colors:{neonBlue:'#2563eb',neonCyan:'#22d3ee',neonBg:'#020617'},fontFamily:{sans:['"Sora"','Inter','sans-serif'],mono:['"JetBrains Mono"','monospace']}}}};</script>
+    <style>
+        body{font-family:'Sora',Inter,sans-serif;background:#020617;color:#e2e8f0;}
+        .console{border-radius:36px;background:rgba(2,6,23,0.85);border:1px solid rgba(226,232,240,0.1);box-shadow:0 35px 70px rgba(2,6,23,0.6);backdrop-filter:blur(16px);}
+        .input-shell{background:rgba(15,23,42,0.8);border:1px solid rgba(37,99,235,0.4);}    </style>
+</head>
+<body>
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-10">
+        <section class="console p-8 flex flex-col items-center text-center space-y-6">
+            <img src="scihub.png" alt="Sci-Hub" class="h-32 w-auto drop-shadow-[0_0_25px_rgba(34,211,238,0.6)]">
+            <div class="space-y-3">
+                <p class="text-xs uppercase tracking-[0.7em] text-neonCyan">Sci-Hub Email</p>
+                <h1 class="text-3xl md:text-4xl font-semibold tracking-tight">Neon console for instant access</h1>
+                <p class="text-slate-300 max-w-3xl text-base">Paste your DOI or article link. We’ll route it through email/bond/store mirrors. No distractions.</p>
+            </div>
+            <div class="w-full max-w-3xl input-shell rounded-2xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-xs uppercase tracking-[0.5em] text-neonCyan/70">
+                    <span>Search</span>
+                    <span>Step · 01</span>
+                </div>
+                <div class="flex flex-col md:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <button type="button" onclick="pasteFromClipboard()" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-neonCyan transition" aria-label="Paste from clipboard">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M8 4h12v16H4V8h4z"/>
+                                <path d="M8 4V2h8v2"/>
+                                <path d="M12 11v6"/>
+                                <path d="M9 14h6"/>
+                            </svg>
+                        </button>
+                        <input id="search-input" type="text" placeholder="Paste DOI or publisher URL"
+                            class="w-full bg-transparent border border-white/20 rounded-xl pl-12 pr-5 py-5 font-mono text-lg focus:outline-none focus:ring-2 focus:ring-neonCyan/70">
+                    </div>
+                    <button onclick="handleOpen()" class="px-8 py-4 rounded-xl bg-gradient-to-r from-neonBlue to-neonCyan font-semibold tracking-[0.25em] text-sm">OPEN</button>
+                </div>
+                <p id="search-error" class="text-sm text-red-400 mt-2 hidden">Input a DOI or URL first.</p>
+                <p id="clipboard-hint" class="text-xs text-neonCyan mt-1 hidden">Clipboard reference detected.</p>
+            </div>
+            <div id="mirror-grid" class="grid md:grid-cols-3 gap-4 w-full">
+                <a href="https://sci-hub.email" target="_blank" rel="noopener"
+                    class="border border-white/10 rounded-2xl p-4 text-left block transition hover:-translate-y-0.5 hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neonCyan/50">
+                    <p class="text-xs uppercase tracking-[0.4em] text-neonCyan">Primary</p>
+                    <h3 class="text-xl font-semibold mt-2">sci-hub.email</h3>
+                    <p class="text-sm text-slate-400">Latency 180 ms</p>
+                    <span class="font-mono text-xs text-neonCyan mt-3 inline-block">https://sci-hub.email</span>
+                </a>
+                <a href="https://sci-hub.bond" target="_blank" rel="noopener"
+                    class="border border-white/10 rounded-2xl p-4 text-left block transition hover:-translate-y-0.5 hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neonCyan/50">
+                    <p class="text-xs uppercase tracking-[0.4em] text-neonCyan">Sibling</p>
+                    <h3 class="text-xl font-semibold mt-2">sci-hub.bond</h3>
+                    <p class="text-sm text-slate-400">Latency 230 ms</p>
+                    <span class="font-mono text-xs text-neonCyan mt-3 inline-block">https://sci-hub.bond</span>
+                </a>
+                <a href="https://sci-hub.store" target="_blank" rel="noopener"
+                    class="border border-white/10 rounded-2xl p-4 text-left block transition hover:-translate-y-0.5 hover:border-white/30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neonCyan/50">
+                    <p class="text-xs uppercase tracking-[0.4em] text-neonCyan">Spare</p>
+                    <h3 class="text-xl font-semibold mt-2">sci-hub.store</h3>
+                    <p class="text-sm text-slate-400">Latency 320 ms</p>
+                    <span class="font-mono text-xs text-neonCyan mt-3 inline-block">https://sci-hub.store</span>
+                </a>
+            </div>
+        </section>
+
+        <footer class="text-center text-sm text-slate-500">&copy; <span id="year"></span> Sci-Hub Email · static portal only.</footer>
+    </main>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Validate if string is a DOI
+        function isDOI(str) {
+            const doiPattern = /^10\.\d{4,}\/[^\s]+$/i;
+            const doiUrlPattern = /(?:https?:\/\/)?(?:dx\.)?doi\.org\/(10\.\d{4,}\/[^\s]+)/i;
+            if (doiPattern.test(str)) return { isDoi: true, doi: str };
+            const match = str.match(doiUrlPattern);
+            if (match) return { isDoi: true, doi: match[1] };
+            return { isDoi: false, doi: null };
+        }
+
+        // Validate if string is a URL
+        function isURL(str) {
+            try {
+                const url = new URL(str);
+                return url.protocol === 'http:' || url.protocol === 'https:';
+            } catch { return false; }
+        }
+
+        function handleOpen() {
+            const input = document.getElementById('search-input');
+            const error = document.getElementById('search-error');
+            const value = input.value.trim();
+            
+            if (!value) {
+                error.textContent = 'Input a DOI or URL first.';
+                error.classList.remove('hidden');
+                return;
+            }
+            error.classList.add('hidden');
+            
+            const doiCheck = isDOI(value);
+            if (doiCheck.isDoi) {
+                window.location.href = `paper.html?doi=${encodeURIComponent(doiCheck.doi)}`;
+                return;
+            }
+            
+            if (isURL(value)) {
+                window.location.href = `paper.html?url=${encodeURIComponent(value)}`;
+                return;
+            }
+            
+            // Invalid input - redirect to 404
+            window.location.href = '404.html';
+        }
+
+        document.getElementById('search-input').addEventListener('keypress', e => { if (e.key === 'Enter') handleOpen(); });
+
+        const clipboardHintEl = document.getElementById('clipboard-hint');
+        let clipboardHintTimer = null;
+
+        function showClipboardHint(message) {
+            if (!clipboardHintEl) return;
+            clipboardHintEl.textContent = message;
+            clipboardHintEl.classList.remove('hidden');
+            clearTimeout(clipboardHintTimer);
+            clipboardHintTimer = setTimeout(() => clipboardHintEl.classList.add('hidden'), 4000);
+        }
+
+        async function pasteFromClipboard() {
+            if (!navigator.clipboard?.readText) {
+                showClipboardHint('Clipboard access not supported.');
+                return;
+            }
+            try {
+                const text = (await navigator.clipboard.readText()).trim();
+                if (!text) {
+                    showClipboardHint('Clipboard was empty.');
+                    return;
+                }
+                const input = document.getElementById('search-input');
+                if (!input) return;
+                input.value = text;
+                showClipboardHint('Pasted from clipboard.');
+            } catch {
+                showClipboardHint('Clipboard access was blocked.');
+            }
+        }
+
+        function shuffleChildren(selector) {
+            const container = document.querySelector(selector);
+            if (!container) return;
+            const nodes = Array.from(container.children);
+            for (let i = nodes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [nodes[i], nodes[j]] = [nodes[j], nodes[i]];
+            }
+            nodes.forEach(node => container.appendChild(node));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            shuffleChildren('#mirror-grid');
+        });
+    </script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vbwfvoczfs");
+</script>
+</body>
+</html>

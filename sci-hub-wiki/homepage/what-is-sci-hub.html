@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci-Hub Status & Recovery Checklist</title>
+    <meta name="description" content="If Sci-Hub cannot find your paper, use this recovery plan with Scholay, Papaer, toolkits, and AI helpers.">
+    <link rel="canonical" href="https://sci-hub.wiki/what-is-sci-hub.html">
+    <meta property="og:title" content="Sci-Hub Recovery Checklist">
+    <meta property="og:description" content="Guided steps when Sci-Hub returns a blank page.">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        charcoal: '#0f172a',
+                        ink: '#1e293b',
+                        accent: '#ea580c',
+                        slate: '#94a3b8'
+                    },
+                    fontFamily: {
+                        sans: ['"Space Grotesk"', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"IBM Plex Mono"', 'SFMono-Regular', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+            background: radial-gradient(circle at top, #ffffff, #f1f5f9 70%);
+        }
+
+        .card {
+            border-radius: 20px;
+            border: 1px solid rgba(148, 163, 184, 0.35);
+            background: #fff;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+        }
+    </style>
+</head>
+
+<body class="text-ink min-h-screen">
+    <main class="max-w-5xl mx-auto px-5 py-10">
+        <header class="text-center mb-10">
+            <p class="text-xs uppercase tracking-[0.4em] text-slate mb-4">Sci-Hub Wiki</p>
+            <h1 class="text-4xl md:text-5xl font-semibold text-charcoal">When a DOI isn’t cached, follow this playbook</h1>
+            <p class="mt-4 text-lg text-slate md:w-3/4 mx-auto">
+                Our mirrors occasionally miss fresh uploads. The plan below walks you through alternative discovery paths that usually surface the PDF within an hour.
+            </p>
+        </header>
+
+        <section class="card p-6 mb-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div>
+                    <p class="text-xs uppercase tracking-[0.4em] text-slate mb-2">Request snapshot</p>
+                    <p class="font-mono text-sm text-slate">Last DOI: <span id="doi">10.1145/9999999.9999999</span></p>
+                    <p class="font-mono text-sm text-slate mt-1">Timestamp: <span id="stamp"></span></p>
+                </div>
+                <button id="copy-doi" class="px-5 py-2 bg-charcoal text-white rounded-full text-sm font-semibold">Copy DOI</button>
+            </div>
+            <p class="mt-4 text-slate">Token requests to all three mirrors were denied or timed out. Sessions were purged and the queue is clear for a retry. Use the routes below before attempting again.</p>
+        </section>
+
+        <section class="grid gap-6 md:grid-cols-2">
+            <article class="card p-6 flex flex-col gap-3">
+                <p class="text-xs uppercase tracking-[0.4em] text-slate">1 · Scholay</p>
+                <h2 class="text-2xl font-semibold text-charcoal">Meta-search for open copies</h2>
+                <p class="text-slate">Paste the DOI into Scholay. It crawls publisher APIs plus institutional repositories and often finds the OA PDF minutes before Sci-Hub caches it.</p>
+                <a class="mt-auto text-accent font-semibold" href="https://scholay.example.com" target="_blank">Open Scholay →</a>
+            </article>
+            <article class="card p-6 flex flex-col gap-3">
+                <p class="text-xs uppercase tracking-[0.4em] text-slate">2 · Papaer</p>
+                <h2 class="text-2xl font-semibold text-charcoal">Ask the mutual-aid community</h2>
+                <p class="text-slate">One click posts your DOI; volunteers reply with their copies or legal OA mirrors. Works best for niche journals or preprints stuck behind moderation.</p>
+                <a class="mt-auto text-accent font-semibold" href="https://papaer.example.com/new-request" target="_blank">Create help thread →</a>
+            </article>
+            <article class="card p-6 flex flex-col gap-3">
+                <p class="text-xs uppercase tracking-[0.4em] text-slate">3 · Toolset</p>
+                <h2 class="text-2xl font-semibold text-charcoal">Browse the research toolbox</h2>
+                <p class="text-slate">Jump into our curated index of open datasets, overlay journals, and dark archives. Sometimes the paper is already mirrored elsewhere.</p>
+                <a class="mt-auto text-accent font-semibold" href="guides/index.html">View tool collection →</a>
+            </article>
+            <article class="card p-6 flex flex-col gap-3">
+                <p class="text-xs uppercase tracking-[0.4em] text-slate">4 · AI Assist</p>
+                <h2 class="text-2xl font-semibold text-charcoal">Let GPT/Gemini hunt for you</h2>
+                <p class="text-slate">Use free AI chatbots to craft multi-engine queries, suggest alternative keywords, or draft polite author outreach messages.</p>
+                <div class="flex gap-3 mt-auto">
+                    <a class="flex-1 text-center border border-slate rounded-lg py-2 font-semibold text-charcoal" href="https://chat.openai.com" target="_blank">GPT</a>
+                    <a class="flex-1 text-center border border-slate rounded-lg py-2 font-semibold text-charcoal" href="https://gemini.google.com" target="_blank">Gemini</a>
+                </div>
+            </article>
+        </section>
+
+        <section class="card p-6 mt-10">
+            <p class="text-xs uppercase tracking-[0.4em] text-slate mb-3">Retry window</p>
+            <p class="text-slate">After completing at least two routes above, wait 15 minutes before hitting the mirrors again. When you do, start with <a class="text-accent font-semibold" href="https://sci-hub.email" target="_blank">sci-hub.email</a>—its cache usually updates first.</p>
+        </section>
+
+        <footer class="mt-12 text-center text-sm text-slate">
+            &copy; <span id="year"></span> Sci-Hub Wiki · fallback instructions only.
+        </footer>
+    </main>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const stamp = new Date().toLocaleString('en-US', {
+            year: 'numeric',
+            month: 'short',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        document.getElementById('stamp').textContent = stamp;
+        document.getElementById('copy-doi').addEventListener('click', () => {
+            const doi = document.getElementById('doi').textContent.trim();
+            navigator.clipboard.writeText(doi)
+                .then(() => document.getElementById('copy-doi').textContent = 'Copied!')
+                .catch(() => document.getElementById('copy-doi').textContent = 'Copy failed');
+            setTimeout(() => document.getElementById('copy-doi').textContent = 'Copy DOI', 1500);
+        });
+    </script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vbwfvoczfs");
+</script>
+</body>
+
+</html>

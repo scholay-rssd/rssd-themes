@@ -1,0 +1,9 @@
+# Robots.txt for sci-hub.bond
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://sci-hub.bond/sitemap.xml
+
+# Crawl-delay (optional, be nice to servers)
+Crawl-delay: 1

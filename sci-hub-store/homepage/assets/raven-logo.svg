@@ -1,0 +1,20 @@
+<svg width="280" height="120" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="body" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1f1f1f"/>
+      <stop offset="100%" stop-color="#050505"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+  </defs>
+  <rect width="280" height="120" rx="14" fill="#fff"/>
+  <path d="M40 90 L100 90 L90 110 L30 110 Z" fill="url(#book)" stroke="#b45309" stroke-width="2"/>
+  <path d="M160 90 L220 90 L210 110 L150 110 Z" fill="url(#book)" stroke="#b45309" stroke-width="2"/>
+  <path d="M80 88 C90 50 120 30 160 32 C210 34 235 60 230 88 L205 70 L235 95 C225 110 195 118 150 115 C120 113 95 105 80 88 Z" fill="url(#body)"/>
+  <circle cx="188" cy="60" r="8" fill="#fff"/>
+  <circle cx="190" cy="60" r="4" fill="#1f2937"/>
+  <path d="M226 66 C236 66 244 70 250 80 L230 75 L248 90 C244 98 236 104 224 108" fill="#e11d48"/>
+  <text x="90" y="58" font-family="'Crimson Text', 'Times New Roman', serif" font-size="42" fill="#991b1b">sci-hub</text>
+</svg>

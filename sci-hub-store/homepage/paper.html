@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Delivery | Sci-Hub Store</title>
+    <meta name="description" content="Sci-Hub paper delivery result - PDF viewer and paper metadata.">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config={theme:{extend:{colors:{moss:'#0b3d2e',fern:'#1d5c45',linen:'#f5f2eb'}}}};</script>
+    <style>
+        body { font-family: 'Work Sans', Inter, sans-serif; background: #f5f2eb; color: #0b3d2e; }
+        .card { background: #fff; border: 1px solid rgba(29,92,69,0.15); border-radius: 20px; box-shadow: 0 25px 60px rgba(11,61,46,0.08); }
+        .info-label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: #1d5c45; }
+        .loader { border: 4px solid #e5e5e5; border-top: 4px solid #1d5c45; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; }
+        .action-disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+        .hidden { display: none !important; }
+        .preview-panel { min-height: 65vh; }
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            font-weight: 600;
+            padding: 0.45rem 1rem;
+            transition: all 0.2s ease;
+        }
+        .status-pill.status-loading {
+            background: rgba(255,255,255,0.13);
+            color: rgba(255,255,255,0.85);
+            border: 1px solid rgba(255,255,255,0.35);
+        }
+        .status-pill.status-success {
+            background: rgba(255,255,255,0.22);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.45);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .status-pill.status-error {
+            background: #fff;
+            color: #7a151a;
+            border: 1px solid rgba(122,21,26,0.35);
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+    <header class="bg-white/80 backdrop-blur border-b border-fern/10 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+            <a href="index.html" class="flex items-center space-x-3">
+                <img src="scihub.png" alt="Sci-Hub" class="h-12 w-auto">
+                <div class="text-sm uppercase tracking-[0.4em] text-fern hidden sm:block">SCI-HUB STORE</div>
+            </a>
+            <a href="index.html" class="text-moss/70 hover:text-fern transition text-sm font-semibold">← New Search</a>
+        </div>
+    </header>
+
+    <main class="flex-1 w-full">
+        <section class="max-w-6xl mx-auto px-5 py-10">
+            <div class="grid gap-6 lg:grid-cols-[380px_1fr] items-start">
+                <div class="space-y-6">
+                    <div class="card p-6">
+                        <p class="info-label mb-3">Quick Actions</p>
+                        <div class="flex flex-wrap gap-3">
+                            <a href="index.html" class="px-5 py-3 bg-fern text-white font-semibold rounded-full shadow-md hover:bg-fern/90 transition">New Search</a>
+                            <a href="guides/search-by-doi.html" class="px-5 py-3 border border-fern/30 rounded-full font-semibold text-moss/80 hover:bg-fern/5 transition">DOI Tips</a>
+                        </div>
+                    </div>
+                    <div class="card p-6">
+                        <p class="info-label mb-3">Paper Details</p>
+                        <h2 id="paper-title" class="text-xl font-semibold leading-snug">Loading...</h2>
+                        <p id="paper-authors" class="mt-2 text-sm text-moss/70"></p>
+                        <div class="mt-4 text-sm text-moss/80">
+                            <p><strong>DOI:</strong> <span id="paper-doi" class="font-mono"></span></p>
+                        </div>
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <a id="download-btn" href="#" target="_blank" class="px-5 py-3 bg-fern text-white font-semibold rounded-full shadow-lg">Download PDF</a>
+                            <button id="copy-link-btn" type="button" class="px-5 py-3 border border-fern/30 rounded-full font-semibold hover:bg-fern/5 transition">Copy DOI</button>
+                        </div>
+                    </div>
+                    <div class="bg-fern text-white rounded-3xl p-6 md:p-7 shadow-xl">
+                        <div class="space-y-2">
+                            <p class="text-xs uppercase tracking-[0.3em] text-white/70">Request Status</p>
+                            <h1 id="status-heading" class="text-2xl md:text-3xl font-bold leading-tight">Retrieving Paper — Searching Mirrors</h1>
+                        </div>
+                        <div class="mt-4 flex flex-wrap items-center gap-3 text-sm">
+                            <span id="status-indicator" class="status-pill status-loading">Searching</span>
+                            <span id="doi-badge" class="px-4 py-2 rounded-full bg-white/10 border border-white/30 font-mono text-xs"></span>
+                        </div>
+                        <p id="status-description" class="text-sm text-white/80 mt-4">Cycling through Sci-Hub mirrors, LibGen relays, and cached archives.</p>
+                    </div>
+                </div>
+                <div class="card p-4 lg:p-6 flex flex-col">
+                    <div class="mb-4">
+                        <p class="info-label">PDF Preview</p>
+                    </div>
+                    <div class="flex-1 rounded-2xl overflow-hidden border border-fern/20 bg-linen relative preview-panel">
+                        <div id="preview-loading" class="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 text-center text-moss bg-white/85 backdrop-blur-sm border border-fern/20 pointer-events-none">
+                            <div class="loader"></div>
+                            <p class="text-lg font-semibold">Fetching paper...</p>
+                            <p id="loading-query" class="text-sm text-moss/70 font-mono">—</p>
+                            <p id="loading-source" class="text-sm text-fern font-medium">Connecting to LibGen gateway...</p>
+                        </div>
+                        <div id="preview-error" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 text-center bg-white/95 backdrop-blur-sm border border-fern/30 px-6 py-6">
+                            <div>
+                                <p class="text-xl font-semibold text-moss">Unable to unlock PDF</p>
+                                <p id="preview-error-message" class="text-sm text-moss/70"></p>
+                            </div>
+                            <div class="grid gap-3 w-full text-left sm:grid-cols-2">
+                                <a class="px-4 py-4 rounded-2xl border border-fern/30 hover:bg-fern/5 transition flex gap-3 items-start" href="https://enterscholar.com/c/papers/14" target="_blank" rel="noopener">
+                                    <span aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="7" cy="6.5" r="2.5"/>
+                                            <circle cx="17" cy="6.5" r="2.5"/>
+                                            <path d="M4.5 14.5c1.2-2 3-3 4.5-3s3.3 1 4.5 3"/>
+                                            <path d="M10.5 12l3 2.5c1 .8 2.5.8 3.5 0L20 12"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-base font-semibold text-moss">Request Community Help</p>
+                                        <p class="text-xs text-moss/70">Post on EnterScholar mutual aid.</p>
+                                    </div>
+                                </a>
+                                <a class="px-4 py-4 rounded-2xl border border-fern/30 hover:bg-fern/5 transition flex gap-3 items-start" href="https://www.scholay.com/" target="_blank" rel="noopener">
+                                    <span aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="11" cy="11" r="6"/>
+                                            <path d="M16 16l4 4"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-base font-semibold text-moss">Search on Scholay</p>
+                                        <p class="text-xs text-moss/70">Run this DOI through Scholay.</p>
+                                    </div>
+                                </a>
+                                <a class="px-4 py-4 rounded-2xl border border-fern/30 hover:bg-fern/5 transition flex gap-3 items-start" href="https://chat.scholay.com" target="_blank" rel="noopener">
+                                    <span aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M4 4h16v10H7l-3 3z"/>
+                                            <path d="M9 8h6"/>
+                                            <path d="M9 11h3"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-base font-semibold text-moss">Ask Free GPT‑5 Gemini</p>
+                                        <p class="text-xs text-moss/70">Chat.Scholay can suggest sources.</p>
+                                    </div>
+                                </a>
+                                <a class="px-4 py-4 rounded-2xl border border-fern/30 hover:bg-fern/5 transition flex gap-3 items-start" href="https://enterscholar.com/c/navi/21" target="_blank" rel="noopener">
+                                    <span aria-hidden="true">
+                                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1d5c45" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                                            <circle cx="12" cy="12" r="9"/>
+                                            <path d="M12 7l2.5 5.5L9 15z"/>
+                                        </svg>
+                                    </span>
+                                    <div>
+                                        <p class="text-base font-semibold text-moss">Browse Research Tools</p>
+                                        <p class="text-xs text-moss/70">Open the EnterScholar navigator.</p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <iframe id="pdf-frame" class="w-full h-[70vh] hidden" title="PDF Preview"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="mt-auto border-t border-fern/10 bg-white py-6">
+        <div class="max-w-6xl mx-auto px-5 text-center text-sm text-moss/60">
+            <p>&copy; <span id="year"></span> Sci-Hub Store</p>
+        </div>
+    </footer>
+
+    <script>
+        const API_URL = 'https://pdf.scholay.com/api/v1/pdf';
+        let currentParams = {};
+        let sourceInterval = null;
+        const previewLoading = document.getElementById('preview-loading');
+        const previewError = document.getElementById('preview-error');
+        const previewErrorMessage = document.getElementById('preview-error-message');
+        const pdfFrame = document.getElementById('pdf-frame');
+        const loadingQueryEl = document.getElementById('loading-query');
+        const loadingSourceEl = document.getElementById('loading-source');
+        const sources = [
+            'Searching Sci-Hub mirrors...',
+            'Connecting to LibGen gateway...',
+            'Checking CrossRef database...',
+            'Querying publisher servers...',
+            'Scanning academic archives...',
+            'Accessing Open Access repositories...',
+            'Searching PubMed Central...',
+            'Checking institutional proxies...',
+            'Connecting to shadow libraries...',
+            'Retrieving from backup nodes...'
+        ];
+
+        const downloadBtn = document.getElementById('download-btn');
+        const copyLinkBtn = document.getElementById('copy-link-btn');
+        const doiBadge = document.getElementById('doi-badge');
+        const paperDoiEl = document.getElementById('paper-doi');
+        const paperTitleEl = document.getElementById('paper-title');
+        const paperAuthorsEl = document.getElementById('paper-authors');
+        const statusHeadingEl = document.getElementById('status-heading');
+        const statusDescriptionEl = document.getElementById('status-description');
+        const statusIndicatorEl = document.getElementById('status-indicator');
+        const copyDefaultLabel = 'Copy DOI';
+        const copySuccessLabel = 'Copied!';
+        let currentQueryText = '';
+
+        const STATUS_CONTENT = {
+            loading: {
+                heading: 'Retrieving Paper — Searching Mirrors',
+                description: 'Cycling through Sci-Hub mirrors, LibGen relays, and cached archives.',
+                label: 'Searching'
+            },
+            success: {
+                heading: 'Access Granted — PDF Unlocked',
+                description: 'PDF unlocked successfully. Preview or download directly from this window.',
+                label: 'Unlocked'
+            },
+            error: {
+                heading: 'Request Failed — No PDF Found',
+                description: 'None of the mirrors returned a PDF. Use the fallback tools below.',
+                label: 'Unavailable'
+            }
+        };
+
+        const STATUS_CLASS = {
+            loading: 'status-pill status-loading',
+            success: 'status-pill status-success',
+            error: 'status-pill status-error'
+        };
+
+        function updateQueryDisplay(value) {
+            currentQueryText = value || '';
+            doiBadge.textContent = currentQueryText;
+            paperDoiEl.textContent = currentQueryText;
+        }
+
+        function setDownloadDisabled(isDisabled) {
+            downloadBtn.dataset.disabled = isDisabled ? 'true' : 'false';
+            downloadBtn.classList.toggle('action-disabled', isDisabled);
+            if (isDisabled) {
+                downloadBtn.removeAttribute('href');
+                downloadBtn.removeAttribute('download');
+            }
+        }
+
+        function setCopyDisabled(isDisabled) {
+            copyLinkBtn.disabled = isDisabled;
+            copyLinkBtn.classList.toggle('action-disabled', isDisabled);
+            if (isDisabled) {
+                copyLinkBtn.textContent = copyDefaultLabel;
+                copyLinkBtn.onclick = null;
+            } else {
+                copyLinkBtn.textContent = copyDefaultLabel;
+            }
+        }
+
+        setDownloadDisabled(true);
+        setCopyDisabled(true);
+
+        downloadBtn.addEventListener('click', (event) => {
+            if (downloadBtn.dataset.disabled === 'true') {
+                event.preventDefault();
+            }
+        });
+
+        function setStatus(state) {
+            const next = STATUS_CONTENT[state] || STATUS_CONTENT.loading;
+            statusHeadingEl.textContent = next.heading;
+            statusDescriptionEl.textContent = next.description;
+            statusIndicatorEl.textContent = next.label;
+            statusIndicatorEl.className = STATUS_CLASS[state] || STATUS_CLASS.loading;
+        }
+
+        function attachCopyHandler(query) {
+            if (!query) { return; }
+            copyLinkBtn.textContent = copyDefaultLabel;
+            copyLinkBtn.onclick = () => {
+                navigator.clipboard.writeText(query).then(() => {
+                    copyLinkBtn.textContent = copySuccessLabel;
+                    setTimeout(() => { copyLinkBtn.textContent = copyDefaultLabel; }, 2000);
+                });
+            };
+        }
+
+        function startFakeProgress() {
+            let index = 0;
+            loadingSourceEl.textContent = sources[0];
+            sourceInterval = setInterval(() => {
+                index = (index + 1) % sources.length;
+                loadingSourceEl.textContent = sources[index];
+            }, 2000);
+        }
+
+        function stopFakeProgress() {
+            if (sourceInterval) { clearInterval(sourceInterval); sourceInterval = null; }
+        }
+
+        function getQueryParams() {
+            const params = new URLSearchParams(window.location.search);
+            return { doi: params.get('doi'), url: params.get('url') };
+        }
+
+        async function fetchPDF(params) {
+            const { doi, url } = params;
+            currentParams = params;
+            const body = {};
+            let queryDisplay = '';
+            if (doi) { body.doi = doi; queryDisplay = doi; }
+            if (url) { body.pdf_url = url; queryDisplay = queryDisplay || url; }
+            loadingQueryEl.textContent = queryDisplay;
+            updateQueryDisplay(queryDisplay);
+            setStatus('loading');
+            previewError.classList.add('hidden');
+            previewLoading.classList.remove('hidden');
+            pdfFrame.classList.add('hidden');
+            setDownloadDisabled(true);
+            setCopyDisabled(true);
+            startFakeProgress();
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
+                });
+                if (!response.ok) throw new Error(`API returned ${response.status}`);
+                // API returns PDF binary directly
+                const blob = await response.blob();
+                if (blob.size < 100) throw new Error('No PDF found for this paper');
+                const pdfBlobUrl = URL.createObjectURL(blob);
+                showContent(pdfBlobUrl, doi || url);
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+
+        function showContent(pdfUrl, query) {
+            stopFakeProgress();
+            previewLoading.classList.add('hidden');
+            previewError.classList.add('hidden');
+            pdfFrame.classList.remove('hidden');
+            pdfFrame.src = pdfUrl;
+            updateQueryDisplay(query);
+            paperTitleEl.textContent = 'Research Paper';
+            paperAuthorsEl.textContent = '';
+            downloadBtn.href = pdfUrl;
+            downloadBtn.download = 'paper.pdf';
+           setDownloadDisabled(false);
+           setCopyDisabled(false);
+           attachCopyHandler(query);
+            setStatus('success');
+        }
+
+        function showError(message) {
+            stopFakeProgress();
+            pdfFrame.classList.add('hidden');
+            previewLoading.classList.add('hidden');
+            previewError.classList.remove('hidden');
+            previewErrorMessage.textContent = message || 'Please try one of the fallback mirrors below.';
+            setDownloadDisabled(true);
+            if (currentQueryText) {
+                setCopyDisabled(false);
+                attachCopyHandler(currentQueryText);
+            }
+            setStatus('error');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            const params = getQueryParams();
+            if (!params.doi && !params.url) { window.location.href = 'index.html'; return; }
+            fetchPDF(params);
+        });
+    </script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vbwfvoczfs");
+</script>
+</body>
+</html>

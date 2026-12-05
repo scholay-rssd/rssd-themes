@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs';
 // Web export templates are independent of desktop note-card/WeChat templates.
 // Every entry owns a stable site + section + output identity.
+const sciHubDesign=accent=>({paper:'#f8fafc',ink:'#0f172a',family:'sans',sections:{portal:[accent,'guide'],guides:[accent,'technical'],pages:[accent,'essay'],notes:[accent,'dispatch']}});
 const designs={
  'scholay-help':{paper:'#f4f7f5',ink:'#243b32',family:'sans',sections:{tutorials:['#28624d','guide'],demos:['#396781','technical'],methods:['#5a5a8c','technical'],updates:['#a0522d','dispatch'],archive:['#38624d','guide'],calendar:['#456e6b','ledger'],history:['#765c43','archive'],'open-source':['#4c6862','technical']}},
  'scholay-today':{paper:'#f8f5ed',ink:'#172b28',family:'serif',sections:{briefings:['#23634e','dispatch'],observations:['#6a473b','essay'],calendar:['#315d78','ledger'],history:['#79643e','archive'],resources:['#536938','guide'],'open-source':['#325f6c','technical'],collaboration:['#734d56','ledger'],courses:['#4c5276','guide']}},
@@ -13,6 +14,10 @@ const designs={
  piggytuck:{paper:'#fff5ed',ink:'#4a3633',family:'sans',sections:{works:['#a65d68','gallery'],'design-news':['#9a663e','dispatch'],icons:['#557b71','ledger'],'web-design':['#766093','technical'],archive:['#875d62','essay'],calendar:['#9b6039','ledger'],history:['#80634f','archive'],'open-source':['#49796f','technical']}},
  personal:{paper:'#f8f7f3',ink:'#303a3a',family:'sans',sections:{works:['#436d70','gallery'],'product-news':['#906e42','dispatch'],reflections:['#77614e','essay'],'academic-notes':['#5d6586','archive'],archive:['#65685f','essay'],calendar:['#7a704e','ledger'],history:['#5d717a','archive'],'open-source':['#55795c','guide']}},
  pets:{paper:'#fbf7ef',ink:'#423c2f',family:'sans',sections:{'pet-news':['#89723c','dispatch'],'daily-cat':['#a36753','gallery'],'daily-dog':['#537c61','guide'],'exotic-pets':['#6b6388','archive'],archive:['#8b614b','essay'],calendar:['#86663a','ledger'],history:['#79664e','archive'],'open-source':['#52735d','guide']}},
+ 'sci-hub-email':sciHubDesign('#2563eb'),
+ 'sci-hub-bond':sciHubDesign('#7c3aed'),
+ 'sci-hub-store':sciHubDesign('#c2410c'),
+ 'sci-hub-wiki':sciHubDesign('#9f1239'),
 };
 // Explicit legacy record categories remain readable even when no current
 // production column writes to them. They own templates too.

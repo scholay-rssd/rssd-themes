@@ -1,0 +1,17 @@
+<svg width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#dbeafe" stop-opacity="0.9"/>
+    </radialGradient>
+    <linearGradient id="beak" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+  </defs>
+  <circle cx="120" cy="120" r="110" fill="url(#bg)" stroke="#0f172a" stroke-width="6"/>
+  <path d="M60 150 C60 90 110 70 150 70 C170 72 183 80 190 90 L160 95 L190 118 C182 145 154 170 110 170 Z" fill="#0f172a"/>
+  <path d="M150 70 C175 68 194 79 208 100 L176 98 L204 120 C199 135 188 148 168 160" fill="url(#beak)"/>
+  <circle cx="150" cy="100" r="8" fill="#ffffff"/>
+  <text x="120" y="210" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="22" fill="#0f172a">SCI · HUB</text>
+</svg>

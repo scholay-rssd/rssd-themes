@@ -1,0 +1,18 @@
+<svg width="400" height="220" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="220" rx="28" fill="#0f172a"/>
+  <g stroke="#1e293b" stroke-width="1.2" opacity="0.6">
+    <path d="M40 40 H360"/>
+    <path d="M40 80 H360"/>
+    <path d="M40 120 H360"/>
+    <path d="M40 160 H360"/>
+    <path d="M40 200 H360"/>
+  </g>
+  <g stroke="#1e293b" stroke-width="1.2" opacity="0.6">
+    <path d="M80 30 V190"/>
+    <path d="M160 30 V190"/>
+    <path d="M240 30 V190"/>
+    <path d="M320 30 V190"/>
+  </g>
+  <text x="200" y="105" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="36" fill="#22d3ee">RECENT</text>
+  <text x="200" y="145" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="18" fill="#bae6fd">search cache</text>
+</svg>

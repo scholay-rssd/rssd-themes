@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Main Pages -->
+  <url>
+    <loc>https://sci-hub.bond/</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://sci-hub.bond/paper.html</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://sci-hub.bond/404.html</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  
+  <!-- Legal Pages -->
+  <url>
+    <loc>https://sci-hub.bond/privacy-policy.html</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sci-hub.bond/terms-of-service.html</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sci-hub.bond/about.html</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sci-hub.bond/contact.html</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://sci-hub.bond/disclaimer.html</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  
+  <!-- Guides Index -->
+  <url>
+    <loc>https://sci-hub.bond/guides/</loc>
+    <lastmod>2026-02-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  
+  <!-- Publisher Guides -->
+  <url><loc>https://sci-hub.bond/guides/download-ieee-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/download-elsevier-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/download-springer-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/download-wiley-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/download-nature-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  
+  <!-- Subject Guides -->
+  <url><loc>https://sci-hub.bond/guides/medical-research-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/computer-science-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/physics-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/chemistry-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/biology-papers.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  
+  <!-- Search Method Guides -->
+  <url><loc>https://sci-hub.bond/guides/search-by-doi.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/search-by-pmid.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/search-by-title.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/search-by-url.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  
+  <!-- Multi-language Guides -->
+  <url><loc>https://sci-hub.bond/guides/zh-guide.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/ja-guide.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://sci-hub.bond/guides/ko-guide.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>

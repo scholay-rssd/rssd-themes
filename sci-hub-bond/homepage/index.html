@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci-Hub Bond · Fast Mirror Entry</title>
+    <meta name="description" content="Minimal sci-hub.sg style relay on a white canvas. Paste a DOI or link and open the PDF instantly.">
+    <link rel="canonical" href="https://sci-hub.bond/">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bondBlack: '#0f172a',
+                        bondGray: '#6b7280',
+                        bondRed: '#c0352b'
+                    },
+                    fontFamily: {
+                        sans: ['"SF Pro Display"', '"Segoe UI"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace']
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        body {
+            font-family: 'SF Pro Display', 'Segoe UI', system-ui, sans-serif;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+        .card {
+            border-radius: 24px;
+            border: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body>
+    <main class="max-w-5xl mx-auto px-6 py-12 space-y-10">
+        <section class="flex justify-center">
+            <img src="scihub.png" alt="Sci-Hub" class="h-28 w-auto" loading="lazy">
+        </section>
+
+        <section class="card p-6 space-y-4 shadow-[0_8px_32px_rgba(15,23,42,0.08)]">
+            <div class="flex items-center justify-between text-xs uppercase tracking-[0.35em] text-bondGray">
+                <span>Lookup console</span>
+                <span>Step · 01</span>
+            </div>
+            <label for="search-input" class="text-sm font-semibold text-bondBlack">Paste DOI / URL</label>
+            <div class="relative">
+                <button type="button" onclick="pasteFromClipboard()" class="absolute left-4 top-1/2 -translate-y-1/2 text-bondGray hover:text-bondWine transition" aria-label="Paste from clipboard">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M8 4h12v16H4V8h4z"/>
+                        <path d="M8 4V2h8v2"/>
+                        <path d="M12 11v6"/>
+                        <path d="M9 14h6"/>
+                    </svg>
+                </button>
+                <input id="search-input" type="text" placeholder="10.1038/nphys1170 or https://doi.org/..." class="w-full rounded-2xl border-2 border-bondBlack/70 pl-12 pr-5 py-5 font-mono text-lg shadow-[0_10px_30px_rgba(15,23,42,0.08)] focus:outline-none focus:ring-4 focus:ring-bondRed/40">
+            </div>
+            <button onclick="handleOpen()" class="w-full rounded-2xl bg-bondRed text-white py-4 text-lg font-semibold tracking-[0.3em] flex items-center justify-center gap-2 hover:bg-[#a62d24] transition">
+                <span aria-hidden="true">🔑</span>
+                <span>OPEN</span>
+            </button>
+            <p id="search-error" class="text-sm text-red-500 hidden">Paste a DOI or valid URL first.</p>
+            <p id="clipboard-hint" class="text-xs text-bondWine/80 hidden">Detected a reference in your clipboard.</p>
+            <div class="flex flex-wrap gap-2 text-sm font-mono text-bondGray">
+                <button type="button" class="rounded-full border border-gray-200 px-4 py-2" onclick="prefillQuery('10.1038/nphys1170')">10.1038/nphys1170</button>
+                <button type="button" class="rounded-full border border-gray-200 px-4 py-2" onclick="prefillQuery('https://doi.org/10.1126/science.169.3946.635')">10.1126/science...</button>
+                <button type="button" class="rounded-full border border-gray-200 px-4 py-2" onclick="prefillQuery('https://www.nature.com/articles/s41586-020-2649-2')">nature.com/...</button>
+            </div>
+        </section>
+
+        <section class="flex flex-col items-center text-center space-y-4">
+            <p class="text-xs uppercase tracking-[0.6em] text-bondGray">Sci-Hub Bond Mirror</p>
+            <h1 class="text-3xl md:text-4xl font-semibold">Whiteboard-fast portal inspired by sci-hub.sg</h1>
+            <p class="text-base text-bondGray max-w-2xl">Only one purpose: accept a DOI, PMID, arXiv, or publisher URL and push it to the PDF relay. No extra effects, no hidden assets — just the logo upfront and a blank background for maximum responsiveness.</p>
+        </section>
+
+        <section id="mirror-grid" class="grid gap-4 md:grid-cols-3">
+            <article class="card p-5">
+                <p class="text-xs uppercase tracking-[0.35em] text-bondGray">bond</p>
+                <h2 class="mt-2 text-xl font-semibold">sci-hub.bond</h2>
+                <p class="text-sm text-bondGray">Primary rack · Reykjavik</p>
+                <a href="https://sci-hub.bond" target="_blank" rel="noopener" class="mt-3 inline-flex items-center text-sm font-mono text-bondRed">Open mirror →</a>
+            </article>
+            <article class="card p-5">
+                <p class="text-xs uppercase tracking-[0.35em] text-bondGray">email</p>
+                <h2 class="mt-2 text-xl font-semibold">sci-hub.email</h2>
+                <p class="text-sm text-bondGray">Relay tunnel · Amsterdam</p>
+                <a href="https://sci-hub.email" target="_blank" rel="noopener" class="mt-3 inline-flex items-center text-sm font-mono text-bondRed">Open mirror →</a>
+            </article>
+            <article class="card p-5">
+                <p class="text-xs uppercase tracking-[0.35em] text-bondGray">store</p>
+                <h2 class="mt-2 text-xl font-semibold">sci-hub.store</h2>
+                <p class="text-sm text-bondGray">Spare shelf · Toronto</p>
+                <a href="https://sci-hub.store" target="_blank" rel="noopener" class="mt-3 inline-flex items-center text-sm font-mono text-bondRed">Open mirror →</a>
+            </article>
+        </section>
+
+        <section class="grid gap-4 md:grid-cols-3">
+            <div class="card p-5 text-sm">
+                <p class="text-xs uppercase tracking-[0.35em] text-bondGray">Snapshot</p>
+                <p class="mt-2 text-2xl font-semibold">312</p>
+                <p class="text-bondGray">requests relayed today</p>
+            </div>
+            <div class="card p-5 text-sm">
+                <p class="text-xs uppercase tracking-[0.35em] text-bondGray">Last unlock</p>
+                <p class="mt-2 text-2xl font-semibold">08:43 UTC</p>
+                <p class="text-bondGray">browser POST → pdf.scholay.com</p>
+            </div>
+            <div class="card p-5 text-sm">
+                <p class="text-xs uppercase tracking-[0.35em] text-bondGray">Log</p>
+                <ul class="mt-2 space-y-1 text-bondGray">
+                    <li>• Nodes pinged 6 min ago</li>
+                    <li>• 0 takedowns last 24h</li>
+                    <li>• Same workflow as sci-hub.sg</li>
+                </ul>
+            </div>
+        </section>
+
+        <footer class="text-center text-sm text-bondGray">
+            &copy; <span id="year"></span> Sci-Hub Bond · Logo-forward minimal page · No PDFs stored locally.
+        </footer>
+    </main>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function isDOI(str) {
+            const doiPattern = /^10\.\d{4,}\/[\w\-\.\/()]+$/i;
+            const doiUrlPattern = /(?:https?:\/\/)?(?:dx\.)?doi\.org\/(10\.\d{4,}\/[\w\-\.\/()]+)/i;
+            if (doiPattern.test(str)) return { isDoi: true, doi: str };
+            const match = str.match(doiUrlPattern);
+            if (match) return { isDoi: true, doi: match[1] };
+            return { isDoi: false, doi: null };
+        }
+
+        function isURL(str) {
+            try {
+                const url = new URL(str);
+                return url.protocol === 'http:' || url.protocol === 'https:';
+            } catch {
+                return false;
+            }
+        }
+
+        function handleOpen() {
+            const input = document.getElementById('search-input');
+            const error = document.getElementById('search-error');
+            const value = input.value.trim();
+
+            if (!value) {
+                error.classList.remove('hidden');
+                return;
+            }
+
+            error.classList.add('hidden');
+            const doiCheck = isDOI(value);
+            if (doiCheck.isDoi) {
+                window.location.href = `paper.html?doi=${encodeURIComponent(doiCheck.doi)}`;
+                return;
+            }
+
+            if (isURL(value)) {
+                window.location.href = `paper.html?url=${encodeURIComponent(value)}`;
+                return;
+            }
+
+            window.location.href = '404.html';
+        }
+
+        function prefillQuery(sample) {
+            const input = document.getElementById('search-input');
+            input.value = sample;
+            input.focus();
+        }
+
+        document.getElementById('search-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleOpen();
+        });
+
+        const clipboardHintEl = document.getElementById('clipboard-hint');
+        let clipboardHintTimer = null;
+
+        function showClipboardHint(message) {
+            if (!clipboardHintEl) return;
+            clipboardHintEl.textContent = message;
+            clipboardHintEl.classList.remove('hidden');
+            clearTimeout(clipboardHintTimer);
+            clipboardHintTimer = setTimeout(() => clipboardHintEl.classList.add('hidden'), 4000);
+        }
+
+        async function pasteFromClipboard() {
+            if (!navigator.clipboard?.readText) {
+                showClipboardHint('Clipboard access not supported in this browser.');
+                return;
+            }
+            try {
+                const text = (await navigator.clipboard.readText()).trim();
+                if (!text) {
+                    showClipboardHint('Clipboard was empty.');
+                    return;
+                }
+                const input = document.getElementById('search-input');
+                if (!input) return;
+                input.value = text;
+                showClipboardHint('Pasted from clipboard.');
+            } catch {
+                showClipboardHint('Clipboard access was blocked.');
+            }
+        }
+
+        function shuffleChildren(selector) {
+            const container = document.querySelector(selector);
+            if (!container) return;
+            const nodes = Array.from(container.children);
+            for (let i = nodes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [nodes[i], nodes[j]] = [nodes[j], nodes[i]];
+            }
+            nodes.forEach(node => container.appendChild(node));
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            shuffleChildren('#mirror-grid');
+        });
+    </script>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "vbwfvoczfs");
+</script>
+</body>
+</html>
