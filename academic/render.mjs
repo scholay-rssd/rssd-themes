@@ -31,14 +31,15 @@ export async function renderAcademic({job,source,target,previousRoot,now,site,th
   await cp(join(target,'.seo'),target,{recursive:true,preserveTimestamps:true});await rm(join(target,'.seo'),{recursive:true});
   // Structured record images are separate public files. Do not load base64
   // blobs into the calendar client's initial JSON or change DB snapshots.
+  // Their sizes are read from the files under the build root, where the engine puts every picture.
   const withoutAssets=items=>items.map(({assets,...item})=>item);
   // Only the publisher produces this HTML. Never forward a supplied bodyHtml;
   // legacy plain-text notifications retain their original whitespace behavior.
   const calendarItems=[];
-  for(const {assets,bodyHtml,mathHtml,...item} of job.snapshot.data.year)calendarItems.push({...item,...recordMathHtml(item,['summary',...(!item.sectionId&&!assets?.length?['body']:[])]),...(item.body&&(item.sectionId||assets?.length)?{bodyHtml:renderArticle(item.body,{imageSizes:await imageSizeMap(assets,previousRoot)})}:{})});
+  for(const {assets,bodyHtml,mathHtml,...item} of job.snapshot.data.year)calendarItems.push({...item,...recordMathHtml(item,['summary',...(!item.sectionId&&!assets?.length?['body']:[])]),...(item.body&&(item.sectionId||assets?.length)?{bodyHtml:renderArticle(item.body,{imageSizes:await imageSizeMap(assets,target)})}:{})});
   await writeFile(join(target,'data.json'),JSON.stringify({...job.snapshot.data,year:calendarItems,history:withoutAssets(job.snapshot.data.history).map(({mathHtml,...item})=>({...item,...recordMathHtml(item,['factSummary','historicalSignificance'])}))}));
   await writeFile(join(target,'open-source.json'),JSON.stringify({...job.snapshot.openSource,items:withoutAssets(job.snapshot.openSource.items).map(({mathHtml,...item})=>({...item,...recordMathHtml(item,['summary','value'])}))}));
-  const calendar=await writeCalendarData(target,job.snapshot.data,Object.fromEntries(content.records.map(r=>[r.id,r.route])),previousRoot);
+  const calendar=await writeCalendarData(target,job.snapshot.data,Object.fromEntries(content.records.map(r=>[r.id,r.route])));
   await optimizeEntry(target,calendar);
   const hashes={};for(const file of ['data.json','open-source.json','content-catalog.json','archive-index.json','archive.js','seo-theme.js','index.html','sitemap.xml','robots.txt','content-feed.xml','rss-entry-state.json',...seo.rssFiles,...seo.mathFiles,...seo.sitemapFiles,...content.records.filter(r=>r.legacy.kind==='news').map(r=>r.route.slice(1)+'index.html'),'news/index.html','archive/index.html',...archiveSections.map(x=>'archive/'+x.slug+'/index.html')])hashes[file]=digest(await readFile(join(target,file),'utf8'));
   for(const file of ['calendar-index.json',calendar.year.slice(1),calendar.history.slice(1)])hashes[file]=digest(await readFile(join(target,file),'utf8'));
