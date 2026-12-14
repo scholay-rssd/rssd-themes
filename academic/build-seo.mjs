@@ -14,7 +14,7 @@ import {archiveSection,archiveSections,isVerified} from '../../../scripts/archiv
 import {buildArchive,courseLabels} from './archive-pages.mjs';
 import {validateNews} from '../../../admin/news.mjs';
 import {renderArticle,renderMathText,mathStyles} from '../../engine/article-math.mjs';
-import {imageSizeMap} from '../../engine/publication-assets.mjs';
+import {imageSizeMap,publicationAssetBytes} from '../../engine/publication-assets.mjs';
 import {articleStructures} from '../structures.mjs';
 import {renderFrontPage,frontPageGuard} from './front-page.mjs';
 import {writeMathAssets,mathStyleLoader} from '../../engine/math-assets.mjs';
@@ -52,6 +52,15 @@ const absolute = route => siteOrigin+route;
 export const ACADEMIC_STRUCTURES=Object.freeze(['contents','tables','image-rows']);
 const newsBody=(item,imageSizes)=>articleStructures({structures:ACADEMIC_STRUCTURES,record:item,records:[],body:articleBodyHeadings(renderArticle(item.markdown.replace(/^# [^\n]+\n+/,''),{imageSizes}))});
 const sizedArticle=async (markdown,item,root)=>renderArticle(markdown,{imageSizes:await imageSizeMap(item.assets,root)});
+// A saved feed entry's hash covers each picture's bytes as base64, from when items carried their pictures
+// inline. A picture listed by path is described the same way while its item is hashed, one item at a time, so
+// entries keep their times and the feeds do not move.
+const withPictureBytes=async (item,root)=>{
+  if(!(item.assets||[]).some(asset=>typeof asset.data!=='string'))return item;
+  const assets=[];
+  for(const asset of item.assets)assets.push(typeof asset.data==='string'?asset:{path:asset.path,data:(await publicationAssetBytes(asset,root)).toString('base64')});
+  return {...item,assets};
+};
 const stamp = value => String(value || '').replaceAll('-', ' 年 ').replace(/ 年 (\d{2})$/, ' 月 $1 日');
 const monthDay = value => {
   const [month,day]=String(value || '').split('-').map(Number);
@@ -146,7 +155,9 @@ export async function buildSeoSite({root=projectRoot,homepageRoot=root===project
   // On phones the bar scrolls sideways: open it with the current entry in view.
   const header=route=>fillNavigationSlot(originalHeader.replace(/href="#([^"]*)"/g,'href="/#$1"'),site,route)+'<script>addEventListener("load",function(){var n=document.querySelector(".site-header .section-nav"),a=n&&n.querySelector("[aria-current]");if(a&&n.scrollWidth>n.clientWidth)n.scrollLeft=a.getBoundingClientRect().left-n.getBoundingClientRect().left+n.scrollLeft-(n.clientWidth-a.offsetWidth)/2})</script>';
   let news=[];
-  try {news=JSON.parse(await readFile(join(root,'news.json'),'utf8')).items.map(item=>validateNews(item)).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));} catch(error){if(error.code!=='ENOENT')throw error;}
+  // A picture the engine has already placed under the build root is listed by path only; it is read from
+  // that file, so the bytes of every picture on the site are never held in memory together.
+  try {news=JSON.parse(await readFile(join(root,'news.json'),'utf8')).items.map(item=>validateNews(item,null,undefined,{publishedAssets:true})).sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id));} catch(error){if(error.code!=='ENOENT')throw error;}
   let savedRoutes={};
   try {savedRoutes=JSON.parse(await readFile(join(root,'permalinks.json'),'utf8'));} catch(error){if(error.code!=='ENOENT')throw error;}
   for(const [key,route] of Object.entries(savedRoutes)) {
@@ -219,10 +230,10 @@ export async function buildSeoSite({root=projectRoot,homepageRoot=root===project
 
 
   for(const item of [...news,...calendar,...history,...openSource]){
-    for(const asset of item.assets||[]){const target=join(output,asset.path);await mkdir(dirname(target),{recursive:true});await writeFile(target,Buffer.from(asset.data,'base64'));}
+    for(const asset of item.assets||[]){if(typeof asset.data!=='string')continue;const target=join(output,asset.path);await mkdir(dirname(target),{recursive:true});await writeFile(target,Buffer.from(asset.data,'base64'));}
   }
   for(const item of news){
-    const route=newsRoute(item),article=newsBody(item,await imageSizeMap(item.assets,previousRoot));
+    const route=newsRoute(item),article=newsBody(item,await imageSizeMap(item.assets,root));
     await writeRoute(route,lastmod=>pageShell({header,title:item.title+'｜'+SITE_NAME,description:excerpt(item.summary),route,lastmod,kind:'article',schema:[breadcrumb([{name:SITE_NAME,route:'/'},{name:'全部文章',route:'/archive/'},{name:sectionFor('news',item).name,route:'/archive/'+sectionFor('news',item).slug+'/'},{name:item.title,route}]),{'@type':'Article',headline:item.title,datePublished:item.date+'T00:00:00+08:00',author:{'@type':'Organization',name:item.author},publisher:{'@id':siteOrigin+'/#organization'},mainEntityOfPage:absolute(route)}],body:'<main class="seo-main"><nav class="breadcrumbs"><a href="/">首页</a><span>／</span><a href="/archive/">全部文章</a></nav><article class="record-page news-article"><p class="eyebrow">'+html(sectionFor('news',item).name)+' · '+html(item.date)+'</p><h1>'+html(item.title)+'</h1><p class="muted">'+html(item.author)+'</p>'+(publicRecord('news',item)?.course?'<p class="muted">'+courseLabels(publicRecord('news',item).course)+'</p>':'')+'<p class="lead">'+renderMathText(item.summary)+'</p>'+article.lead+'<div class="article-body">'+article.body+'</div></article></main>'}));
   }
 
@@ -230,7 +241,7 @@ export async function buildSeoSite({root=projectRoot,homepageRoot=root===project
     const route=calendarRoute(item);
     const date=item.end&&item.end!==item.start ? stamp(item.start)+' — '+stamp(item.end) : stamp(item.start);
     const summary=text(item.summary)||'已核验官网来源的科研日程记录。';
-    const notice=item.body?(item.assets?.length||item.sectionId?'<section class="article-body"><h2>通知摘要</h2>'+await sizedArticle(item.body,item,previousRoot)+'</section>':'<section><h2>通知摘要</h2><p>'+renderMathText(item.body)+'</p></section>'):'';
+    const notice=item.body?(item.assets?.length||item.sectionId?'<section class="article-body"><h2>通知摘要</h2>'+await sizedArticle(item.body,item,root)+'</section>':'<section><h2>通知摘要</h2><p>'+renderMathText(item.body)+'</p></section>'):'';
     await writeRoute(route,lastmod=>recordPage({header,route,lastmod,title:/^\(?untitled\)?$/i.test(item.title)?datedRecordTitle(item,''):item.title,seoTitle:datedRecordTitle(item,date),description:excerpt(summary),section:sectionFor('year',item).name,sectionRoute:'/archive/'+sectionFor('year',item).slug+'/',summary,
       details:[[(item.dateBasis||'').includes('发布日期')?'通知发布日期':'日程日期',date],['类别',item.category],['日期依据',item.dateBasis||'以来源原文为准'],['来源机构',item.sourceName||'未标明'],[item.sectionId?'来源记录':'核验状态',(item.dateBasis||'').includes('发布日期')?'事件日期未核实':item.provenance]],
       body:notice,links:[{label:item.sourceName||'原始来源',url:item.sourceUrl}],appRoute:'/#/year?date='+item.start}));
@@ -238,7 +249,7 @@ export async function buildSeoSite({root=projectRoot,homepageRoot=root===project
   for(const item of history) {
     const route=historyRoute(item);
     const summary=text(item.factSummary)||'历史学术事件记录。';
-    const significance=item.historicalSignificance?(item.assets?.length||item.sectionId?'<section class="article-body"><h2>学术意义</h2>'+await sizedArticle(item.historicalSignificance,item,previousRoot)+'</section>':'<section><h2>学术意义</h2><p>'+renderMathText(item.historicalSignificance)+'</p></section>'):'';
+    const significance=item.historicalSignificance?(item.assets?.length||item.sectionId?'<section class="article-body"><h2>学术意义</h2>'+await sizedArticle(item.historicalSignificance,item,root)+'</section>':'<section><h2>学术意义</h2><p>'+renderMathText(item.historicalSignificance)+'</p></section>'):'';
     await writeRoute(route,lastmod=>recordPage({header,route,lastmod,title:item.title,seoTitle:datedRecordTitle(item,item.year+' 年 '+monthDay(item.dateKey)),description:excerpt(summary),section:sectionFor('history',item).name,sectionRoute:'/archive/'+sectionFor('history',item).slug+'/',summary,
       details:[['发生时间',item.year+' 年 '+monthDay(item.dateKey)],['领域',item.domain],['事件类型',item.eventType||'学术事件'],['重要性',item.importance||'未标注']],
       body:significance,links:item.sources,appRoute:'/#/history?date='+item.dateKey}));
@@ -249,7 +260,7 @@ export async function buildSeoSite({root=projectRoot,homepageRoot=root===project
     const links=[{label:'项目原页',url:item.url},...(item.relatedUrl?[{label:'相关资料',url:item.relatedUrl}]:[])];
     const related=news.filter(x=>sectionFor('news',x).slug==='open-source'&&x.markdown.toLowerCase().includes(item.url.toLowerCase().replace(/\/$/,'')));
     const relatedBody=related.length?'<section><h2>项目解读</h2><ul class="source-list">'+related.map(x=>'<li><a href="'+newsRoute(x)+'">'+html(x.title)+'</a></li>').join('')+'</ul></section>':'';
-    const valueBody=item.value?(item.assets?.length||item.sectionId?'<section class="article-body"><h2>为何收录</h2>'+await sizedArticle(item.value,item,previousRoot)+'</section>':'<section><h2>为何收录</h2><p>'+renderMathText(item.value)+'</p></section>')+relatedBody:relatedBody;
+    const valueBody=item.value?(item.assets?.length||item.sectionId?'<section class="article-body"><h2>为何收录</h2>'+await sizedArticle(item.value,item,root)+'</section>':'<section><h2>为何收录</h2><p>'+renderMathText(item.value)+'</p></section>')+relatedBody:relatedBody;
     await writeRoute(route,lastmod=>recordPage({header,route,lastmod,title:item.title,description:excerpt(summary),section:sectionFor('openSource',item).name,sectionRoute:'/archive/'+sectionFor('openSource',item).slug+'/',summary,
       details:[['收录日期',item.date],['类别',item.category],['状态',item.status||'公开收录']],
       body:valueBody,links,appRoute:'/#/open-source'}));
@@ -257,7 +268,7 @@ export async function buildSeoSite({root=projectRoot,homepageRoot=root===project
 
   // Use eligible public records and the same frozen permalinks as article pages.
   const rssTimes=rssEntryTimes(previousRss,previous.pages,now);
-  for(const [items,route] of [[news,newsRoute],[openSource,sourceRoute],[calendar,calendarRoute],[history,historyRoute]])for(const item of items)rssTimes.updated(route(item),item);
+  for(const [items,route] of [[news,newsRoute],[openSource,sourceRoute],[calendar,calendarRoute],[history,historyRoute]])for(const item of items)rssTimes.updated(route(item),await withPictureBytes(item,root));
   const recentRecords=(items,route)=>[...items].sort((a,b)=>rssTimes.entries[route(b)].updated.localeCompare(rssTimes.entries[route(a)].updated)||route(b).localeCompare(route(a))).slice(0,20);
   const feedRecord=(kind,item,route,markdown)=>({title:item.title,summary:item.summary||item.factSummary||'',route,category:sectionFor(kind,item).name,date:kind==='news'?item.date:rssTimes.entries[route].updated.slice(0,10),markdown});
   const details=(item,body)=>body+'\n\n'+[item.start?'日程：'+item.start+(item.end?' 至 '+item.end:''):'',item.year?'历史日期：'+item.year+'-'+item.dateKey:'',...(item.sources||[{label:item.sourceName||'原始来源',url:item.sourceUrl||item.url}]).filter(x=>safeUrl(x.url)).map(x=>'['+(x.label||'原始来源')+']('+x.url+')')].filter(Boolean).join('\n\n');
