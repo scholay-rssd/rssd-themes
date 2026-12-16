@@ -4,7 +4,7 @@ import type { Locale } from './site-content';
 // **text** marks a section name.
 export const aboutCopy: Record<Locale, { title: string; paragraphs: [string, string, string]; elsewhere: string }> = {
   zh: {
-    title: '关于学术海',
+    title: '关于学术之海',
     paragraphs: [
       '学海无涯，以道驭术。为好奇的人，做更好的工具。我在 Scholay 做产品，也维护开源项目；这个站点是我整理项目、记录想法、与同行相遇的地方。',
       '**作品系列**汇总我维护的产品与项目；**产品资讯**和**产品随想**记录产品动态、实践与复盘；**学术札记**留下研究与学习的过程。',
