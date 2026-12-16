@@ -148,7 +148,7 @@ body{color:var(--scene-ink,var(--ink))}
 
 .giant-title{color:var(--scene-title,var(--paper))}.hero-bottom span:last-child{color:var(--scene-ink,var(--paper))}
 
-/* 小猪盖被: a creator first, with a whole cast of original sticker collections. */
+/* 小朱盖被: a creator first, with a whole cast of original sticker collections. */
 
 .brand span{font-family:system-ui,'PingFang SC','Microsoft YaHei',sans-serif;font-size:1.05rem;font-weight:900;letter-spacing:-.06em}
 .hello-card{top:29%;width:43%;max-width:620px;min-width:0;background:color-mix(in srgb,var(--blue),transparent 30%)}

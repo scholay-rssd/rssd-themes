@@ -48,8 +48,8 @@ export function PortfolioFooter({ locale }: { locale: Locale }) {
     <nav className="site-family" aria-label="其他站点">{[
       ['https://today.scholay.com/','Today','scholay-today'],
       ['https://xsime.com/','犀术 IME','xsime'],
-      ['https://www.piggytuck.com/','小猪盖被','piggytuck'],
-      ['https://pet.piggytuck.com/','小猪萌宠','pets'],
+      ['https://www.piggytuck.com/','小朱盖被','piggytuck'],
+      ['https://pet.piggytuck.com/','小朱萌宠','pets'],
       ['https://legis.wiki/','犀术智法','legis'],
       ['https://metho.scholay.com/','研究方法','metho'],
       ['https://enter.scholay.com/','学术之门','enter'],

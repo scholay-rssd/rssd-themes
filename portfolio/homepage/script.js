@@ -161,12 +161,12 @@ function openSticker(src, name, kind, alt) {
   document.querySelector('#dialog-kind').textContent = kind;
   const link = document.querySelector('#dialog-download');
   link.href = src;
-  link.download = `小猪盖被-${name}.${src.split('.').pop()}`;
+  link.download = `小朱盖被-${name}.${src.split('.').pop()}`;
   dialog.showModal();
 }
 function openMotion() {
   const item = motionItems[active];
-  openSticker(`assets/motion-${item.file}.gif`, item.name, '小猪盖被 / 企鹅豆 · 动态表情', item.alt);
+  openSticker(`assets/motion-${item.file}.gif`, item.name, '小朱盖被 / 企鹅豆 · 动态表情', item.alt);
 }
 document.querySelector('#view-motion').addEventListener('click', openMotion);
 document.querySelector('#motion-preview').addEventListener('click', openMotion);
@@ -424,7 +424,7 @@ function selectSeries(id, scroll = false) {
   seriesSelect.value = series.id;
   document.querySelector('#library-title').textContent = series.name;
   document.querySelector('#library-description').textContent = series.description;
-  document.querySelector('#library-category').textContent = `${series.kind} / 小猪盖被`;
+  document.querySelector('#library-category').textContent = `${series.kind} / 小朱盖被`;
   document.querySelector('#library-count').textContent = `${series.items.length} 张表情`;
   const cover = document.querySelector('#library-cover');
   cover.src = series.cover;
@@ -445,7 +445,7 @@ function selectSeries(id, scroll = false) {
     label.className = 'library-sticker-name';
     label.textContent = item.name;
     button.append(art, label);
-    button.addEventListener('click', () => openSticker(item.src, item.name, `小猪盖被 / ${series.name} · ${item.animated ? '动态' : '静态'}表情`, `${series.name}：${item.name}`));
+    button.addEventListener('click', () => openSticker(item.src, item.name, `小朱盖被 / ${series.name} · ${item.animated ? '动态' : '静态'}表情`, `${series.name}：${item.name}`));
     fragment.append(button);
   });
   stickerGrid.replaceChildren(fragment);

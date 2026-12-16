@@ -64,14 +64,14 @@
 | 犀术 IME | open-source | rail | technical | #487565 | [JSON](templates/xsime/open-source.json) |
 | 犀术 IME | input-methods | rail | technical | #44697d | [JSON](templates/xsime/input-methods.json) |
 | 犀术 IME | custom-keyboards | open | gallery | #79634e | [JSON](templates/xsime/custom-keyboards.json) |
-| 小猪盖被 | works | open | gallery | #a65d68 | [JSON](templates/piggytuck/works.json) |
-| 小猪盖被 | design-news | rule | dispatch | #9a663e | [JSON](templates/piggytuck/design-news.json) |
-| 小猪盖被 | icons | double | ledger | #557b71 | [JSON](templates/piggytuck/icons.json) |
-| 小猪盖被 | web-design | rail | technical | #766093 | [JSON](templates/piggytuck/web-design.json) |
-| 小猪盖被 | archive | quiet | essay | #875d62 | [JSON](templates/piggytuck/archive.json) |
-| 小猪盖被 | calendar | double | ledger | #9b6039 | [JSON](templates/piggytuck/calendar.json) |
-| 小猪盖被 | history | seal | archive | #80634f | [JSON](templates/piggytuck/history.json) |
-| 小猪盖被 | open-source | rail | technical | #49796f | [JSON](templates/piggytuck/open-source.json) |
+| 小朱盖被 | works | open | gallery | #a65d68 | [JSON](templates/piggytuck/works.json) |
+| 小朱盖被 | design-news | rule | dispatch | #9a663e | [JSON](templates/piggytuck/design-news.json) |
+| 小朱盖被 | icons | double | ledger | #557b71 | [JSON](templates/piggytuck/icons.json) |
+| 小朱盖被 | web-design | rail | technical | #766093 | [JSON](templates/piggytuck/web-design.json) |
+| 小朱盖被 | archive | quiet | essay | #875d62 | [JSON](templates/piggytuck/archive.json) |
+| 小朱盖被 | calendar | double | ledger | #9b6039 | [JSON](templates/piggytuck/calendar.json) |
+| 小朱盖被 | history | seal | archive | #80634f | [JSON](templates/piggytuck/history.json) |
+| 小朱盖被 | open-source | rail | technical | #49796f | [JSON](templates/piggytuck/open-source.json) |
 | 学术海 | works | open | gallery | #436d70 | [JSON](templates/personal/works.json) |
 | 学术海 | product-news | rule | dispatch | #906e42 | [JSON](templates/personal/product-news.json) |
 | 学术海 | reflections | quiet | essay | #77614e | [JSON](templates/personal/reflections.json) |
@@ -85,11 +85,11 @@
 | 学术海 | website-projects | rail | technical | #556d60 | [JSON](templates/personal/website-projects.json) |
 | 学术海 | open-tools | underline | guide | #65638b | [JSON](templates/personal/open-tools.json) |
 | 学术海 | academic-sites | seal | archive | #516c83 | [JSON](templates/personal/academic-sites.json) |
-| 小猪萌宠 | pet-news | rule | dispatch | #89723c | [JSON](templates/pets/pet-news.json) |
-| 小猪萌宠 | daily-cat | open | gallery | #a36753 | [JSON](templates/pets/daily-cat.json) |
-| 小猪萌宠 | daily-dog | underline | guide | #537c61 | [JSON](templates/pets/daily-dog.json) |
-| 小猪萌宠 | exotic-pets | seal | archive | #6b6388 | [JSON](templates/pets/exotic-pets.json) |
-| 小猪萌宠 | archive | quiet | essay | #8b614b | [JSON](templates/pets/archive.json) |
-| 小猪萌宠 | calendar | double | ledger | #86663a | [JSON](templates/pets/calendar.json) |
-| 小猪萌宠 | history | seal | archive | #79664e | [JSON](templates/pets/history.json) |
-| 小猪萌宠 | open-source | underline | guide | #52735d | [JSON](templates/pets/open-source.json) |
+| 小朱萌宠 | pet-news | rule | dispatch | #89723c | [JSON](templates/pets/pet-news.json) |
+| 小朱萌宠 | daily-cat | open | gallery | #a36753 | [JSON](templates/pets/daily-cat.json) |
+| 小朱萌宠 | daily-dog | underline | guide | #537c61 | [JSON](templates/pets/daily-dog.json) |
+| 小朱萌宠 | exotic-pets | seal | archive | #6b6388 | [JSON](templates/pets/exotic-pets.json) |
+| 小朱萌宠 | archive | quiet | essay | #8b614b | [JSON](templates/pets/archive.json) |
+| 小朱萌宠 | calendar | double | ledger | #86663a | [JSON](templates/pets/calendar.json) |
+| 小朱萌宠 | history | seal | archive | #79664e | [JSON](templates/pets/history.json) |
+| 小朱萌宠 | open-source | underline | guide | #52735d | [JSON](templates/pets/open-source.json) |
