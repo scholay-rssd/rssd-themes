@@ -16,7 +16,7 @@ export function PortfolioHeader({ locale, path = '' }: { locale: Locale; path?: 
   const matchLength = (base: string) => base === '/' ? (current === '/' ? 1 : 0) : current.startsWith(base) ? base.length : 0;
   const best = Math.max(0, ...navigation.map(item => item.href.includes('#') ? 0 : matchLength(item.href)));
   return <header className="site-header"><div className="topbar shell">
-    <Link className="site-brand" href={home} aria-label="学术之海 / Xueshuhai"><Image className="brand-mark" src="/brand/site-logo.webp?v=bw-v8-20261017" alt="" width={40} height={40} unoptimized /><span>学术之海<small>XUESHUHAI</small></span></Link>
+    <Link className="site-brand" href={home} aria-label="学术之海 / Xueshuhai"><Image className="brand-mark" src="/brand/site-logo.webp?v=a1-20261217" alt="" width={40} height={40} unoptimized /><span>学术之海<small>XUESHUHAI</small></span></Link>
     <nav className="section-nav" aria-label={locale === 'zh' ? '主导航' : 'Main navigation'}>
       {navigation.map((item, index) => {
         const [base, hash] = item.href.split('#');

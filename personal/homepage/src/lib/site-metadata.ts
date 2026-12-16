@@ -6,7 +6,7 @@ export const homeTitle = (locale: Locale) => `学术之海 · ${copy[locale].rol
 export const homeDescription = (locale: Locale) => copy[locale].intro;
 export const siteDescription = homeDescription('zh');
 export function shareMetadata(locale: Locale, url: string, title: string, description: string): Pick<Metadata, 'openGraph' | 'twitter'> {
-  const image = { url: new URL('/apple-touch-icon.png?v=bw-v8-20261017', siteUrl).href, width: 180, height: 180, alt: '学术之海' };
+  const image = { url: new URL('/apple-touch-icon.png?v=a1-20261217', siteUrl).href, width: 180, height: 180, alt: '学术之海' };
   return {
     openGraph: { type: 'website', locale: { zh: 'zh_CN', en: 'en_US', ja: 'ja_JP', fr: 'fr_FR', es: 'es_ES' }[locale], siteName: '学术之海', title, description, url: new URL(url, siteUrl).href, images: [image] },
     twitter: { card: 'summary', title, description, images: [image] },
@@ -21,7 +21,7 @@ export const siteMetadata: Metadata = {
   alternates: { canonical: '/', languages: { zh: '/', en: '/en/', ja: '/ja/', fr: '/fr/', es: '/es/', 'x-default': '/' } },
   ...shareMetadata('zh', '/', homeTitle('zh'), siteDescription),
   robots: { index: true, follow: true },
-  icons: { icon: [{url:'/favicon.ico?v=bw-v8-20261017',sizes:'16x16 32x32 48x48'},{url:'/favicon-32.png?v=bw-v8-20261017',type:'image/png',sizes:'32x32'}], apple: [{url:'/apple-touch-icon.png?v=bw-v8-20261017',sizes:'180x180'}] },
+  icons: { icon: [{url:'/favicon.ico?v=a1-20261217',sizes:'16x16 32x32 48x48'},{url:'/favicon-32.png?v=a1-20261217',type:'image/png',sizes:'32x32'}], apple: [{url:'/apple-touch-icon.png?v=a1-20261217',sizes:'180x180'}] },
 };
 
 export const siteViewport: Viewport = {
