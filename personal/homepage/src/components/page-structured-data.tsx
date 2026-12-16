@@ -13,10 +13,10 @@ export function PageStructuredData({ locale, path = '', title, description }: {
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'WebSite', '@id': websiteId, url: origin + '/', name: '学术海' },
+      { '@type': 'WebSite', '@id': websiteId, url: origin + '/', name: '学术之海' },
       {
         '@type': 'WebPage', '@id': url + '#webpage', url,
-        name: path ? `${title} · 学术海` : title,
+        name: path ? `${title} · 学术之海` : title,
         description, inLanguage: locale === 'zh' ? 'zh-CN' : locale,
         isPartOf: { '@id': websiteId },
       },

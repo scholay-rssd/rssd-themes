@@ -17,7 +17,7 @@ export function projectSummary(locale: Locale, slug: ProjectSlug) {
 }
 export function pageMetadata(locale: Locale, path: string, title: string, description: string): Metadata {
   const canonical = localePath(locale, path);
-  return { title, description, alternates: { canonical, languages: Object.fromEntries(languages.map(lang => [lang, localePath(lang, path)])) }, ...shareMetadata(locale, canonical, `${title} · 学术海`, description) };
+  return { title, description, alternates: { canonical, languages: Object.fromEntries(languages.map(lang => [lang, localePath(lang, path)])) }, ...shareMetadata(locale, canonical, `${title} · 学术之海`, description) };
 }
 
 export const projectCopy = {

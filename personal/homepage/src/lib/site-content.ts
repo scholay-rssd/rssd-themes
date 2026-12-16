@@ -14,7 +14,7 @@ type Copy = {
 export const copy: Record<Locale, Copy> = {
   zh: {
     nav: ['项目', '关于', '找到我'], eyebrow: '学术 · 产品 · 开放构建', role: 'Scholay 产品经理',
-    intro: '我是学术海，一个搞学术的软件产品经理。关注研究者怎样寻找、组织、表达知识，也喜欢把想法做成真正能用的工具。',
+    intro: '我是学术之海，一个搞学术的软件产品经理。关注研究者怎样寻找、组织、表达知识，也喜欢把想法做成真正能用的工具。',
     slogan: '学海无涯，以道驭术', explore: '看看我在做什么',
     workEyebrow: 'SELECTED WORK / 正在维护', workTitle: '把好奇心，做成工具。', workIntro: '这些项目围绕研究、写作与日常知识工作持续生长。', projectLink: '查看项目',
     connectEyebrow: 'ELSEWHERE / 其他地方', connectTitle: '在不同地方，继续聊。', connectIntro: '产品、学术和日常思考，散落在这些平台。',

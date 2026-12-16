@@ -14,7 +14,7 @@ const labels: Record<Locale, {
   benchText: string; keyboardAlt: string; rhinoAlt: string; pixelAlt: string; credit: string; capCredit: string;
 }> = {
   zh: {
-    greeting: '你好，我是学术海。欢迎来到我的小角落。',
+    greeting: '你好，我是学术之海。欢迎来到我的小角落。',
     profile: '学术软件产品经理 / Scholay', open: '打开项目',
     bench: 'FROM THE WORKBENCH / 工作台', benchTitle: '输入，也是一种思考方式。',
     benchText: '我也在探索分体式实体键盘。这里是我在 Blender 制作的模型：点按键帽，或在 3D 区域里用键盘试按，看看输入发生的瞬间。',
@@ -73,7 +73,7 @@ export function PersonalHome({ locale }: { locale: Locale }) {
           </div>
           <p className="greeting"><Sparkles size={16} aria-hidden="true" /> {l.greeting}</p>
           <div className="identity">
-            <div><p className="micro-label">{t.eyebrow}</p><h1 id="hero-title">{locale === 'zh' ? '学术海' : 'Xueshuhai'}<span>.</span></h1><p className="identity-role">{l.profile}</p></div>
+            <div><p className="micro-label">{t.eyebrow}</p><h1 id="hero-title">{locale === 'zh' ? '学术之海' : 'Xueshuhai'}<span>.</span></h1><p className="identity-role">{l.profile}</p></div>
             <div className="pixel-avatar"><Image src="/visuals/scholay-rhino-2d.png" width={256} height={256} alt={l.pixelAlt} unoptimized /></div>
           </div>
           <div className="hero-intro">
