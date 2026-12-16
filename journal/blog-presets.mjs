@@ -14,7 +14,7 @@ export const BLOG_SITES = Object.freeze({
   'mbti': {theme:'bear',feed:{all:'mixed',section:'list'},label:'PERSONALITY & ACADEMIA',mark:'型',heading:'类型与成长',structures:['infobox','see-also'],color:'#4f5d8f'},
   'scholay-mba': {theme:'papermod',feed:{all:'mixed',section:'list'},label:'BUSINESS & MANAGEMENT',mark:'商',heading:'商学与管理',structures:['byline','tables','neighbors'],color:'#7a3f32'},
   'scholay-journal': {theme:'xmin',feed:{all:'mixed',section:'list'},label:'JOURNALS & PUBLISHING',mark:'刊',heading:'期刊与投稿',structures:['fact-sheet','citations','toc'],color:'#2f5d7c'},
-  'scholay-help': {theme:'papermod',feed:{all:'list',section:'list'},label:'Scholay 帮助中心',mark:'S',heading:'最新教程与演示',color:'#28624d',structures:['toc','neighbors']},
+  'scholay-help': {theme:'papermod',feed:{all:'list',section:'list'},label:'帮助中心',mark:'S',heading:'最新教程与演示',color:'#28624d',structures:['toc','neighbors']},
   xsime: {theme:'papermod',feed:{all:'mixed',section:'list',sections:{'input-skins':'waterfall'}},label:'INPUT & IDEAS',mark:'犀',heading:'输入之间',color:'#385b49',structures:['toc','neighbors']},
   piggytuck: {theme:'archie',feed:{all:'waterfall',section:'waterfall'},label:'DESIGN NOTEBOOK',mark:'猪',heading:'创作手记',color:'#3949ac',structures:['image-rows','wide-figures']},
   personal: {theme:'bear',feed:{all:'list',section:'list'},label:'A PERSONAL JOURNAL',mark:'海',heading:'最近写下的',color:'#376c68',structures:['post-meta','reading-progress','neighbors']},
