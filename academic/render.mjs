@@ -12,7 +12,7 @@ import {writeCalendarData} from './calendar-data.mjs';
 import {optimizeEntry} from './entry-hints.mjs';
 import {addSocialMetadata} from '../../engine/social-metadata.mjs';
 import {familyFooter,familyIconEntries} from '../../engine/site-family.mjs';
-export const publicFiles=['reference.css','index.html','styles.css','atlas.css','open-source.css','calendar-workspace.css','theme.css','seo.css','seo-theme.js','archive.js','app.js','calendar-model.js','calendar-data.js','scholay-logo.png','social-preview.png','favicon.ico','BingSiteAuth.xml','googlec9da0a94ddf2a20d.html'];
+export const publicFiles=['reference.css','index.html','styles.css','atlas.css','open-source.css','calendar-workspace.css','theme.css','seo.css','seo-theme.js','archive.js','app.js','calendar-model.js','calendar-data.js','scholay-logo.png','social-preview.png','favicon.ico','favicon-32.png','apple-touch-icon.png','BingSiteAuth.xml','googlec9da0a94ddf2a20d.html'];
 async function listPublicAssets(root,prefix=''){const files=[];for(const e of await readdir(join(root,prefix),{withFileTypes:true})){const path=prefix+e.name;if(e.isDirectory())files.push(...await listPublicAssets(root,path+'/'));else if(e.isFile())files.push(path);else throw Error('Unexpected academic asset type');}return files;}
 export async function renderAcademic({job,source,target,previousRoot,now,site,theme,content}){
   const display=await renderDisplayModules({site,content,now});
