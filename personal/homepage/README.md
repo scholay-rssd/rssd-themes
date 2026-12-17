@@ -1,6 +1,6 @@
 # 学术之海 · 个人主页
 
-Scholay 产品经理「学术之海」的个人主页与项目档案。使用 Next.js 静态导出，`pnpm dev` 本地预览，`pnpm build` 生成 `out/`。
+Scholay 产品经理「学术海」的个人主页与项目档案。使用 Next.js 静态导出，`pnpm dev` 本地预览，`pnpm build` 生成 `out/`。
 
 ## 内容
 

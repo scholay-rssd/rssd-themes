@@ -1,3 +1,4 @@
+import type { SocialIcon } from './social-icons';
 export const languages = ['zh', 'en', 'ja', 'fr', 'es'] as const;
 export type Locale = (typeof languages)[number];
 export const isLocale = (value: string): value is Locale => languages.includes(value as Locale);
@@ -14,7 +15,7 @@ type Copy = {
 export const copy: Record<Locale, Copy> = {
   zh: {
     nav: ['项目', '关于', '找到我'], eyebrow: '学术 · 产品 · 开放构建', role: 'Scholay 产品经理',
-    intro: '我是学术之海，一个搞学术的软件产品经理。关注研究者怎样寻找、组织、表达知识，也喜欢把想法做成真正能用的工具。',
+    intro: '我是学术海，一个搞学术的软件产品经理。关注研究者怎样寻找、组织、表达知识，也喜欢把想法做成真正能用的工具。',
     slogan: '学海无涯，以道驭术', explore: '看看我在做什么',
     workEyebrow: 'SELECTED WORK / 正在维护', workTitle: '把好奇心，做成工具。', workIntro: '这些项目围绕研究、写作与日常知识工作持续生长。', projectLink: '查看项目',
     connectEyebrow: 'ELSEWHERE / 其他地方', connectTitle: '在不同地方，继续聊。', connectIntro: '产品、学术和日常思考，散落在这些平台。',
@@ -67,15 +68,15 @@ export const projects = [
   { name: 'Scholay', category: 'RESEARCH PLATFORM', url: 'https://www.scholay.com/', mark: '05' },
 ] as const;
 
-export const socialLinks = [
-  { name: '知乎', url: 'https://www.zhihu.com/people/1saac-hi/columns' },
-  { name: '哔哩哔哩', url: 'https://space.bilibili.com/470674394' },
-  { name: '抖音', url: 'https://www.douyin.com/user/MS4wLjABAAAAIBvEkX55Owe8DQDXS8-V-qnUhVgEHbqwznG_N6x92aPhYxHNntb9unek7TVwj79H' },
-  { name: 'Linux.do', url: 'https://linux.do/u/leowangling/summary' },
-  { name: 'EnterScholar', url: 'https://enterscholar.com/u/%E5%AD%A6%E6%9C%AF%E6%B5%B7/summary' },
-  { name: '即刻', url: 'https://web.okjike.com/u/82bea77f-e80f-4701-ac36-8e4d4336a999' },
-  { name: '掘金', url: 'https://juejin.cn/user/314894150803532' },
-  { name: '豆瓣', url: 'https://www.douban.com/people/199093371/' },
-  { name: 'X', url: 'https://x.com/IsaacLand150539' },
-  { name: 'Reddit', url: 'https://www.reddit.com/user/Due-Stress2565/' },
-] as const;
+export const socialLinks: readonly { name: string; handle: string; icon: SocialIcon; url: string }[] = [
+  { name: '知乎', handle: '学术海', icon: 'zhihu', url: 'https://www.zhihu.com/people/1saac-hi/columns' },
+  { name: '哔哩哔哩', handle: '学术海', icon: 'bilibili', url: 'https://space.bilibili.com/470674394' },
+  { name: '抖音', handle: '95961619378', icon: 'douyin', url: 'https://www.douyin.com/user/MS4wLjABAAAAIBvEkX55Owe8DQDXS8-V-qnUhVgEHbqwznG_N6x92aPhYxHNntb9unek7TVwj79H' },
+  { name: 'Linux.do', handle: '@leowangling', icon: 'linuxdo', url: 'https://linux.do/u/leowangling/summary' },
+  { name: 'EnterScholar', handle: '学术海', icon: 'enterscholar', url: 'https://enterscholar.com/u/%E5%AD%A6%E6%9C%AF%E6%B5%B7/summary' },
+  { name: '即刻', handle: '学术海', icon: 'jike', url: 'https://web.okjike.com/u/82bea77f-e80f-4701-ac36-8e4d4336a999' },
+  { name: '掘金', handle: '1saac', icon: 'juejin', url: 'https://juejin.cn/user/314894150803532' },
+  { name: '豆瓣', handle: 'ID 199093371', icon: 'douban', url: 'https://www.douban.com/people/199093371/' },
+  { name: 'X', handle: '@IsaacLand150539', icon: 'x', url: 'https://x.com/IsaacLand150539' },
+  { name: 'Reddit', handle: 'u/Due-Stress2565', icon: 'reddit', url: 'https://www.reddit.com/user/Due-Stress2565/' },
+];

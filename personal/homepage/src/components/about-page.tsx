@@ -1,6 +1,6 @@
-import { ArrowUpRight } from 'lucide-react';
 import { PortfolioFrame } from './portfolio-frame';
 import { aboutCopy } from '@/lib/about-content';
+import { SocialCard } from './social-card';
 import { socialLinks, type Locale } from '@/lib/site-content';
 
 // **text** → <strong>text</strong>; nothing else is interpreted.
@@ -17,11 +17,7 @@ export function AboutPage({ locale }: { locale: Locale }) {
     </section>
     <section className="content-section connect-section" id="connect">
       <div className="home-heading"><span className="section-index">ELSEWHERE</span><h2>{t.elsewhere}</h2></div>
-      <div className="social-grid">{socialLinks.map((social, index) => (
-        <a key={social.name} href={social.url} target="_blank" rel="noopener noreferrer">
-          <span>{String(index + 1).padStart(2, '0')}</span><strong>{social.name}</strong><ArrowUpRight size={16} />
-        </a>
-      ))}</div>
+      <div className="social-grid">{socialLinks.map(social => <SocialCard className="px hop" social={social} key={social.name} />)}</div>
     </section>
   </main></PortfolioFrame>;
 }

@@ -20,3 +20,9 @@ The input-scheme directory is derived from `scholay/rimes`'s `Catalog/input-sche
 author's own game, [scholay-game/scholay-game](https://github.com/scholay-game/scholay-game), converted to WebP.
 They are used under that repository's asset license (`ASSETS-LICENSE.md`). `public/visuals/rssd-workflow.svg` is the
 workflow diagram from [scholay-rssd/rssd](https://github.com/scholay-rssd/rssd).
+
+## Platform marks
+
+`src/lib/social-icons.ts` holds brand paths from [simple-icons](https://simpleicons.org) (CC0-1.0). The marks remain
+trademarks of their owners and only link to the author's accounts. `public/visuals/social/enterscholar.png` is the
+EnterScholar site icon from rssd-sites.
