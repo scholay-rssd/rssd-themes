@@ -58,6 +58,10 @@ body:has(.portfolio) { background: #0a0e1a; }
 .portfolio .px-heading p, .portfolio .px-heading small { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
 .portfolio .px-heading small { font-family: var(--mono); font-size: 12px; }
 
+.portfolio .px-heading.has-art { grid-template-columns: 88px minmax(0, 1fr); column-gap: 28px; align-items: center; max-width: none; }
+.portfolio .px-heading.has-art > :not(.section-art) { grid-column: 2; }
+.portfolio .px-heading.has-art .section-art { grid-column: 1; grid-row: 1 / span 3; width: 88px; height: 88px; margin: 4px; background: var(--surface); }
+
 /* Buttons. */
 .portfolio .px-button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 20px; background: var(--hot); color: var(--on-accent); font-weight: 800; font-size: 14px; text-decoration: none; }
 .portfolio .px-button.px-o { background: var(--hot); color: var(--on-accent); }
@@ -214,6 +218,8 @@ body:has(.portfolio) { background: #0a0e1a; }
   .portfolio .tales-panel { position: static; width: auto; margin-top: 24px; }
 }
 @media (max-width: 600px) {
+  .portfolio .px-heading.has-art { grid-template-columns: 64px minmax(0, 1fr); column-gap: 20px; }
+  .portfolio .px-heading.has-art .section-art { width: 64px; height: 64px; }
   .pixel-site .shell, .pixel-detail.shell { width: calc(100% - 32px); }
   .portfolio .repo-groups, .portfolio .shot-grid { grid-template-columns: 1fr; }
   .portfolio .hero-select { gap: 18px; }
