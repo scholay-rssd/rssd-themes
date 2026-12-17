@@ -13,3 +13,10 @@ The keyboard viewer uses Three.js under the MIT license, retained at `public/mod
 The XSIME project icon is from the RIMES `Logo/rimes-rhino.png` asset. The four iOS screenshots are native Release simulator renders from 2026-10-06, converted to WebP for this website.
 
 The input-scheme directory is derived from `scholay/rimes`'s `Catalog/input-schemes/index.json`. Each linked ZIP retains its upstream licenses, attribution, pinned revisions, and modification manifest. The website's code does not replace those licenses. Packages without redistribution permission, without host verification, with high resource requirements, or with known incomplete license attachments are linked to their upstream source instead of hosted here. See `docs/input-schemes.md` for the current exclusions and synchronization process.
+
+## 肖莱物语 · Scholay Tales
+
+`public/visuals/heroes/` and `public/visuals/tales/` are the hero portraits, key art and screenshots from the
+author's own game, [scholay-game/scholay-game](https://github.com/scholay-game/scholay-game), converted to WebP.
+They are used under that repository's asset license (`ASSETS-LICENSE.md`). `public/visuals/rssd-workflow.svg` is the
+workflow diagram from [scholay-rssd/rssd](https://github.com/scholay-rssd/rssd).

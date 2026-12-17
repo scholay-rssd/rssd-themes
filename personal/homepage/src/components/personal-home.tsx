@@ -1,12 +1,11 @@
-/* eslint-disable @next/next/no-html-link-for-pages -- These public content routes are served by the shared static engine, outside Next routing. */
-import { ProjectSections } from './project-sections';
-import { ArrowDown, ArrowRight, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { PortfolioHeader, PortfolioFooter, journalLabels } from './portfolio-frame';
-import { ProjectCards } from './project-pages';
 import { SplitKeyboard } from './split-keyboard';
 import { localePath, projectCopy } from '@/lib/project-content';
+import { featuredMedia, featuredSlugs, githubHomes, heroes, openCopy, releasesUrl, repoGroups } from '@/lib/open-source';
+import { HeroSelect, WorkbenchFlow } from './open-source-pages';
 import { copy, socialLinks, type Locale } from '@/lib/site-content';
 
 const labels: Record<Locale, {
@@ -59,51 +58,65 @@ const labels: Record<Locale, {
 export function PersonalHome({ locale }: { locale: Locale }) {
   const t = copy[locale];
   const l = labels[locale];
+  const o = openCopy[locale];
+  const detail = (slug: string) => localePath(locale, `projects/${slug}`);
   return (
-    <div className="portfolio" lang={locale === 'zh' ? 'zh-CN' : locale}>
+    <div className="portfolio pixel-site" lang={locale === 'zh' ? 'zh-CN' : locale}>
       <PortfolioHeader locale={locale} />
       <main className="shell">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-stage">
-            <div className="hero-stage-orbit orbit-one" /><div className="hero-stage-orbit orbit-two" />
-            <span className="stage-cross cross-one">✦</span><span className="stage-cross cross-two">✦</span>
-            <span className="stage-label stage-label-left">SCHOLAY<br />CURIOUS BY DESIGN</span>
-            <span className="stage-label stage-label-right">3D / RHINO<br />01 — ∞</span>
-            <Image className="hero-rhino" src="/visuals/scholay-rhino-3d.webp" width={640} height={640} alt={l.rhinoAlt} priority unoptimized />
+        <section className="px-hero" aria-labelledby="hero-title">
+          <p className="px-prompt">{o.prompt}</p>
+          <div className="px-identity">
+            <div><h1 id="hero-title">{locale === 'zh' ? '学术之海' : 'Xueshuhai'}<span>.</span></h1><p className="identity-role">{l.profile}</p></div>
+            <p className="px-headline">{o.headline[0]}<br />{o.headline[1]} <em>{o.headline[2]}</em></p>
           </div>
-          <p className="greeting"><Sparkles size={16} aria-hidden="true" /> {l.greeting}</p>
-          <div className="identity">
-            <div><p className="micro-label">{t.eyebrow}</p><h1 id="hero-title">{locale === 'zh' ? '学术之海' : 'Xueshuhai'}<span>.</span></h1><p className="identity-role">{l.profile}</p></div>
-            <div className="pixel-avatar"><Image src="/visuals/scholay-rhino-2d.png" width={256} height={256} alt={l.pixelAlt} unoptimized /></div>
-          </div>
-          <div className="hero-intro">
-            <p>{t.intro}</p><blockquote>{t.slogan}</blockquote>
-            <a className="solid-button" href="#work">{t.explore}<ArrowDown size={17} /></a>
-          </div>
+          <div className="px-intro"><p>{t.intro}</p><blockquote className="px-o">{t.slogan}</blockquote></div>
+          <div className="px-actions"><a className="px-button px-o hop" href="#work">{o.seeWork}<ArrowDown size={16} /></a><a className="px-button is-ghost px-c hop" href="#connect">{o.github}<ArrowUpRight size={16} /></a></div>
+          <div className="select-heading"><h2>{o.select}</h2><span>{o.selectNote}</span></div>
+          <HeroSelect locale={locale} />
         </section>
-        <section className="content-section work-section" id="work">
-          <div className="home-heading"><span className="section-index">01 / WORK</span><h2>{t.workTitle}</h2><p>{t.workIntro}</p></div>
-          <ProjectSections locale={locale} /><ProjectCards locale={locale} />
-          <Link className="project-archive-link" href={localePath(locale, "projects")}>{projectCopy[locale].projects}<ArrowRight size={17} /></Link>
+
+        <section className="px-section" id="work" aria-labelledby="new-title">
+          <div className="px-heading"><span className="section-index">{o.newIndex}</span><h2 id="new-title">{o.newTitle}</h2><small>{o.starsNote}</small></div>
+          <div className="featured-grid">{featuredSlugs.map(slug => { const f = o.featured[slug]; const m = featuredMedia[slug]; return <article className="featured-card px hop" key={slug}>
+            {m.image ? <Image className="featured-art" src={m.image} alt={m.alt[locale]} width={1600} height={900} unoptimized /> : <WorkbenchFlow locale={locale} compact />}
+            <div className="featured-copy"><span className="micro-label">{f.kicker}</span><h3>{f.title}</h3><p>{f.text}</p>
+              <ul className="repo-facts"><li>{m.repo}</li>{m.stars !== undefined && <li>★ {m.stars}</li>}<li>{f.facts}</li></ul>
+              <div className="featured-actions"><Link className="px-button px-o" href={detail(slug)}>{o.open}<ArrowRight size={15} /></Link>
+                <a className="px-button is-ghost px-c" href={slug === 'scholay-tales' ? releasesUrl : m.url} target="_blank" rel="noopener noreferrer">{slug === 'scholay-tales' ? o.play : 'GitHub'}<ArrowUpRight size={15} /></a></div>
+            </div></article>; })}</div>
         </section>
-        <section className="content-section journal-section" id="journal">
-          <div className="home-heading"><span className="section-index">JOURNAL / NOTES</span><h2>{journalLabels[locale][2]}</h2><p>{journalLabels[locale][3]}</p></div>
-          <div className="social-grid"><a href={locale==='en'?'/en/journal/':'/journal/'}><span>01</span><strong>{journalLabels[locale][0]}</strong><ArrowUpRight size={16}/></a><a href={locale==='en'?'/en/archive/':'/archive/'}><span>02</span><strong>{journalLabels[locale][1]}</strong><ArrowUpRight size={16}/></a></div>
+
+        <section className="px-section" aria-labelledby="all-title">
+          <div className="px-heading"><span className="section-index">{o.allIndex}</span><h2 id="all-title">{o.allTitle}</h2></div>
+          <div className="repo-groups">{repoGroups.map(group => <div className="repo-group" key={group.id}>
+            <h3>{group.name[locale]}<span>{String(group.items.length).padStart(2, '0')}</span></h3>
+            {group.items.map(item => { const inner = <><span className="repo-top"><strong>{item.title}</strong>{item.stars !== undefined && <span className="repo-stars">★ {item.stars}</span>}</span><span className="repo-path">{item.repo}</span><span className="repo-line">{item.line[locale]}</span><span className="repo-platforms">{item.platforms[locale]}</span></>;
+              return item.detail ? <Link className="repo-card px hop" href={detail(item.detail)} key={item.id}>{inner}</Link> : <a className="repo-card px hop" href={item.url} target="_blank" rel="noopener noreferrer" key={item.id}>{inner}</a>; })}
+          </div>)}</div>
+          <Link className="project-archive-link" href={localePath(locale, 'projects')}>{projectCopy[locale].projects}<ArrowRight size={17} /></Link>
         </section>
-        <section className="content-section bio-section" id="about">
-          <div className="home-heading"><span className="section-index">02 / ABOUT</span><h2>{t.aboutTitle}</h2></div>
-          <p className="about-lead">{t.aboutText}</p>
-          <div className="workbench" id="keyboard">
-            <SplitKeyboard locale={locale} />
-            <div className="workbench-copy"><span className="micro-label">{l.bench}</span><h3>{l.benchTitle}</h3><p>{l.benchText}</p>
-              <Image src="/visuals/scholay-rhino-typing.png" width={256} height={256} alt={l.pixelAlt} unoptimized />
-            </div>
-          </div>
+
+        <section className="px-section" id="keyboard" aria-labelledby="kb-title">
+          <div className="px-heading"><span className="section-index">{o.kbIndex}</span><h2 id="kb-title">{o.kbTitle}</h2></div>
+          <div className="workbench px"><SplitKeyboard locale={locale} /></div>
         </section>
-        <section className="content-section connect-section" id="connect">
-          <div className="home-heading"><span className="section-index">03 / ELSEWHERE</span><h2>{t.connectTitle}</h2><p>{t.connectIntro}</p></div>
+
+        <section className="px-section" id="journal" aria-labelledby="log-title">
+          <div className="px-heading"><span className="section-index">{o.logIndex}</span><h2 id="log-title">{journalLabels[locale][2]}</h2><p>{journalLabels[locale][3]}</p></div>
+          <div className="social-grid"><a className="px hop" href={locale === 'en' ? '/en/journal/' : '/journal/'}><span>01</span><strong>{journalLabels[locale][0]}</strong><ArrowUpRight size={16} /></a><a className="px hop" href={locale === 'en' ? '/en/archive/' : '/archive/'}><span>02</span><strong>{journalLabels[locale][1]}</strong><ArrowUpRight size={16} /></a></div>
+        </section>
+
+        <section className="px-section" id="about" aria-labelledby="about-title">
+          <div className="about-row"><Image className="pixelated px-o" src="/visuals/heroes/rhino.webp" width={96} height={96} alt={heroes[0].name[locale]} unoptimized />
+            <div className="px-heading"><span className="section-index">{o.aboutIndex}</span><h2 id="about-title">{t.aboutTitle}</h2><p className="about-lead">{t.aboutText}</p></div></div>
+        </section>
+
+        <section className="px-section" id="connect" aria-labelledby="connect-title">
+          <div className="px-heading"><h2 id="connect-title">{o.findMe}</h2><p>{t.connectIntro}</p></div>
+          <ul className="code-homes">{githubHomes.map(home => <li key={home.url}><a className="px hop" href={home.url} target="_blank" rel="noopener noreferrer">{home.label}<ArrowUpRight size={14} /></a></li>)}</ul>
           <div className="social-grid">{socialLinks.map((social, index) => (
-            <a key={social.name} href={social.url} target="_blank" rel="noopener noreferrer">
+            <a className="px hop" key={social.name} href={social.url} target="_blank" rel="noopener noreferrer">
               <span>{String(index + 1).padStart(2, '0')}</span><strong>{social.name}</strong><ArrowUpRight size={16} />
             </a>
           ))}</div>

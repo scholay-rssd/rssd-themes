@@ -5,6 +5,7 @@ import '../project-pages.css';
 import '../scheme-catalog.css';
 import '../split-keyboard.css';
 import '../color-mode.css';
+import '../pixel.css';
 
 export const metadata = siteMetadata;
 export const viewport = siteViewport;
