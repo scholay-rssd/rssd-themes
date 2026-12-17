@@ -61,9 +61,9 @@ export const copy: Record<Locale, Copy> = {
 
 export const projects = [
   { name: 'Scholay Today', category: 'RESEARCH READER', url: 'https://github.com/scholay/scholay-today', mark: '01' },
-  { name: 'RIMES', category: 'WRITING TOOL', url: 'https://github.com/scholay/rimes', mark: '02' },
-  { name: 'Scholay Skills', category: 'OPEN KNOWLEDGE', url: 'https://github.com/scholay/skills', mark: '03' },
-  { name: 'Scholay Wiki', category: 'PRODUCT KNOWLEDGE', url: 'https://github.com/scholay/scholay-wiki', mark: '04' },
+  { name: 'RIMES', category: 'WRITING TOOL', url: 'https://github.com/scholay-xsime/xsime', mark: '02' },
+  { name: 'Scholay Skills', category: 'OPEN KNOWLEDGE', url: 'https://github.com/scholay-academic/skills', mark: '03' },
+  { name: 'Scholay Wiki', category: 'PRODUCT KNOWLEDGE', url: 'https://github.com/scholay-academic/wiki', mark: '04' },
   { name: 'Scholay', category: 'RESEARCH PLATFORM', url: 'https://www.scholay.com/', mark: '05' },
 ] as const;
 

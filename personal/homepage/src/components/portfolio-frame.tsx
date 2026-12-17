@@ -44,7 +44,7 @@ export function PortfolioHeader({ locale, path = '' }: { locale: Locale; path?: 
 export function PortfolioFooter({ locale }: { locale: Locale }) {
   return <footer className="site-footer"><div className="shell footer-content">
     <span>© {new Date().getFullYear()} 学术之海 · XUESHUHAI</span><span><a href="https://github.com/janraasch/hugo-bearblog">Bear Blog</a> · <a href="/theme-license.txt">MIT</a></span><span>{copy[locale].footer}</span>
-    <span><a href="https://www.craftz.dog/" target="_blank" rel="noopener noreferrer">craftzdog</a> · 3D cap: <a href="https://poly.pizza/m/aWxhfEnYwl" target="_blank" rel="noopener noreferrer">J-Toastie</a> (<a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>)</span>
+    <span><a href="https://www.craftz.dog/" target="_blank" rel="noopener noreferrer">craftzdog</a></span>
     <nav className="site-family" aria-label="其他站点">{[
       ['https://today.scholay.com/','Today','scholay-today'],
       ['https://xsime.com/','犀术 IME','xsime'],

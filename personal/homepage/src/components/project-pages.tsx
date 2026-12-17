@@ -9,6 +9,7 @@ import { PortfolioFrame } from './portfolio-frame';
 import { SchemeCatalog, type SchemeCatalogData } from './scheme-catalog';
 import catalog from '@/lib/input-schemes.json';
 import { capabilityDescriptions } from '@/lib/project-capabilities';
+import { featuredSlugs, openCopy } from '@/lib/open-source';
 
 const symbols = ['◉', '⌘', '✳', '▤', '↗'];
 const moduleIcons = [Keyboard, MessageSquare, Layers, BookOpen];
@@ -42,6 +43,7 @@ export function ProjectIndex({ locale }: { locale: Locale }) {
   const t = projectCopy[locale];
   return <PortfolioFrame locale={locale} path="projects"><main className="shell project-main">
     <Breadcrumb locale={locale} /><header className="project-page-heading"><span className="section-index">WORK / ARCHIVE</span><h1>{t.indexTitle}</h1><p>{t.indexIntro}</p></header>
+    <ul className="code-homes is-shells" aria-label={openCopy[locale].newTitle}>{featuredSlugs.map((slug, i) => <li key={slug}><Link className="px hop" href={localePath(locale, `projects/${slug}`)}><b>{String.fromCharCode(65 + i)}</b>{openCopy[locale].featured[slug].title}<ArrowRight size={14} /></Link></li>)}</ul>
     <div className="project-spotlight-label"><span className="status-dot" />{t.recent} · XSIME</div><CatalogSpotlight locale={locale} />
     <ProjectSections locale={locale} /><ProjectCards locale={locale} />
   </main></PortfolioFrame>;
@@ -82,6 +84,6 @@ export function InputSchemePage({ locale }: { locale: Locale }) {
     <header className="project-page-heading"><span className="section-index">RIMES / INPUT SCHEMES</span><h1>{t.catalog}</h1><p>{t.catalogIntro}</p></header>
     <details className="scheme-import-guide"><summary><Package size={18} />{t.importTitle}<span>+</span></summary><ol>{t.importSteps.map(step => <li key={step}>{step}</li>)}</ol><p>{t.importNote}</p></details>
     <SchemeCatalog locale={locale} catalog={catalog as SchemeCatalogData} />
-    <div className="catalog-provenance"><span>{t.checked}</span><a href="https://github.com/scholay/rimes/blob/main/Catalog/input-schemes/README.md" target="_blank" rel="noopener noreferrer">{t.catalogSource}<ArrowUpRight size={13} /></a><a href="/downloads/rimes/SHA256SUMS" download>{t.checksum}<ArrowRight size={13} /></a></div>
+    <div className="catalog-provenance"><span>{t.checked}</span><a href="https://github.com/scholay-xsime/xsime/blob/main/Catalog/input-schemes/README.md" target="_blank" rel="noopener noreferrer">{t.catalogSource}<ArrowUpRight size={13} /></a><a href="/downloads/rimes/SHA256SUMS" download>{t.checksum}<ArrowRight size={13} /></a></div>
   </main></PortfolioFrame>;
 }

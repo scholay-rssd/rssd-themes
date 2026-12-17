@@ -7,6 +7,7 @@ import '../project-pages.css';
 import '../scheme-catalog.css';
 import '../split-keyboard.css';
 import '../color-mode.css';
+import '../pixel.css';
 
 export const dynamicParams = false;
 export function generateStaticParams() { return languages.filter(lang => lang !== 'zh').map(lang => ({ lang })); }

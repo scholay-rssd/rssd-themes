@@ -40,16 +40,16 @@ export const projectCopy = {
 
 export const projectResources: Record<ProjectSlug, { label: string; url: string }[]> = {
   'scholay-today': [{ label: 'Today', url: 'https://today.scholay.com/' }, { label: 'Archive', url: 'https://today.scholay.com/archive/' }, { label: 'Public source · historical versions', url: 'https://github.com/scholay/scholay-today' }],
-  rimes: [{ label: 'README', url: 'https://github.com/scholay/rimes#readme' }, { label: 'CHANGELOG', url: 'https://github.com/scholay/rimes/blob/main/CHANGELOG.md' }, { label: 'Plugins', url: 'https://github.com/scholay/rimes-plugins' }, { label: 'Bilibili · Demo', url: 'https://www.bilibili.com/video/BV17XuH6SEDg/' }, { label: 'RIME', url: 'https://rime.im/' }],
-  skills: [{ label: 'GitHub · Skills', url: 'https://github.com/scholay/skills' }, { label: 'Literature discovery', url: 'https://github.com/scholay/skills/tree/main/literature-discovery' }, { label: 'Evidence review', url: 'https://github.com/scholay/skills/tree/main/evidence-review' }],
-  'scholay-wiki': [{ label: 'GitHub · Wiki', url: 'https://github.com/scholay/scholay-wiki' }, { label: 'Navigation', url: 'https://github.com/scholay/scholay-wiki/blob/main/wiki/%E5%AF%BC%E8%88%AA.md' }, { label: 'Index', url: 'https://github.com/scholay/scholay-wiki/blob/main/wiki/%E7%B4%A2%E5%BC%95.md' }],
+  rimes: [{ label: 'README', url: 'https://github.com/scholay-xsime/xsime#readme' }, { label: 'CHANGELOG', url: 'https://github.com/scholay-xsime/xsime/blob/main/CHANGELOG.md' }, { label: 'Plugins', url: 'https://github.com/scholay-xsime/xsime-plugins' }, { label: 'Bilibili · Demo', url: 'https://www.bilibili.com/video/BV17XuH6SEDg/' }, { label: 'RIME', url: 'https://rime.im/' }],
+  skills: [{ label: 'GitHub · Skills', url: 'https://github.com/scholay-academic/skills' }, { label: 'Skill index', url: 'https://github.com/scholay-academic/skills#readme' }, { label: 'index.json', url: 'https://github.com/scholay-academic/skills/blob/main/index.json' }],
+  'scholay-wiki': [{ label: 'GitHub · Wiki', url: 'https://github.com/scholay-academic/wiki' }, { label: 'Pages', url: 'https://github.com/scholay-academic/wiki/tree/main/wiki/pages' }, { label: 'README', url: 'https://github.com/scholay-academic/wiki#readme' }],
   scholay: [{ label: 'Scholay', url: 'https://www.scholay.com/' }, { label: 'Features', url: 'https://www.scholay.com/features' }, { label: 'Wiki', url: 'https://www.scholay.com/wiki/all' }],
 };
 
 export const platformLinks = [
-  { name: 'macOS', label: '1.1.0', url: 'https://github.com/scholay/rimes/releases/tag/v1.1.0' },
-  { name: 'Windows', label: '1.1.0', url: 'https://github.com/scholay/rimes/releases/tag/windows-v1.1.0' },
-  { name: 'Android', label: '1.1.0', url: 'https://github.com/scholay/rimes/releases/tag/android-v1.1.0' },
+  { name: 'macOS', label: '1.1.0', url: 'https://github.com/scholay-xsime/xsime/releases/tag/v1.1.0' },
+  { name: 'Windows', label: '1.1.0', url: 'https://github.com/scholay-xsime/xsime/releases/tag/windows-v1.1.0' },
+  { name: 'Android', label: '1.1.0', url: 'https://github.com/scholay-xsime/xsime/releases/tag/android-v1.1.0' },
   { name: 'iOS', label: 'TestFlight', url: 'https://testflight.apple.com/join/Kdj9RB4q' },
-  { name: 'Linux', label: 'Fcitx5', url: 'https://github.com/scholay/rimes/blob/main/platforms/linux/ime/README.md' },
+  { name: 'Linux', label: 'Fcitx5', url: 'https://github.com/scholay-xsime/xsime/blob/main/platforms/linux/ime/README.md' },
 ];
