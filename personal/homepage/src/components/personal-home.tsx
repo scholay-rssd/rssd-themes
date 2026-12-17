@@ -5,6 +5,7 @@ import { PortfolioHeader, PortfolioFooter, journalLabels } from './portfolio-fra
 import { SplitKeyboard } from './split-keyboard';
 import { localePath, projectCopy } from '@/lib/project-content';
 import { featuredMedia, featuredSlugs, githubHomes, heroes, openCopy, releasesUrl, repoGroups } from '@/lib/open-source';
+import { SocialCard } from './social-card';
 import { HeroSelect, WorkbenchFlow } from './open-source-pages';
 import { copy, socialLinks, type Locale } from '@/lib/site-content';
 
@@ -13,7 +14,7 @@ const labels: Record<Locale, {
   benchText: string; keyboardAlt: string; rhinoAlt: string; pixelAlt: string; credit: string; capCredit: string;
 }> = {
   zh: {
-    greeting: '你好，我是学术之海。欢迎来到我的小角落。',
+    greeting: '你好，我是学术海。欢迎来到我的小角落。',
     profile: '学术软件产品经理 / Scholay', open: '打开项目',
     bench: 'FROM THE WORKBENCH / 工作台', benchTitle: '输入，也是一种思考方式。',
     benchText: '我也在探索分体式实体键盘。这里是我在 Blender 制作的模型：点按键帽，或在 3D 区域里用键盘试按，看看输入发生的瞬间。',
@@ -67,10 +68,10 @@ export function PersonalHome({ locale }: { locale: Locale }) {
         <section className="px-hero" aria-labelledby="hero-title">
           <p className="px-prompt">{o.prompt}</p>
           <div className="px-identity">
-            <div><h1 id="hero-title">{locale === 'zh' ? '学术之海' : 'Xueshuhai'}<span>.</span></h1><p className="identity-role">{l.profile}</p></div>
+            <div><h1 id="hero-title">{locale === 'zh' ? '学术海' : 'Xueshuhai'}<span>.</span></h1><p className="identity-role">{l.profile}</p></div>
             <p className="px-headline">{o.headline[0]}<br />{o.headline[1]} <em>{o.headline[2]}</em></p>
           </div>
-          <div className="px-intro"><p>{t.intro}</p><blockquote className="px-o">{t.slogan}</blockquote></div>
+          <div className="px-intro"><blockquote className="px-o">{t.slogan}</blockquote></div>
           <div className="px-actions"><a className="px-button px-o hop" href="#work">{o.seeWork}<ArrowDown size={16} /></a><a className="px-button is-ghost px-c hop" href="#connect">{o.github}<ArrowUpRight size={16} /></a></div>
           <div className="select-heading"><h2>{o.select}</h2><span>{o.selectNote}</span></div>
           <HeroSelect locale={locale} />
@@ -80,7 +81,7 @@ export function PersonalHome({ locale }: { locale: Locale }) {
           <div className="px-heading"><span className="section-index">{o.newIndex}</span><h2 id="new-title">{o.newTitle}</h2><small>{o.starsNote}</small></div>
           <div className="featured-grid">{featuredSlugs.map(slug => { const f = o.featured[slug]; const m = featuredMedia[slug]; return <article className="featured-card px hop" key={slug}>
             {m.image ? <Image className="featured-art" src={m.image} alt={m.alt[locale]} width={1600} height={900} unoptimized /> : <WorkbenchFlow locale={locale} compact />}
-            <div className="featured-copy"><span className="micro-label">{f.kicker}</span><h3>{f.title}</h3><p>{f.text}</p>
+            <div className="featured-copy"><span className="micro-label">{f.kicker}</span><h3>{f.title}</h3>
               <ul className="repo-facts"><li>{m.repo}</li>{m.stars !== undefined && <li>★ {m.stars}</li>}<li>{f.facts}</li></ul>
               <div className="featured-actions"><Link className="px-button px-o" href={detail(slug)}>{o.open}<ArrowRight size={15} /></Link>
                 <a className="px-button is-ghost px-c" href={slug === 'scholay-tales' ? releasesUrl : m.url} target="_blank" rel="noopener noreferrer">{slug === 'scholay-tales' ? o.play : 'GitHub'}<ArrowUpRight size={15} /></a></div>
@@ -103,23 +104,19 @@ export function PersonalHome({ locale }: { locale: Locale }) {
         </section>
 
         <section className="px-section" id="journal" aria-labelledby="log-title">
-          <div className="px-heading"><span className="section-index">{o.logIndex}</span><h2 id="log-title">{journalLabels[locale][2]}</h2><p>{journalLabels[locale][3]}</p></div>
+          <div className="px-heading"><span className="section-index">{o.logIndex}</span><h2 id="log-title">{journalLabels[locale][2]}</h2></div>
           <div className="social-grid"><a className="px hop" href={locale === 'en' ? '/en/journal/' : '/journal/'}><span>01</span><strong>{journalLabels[locale][0]}</strong><ArrowUpRight size={16} /></a><a className="px hop" href={locale === 'en' ? '/en/archive/' : '/archive/'}><span>02</span><strong>{journalLabels[locale][1]}</strong><ArrowUpRight size={16} /></a></div>
         </section>
 
         <section className="px-section" id="about" aria-labelledby="about-title">
           <div className="about-row"><Image className="pixelated px-o" src="/visuals/heroes/rhino.webp" width={96} height={96} alt={heroes[0].name[locale]} unoptimized />
-            <div className="px-heading"><span className="section-index">{o.aboutIndex}</span><h2 id="about-title">{t.aboutTitle}</h2><p className="about-lead">{t.aboutText}</p></div></div>
+            <div className="px-heading"><span className="section-index">{o.aboutIndex}</span><h2 id="about-title">{t.aboutTitle}</h2></div></div>
         </section>
 
         <section className="px-section" id="connect" aria-labelledby="connect-title">
-          <div className="px-heading"><h2 id="connect-title">{o.findMe}</h2><p>{t.connectIntro}</p></div>
+          <div className="px-heading"><h2 id="connect-title">{o.findMe}</h2></div>
           <ul className="code-homes">{githubHomes.map(home => <li key={home.url}><a className="px hop" href={home.url} target="_blank" rel="noopener noreferrer">{home.label}<ArrowUpRight size={14} /></a></li>)}</ul>
-          <div className="social-grid">{socialLinks.map((social, index) => (
-            <a className="px hop" key={social.name} href={social.url} target="_blank" rel="noopener noreferrer">
-              <span>{String(index + 1).padStart(2, '0')}</span><strong>{social.name}</strong><ArrowUpRight size={16} />
-            </a>
-          ))}</div>
+          <div className="social-grid">{socialLinks.map(social => <SocialCard className="px hop" social={social} key={social.name} />)}</div>
         </section>
       </main>
       <PortfolioFooter locale={locale} />

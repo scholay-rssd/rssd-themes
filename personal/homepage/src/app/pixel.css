@@ -84,7 +84,7 @@ body:has(.portfolio) { background: #0a0e1a; }
 
 /* Character select. */
 .portfolio .hero-select { list-style: none; margin: 0; padding: 4px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-.portfolio .hero-select li { position: relative; display: grid; gap: 6px; padding: 18px 18px 20px; background: var(--surface); }
+.portfolio .hero-select li { position: relative; display: grid; gap: 6px; padding: 14px 14px 16px; background: var(--surface); }
 .portfolio .hero-select li.is-selected { background: var(--raised); }
 .portfolio .hero-select img { width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; background: #0d1326; margin-bottom: 8px; }
 .portfolio .hero-tag { position: absolute; top: 10px; left: 10px; z-index: 1; padding: 4px 6px; background: var(--line); color: var(--text); font-family: var(--px-font); font-size: 9px; }
@@ -141,7 +141,7 @@ body:has(.portfolio) { background: #0a0e1a; }
 .portfolio .social-grid { gap: 20px; padding: 4px; }
 .portfolio .social-grid a { background: var(--surface); color: var(--text); border: 0; }
 .portfolio .social-grid a:hover { background: var(--raised); }
-.portfolio .social-grid a span { color: var(--accent); font-family: var(--px-font); font-size: 9px; font-weight: 400; }
+.portfolio .social-grid a > span:not(.social-text) { color: var(--accent); font-family: var(--px-font); font-size: 9px; font-weight: 400; }
 .portfolio .about-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 32px; align-items: start; }
 .portfolio .about-row img { background: var(--surface); margin: 4px; }
 .portfolio .about-lead { color: var(--body) !important; }
@@ -150,6 +150,18 @@ body:has(.portfolio) { background: #0a0e1a; }
 .portfolio .code-homes a:hover { color: var(--accent); }
 .portfolio .code-homes.is-shells a { font-family: inherit; font-weight: 800; }
 .portfolio .code-homes.is-shells b { font-family: var(--px-font); font-size: 10px; color: var(--hot-text); }
+
+/* Social cards: brand mark, platform, account. */
+.portfolio a.social-card { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 64px; padding: 12px 16px; background: var(--surface); color: var(--text); text-decoration: none; }
+.portfolio a.social-card:hover { background: var(--raised); }
+.portfolio .social-mark { width: 28px; height: 28px; display: block; color: var(--text); image-rendering: pixelated; }
+.portfolio .social-mark.is-zhihu { color: #0084ff; } .portfolio .social-mark.is-bilibili { color: #00a1d6; } .portfolio .social-mark.is-juejin { color: #1e80ff; }
+.portfolio .social-mark.is-douban { color: #2d963d; } .portfolio .social-mark.is-reddit { color: #ff4500; } .portfolio .social-mark.is-douyin { color: #fe2c55; }
+.portfolio .social-mark.is-letter { display: grid; place-items: center; background: #ffe411; color: #0a0e1a; font-size: 16px; font-weight: 900; }
+.portfolio .social-text { display: grid; gap: 2px; min-width: 0; }
+.portfolio .social-text strong { font-size: 14px; font-weight: 800; }
+.portfolio .social-text small { color: var(--accent); font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.portfolio .social-card svg.lucide { color: var(--muted); }
 
 /* Detail pages. */
 .portfolio .project-breadcrumb { color: var(--muted); font-family: var(--mono); font-size: 12px; }

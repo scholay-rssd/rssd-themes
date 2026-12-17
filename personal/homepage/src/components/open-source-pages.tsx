@@ -20,7 +20,7 @@ export function HeroSelect({ locale, size = 200 }: { locale: Locale; size?: numb
   return <ol className="hero-select">{heroes.map((hero, index) => <li className={index === 0 ? 'px-o is-selected' : 'px'} key={hero.id}>
     <span className="hero-tag">P{index + 1}</span>
     <Image className="pixelated" src={hero.image} alt={`${hero.name[locale]} · ${hero.animal[locale]}`} width={size} height={size} unoptimized />
-    <b>{hero.name[locale]}</b><span className="hero-kind">{hero.animal[locale]} ◆ {hero.weapon[locale]}</span><span className="hero-line">{hero.line[locale]}</span>
+    <b>{hero.name[locale]}</b>
   </li>)}</ol>;
 }
 
