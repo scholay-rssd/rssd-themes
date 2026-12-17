@@ -4,9 +4,9 @@ import Link from 'next/link';
 import { PortfolioHeader, PortfolioFooter, journalLabels } from './portfolio-frame';
 import { SplitKeyboard } from './split-keyboard';
 import { localePath, projectCopy } from '@/lib/project-content';
-import { featuredMedia, featuredSlugs, githubHomes, heroes, openCopy, releasesUrl, repoGroups } from '@/lib/open-source';
+import { featuredMedia, featuredSlugs, githubHomes, openCopy, releasesUrl, repoGroups } from '@/lib/open-source';
 import { SocialCard } from './social-card';
-import { HeroSelect, WorkbenchFlow } from './open-source-pages';
+import { WorkbenchFlow } from './open-source-pages';
 import { copy, socialLinks, type Locale } from '@/lib/site-content';
 
 const labels: Record<Locale, {
@@ -73,12 +73,10 @@ export function PersonalHome({ locale }: { locale: Locale }) {
           </div>
           <div className="px-intro"><blockquote className="px-o">{t.slogan}</blockquote></div>
           <div className="px-actions"><a className="px-button px-o hop" href="#work">{o.seeWork}<ArrowDown size={16} /></a><a className="px-button is-ghost px-c hop" href="#connect">{o.github}<ArrowUpRight size={16} /></a></div>
-          <div className="select-heading"><h2>{o.select}</h2><span>{o.selectNote}</span></div>
-          <HeroSelect locale={locale} />
         </section>
 
         <section className="px-section" id="work" aria-labelledby="new-title">
-          <div className="px-heading"><span className="section-index">{o.newIndex}</span><h2 id="new-title">{o.newTitle}</h2><small>{o.starsNote}</small></div>
+          <div className="px-heading has-art"><Image className="section-art pixelated px" src="/visuals/heroes/gorilla.webp" width={88} height={88} alt="" unoptimized /><span className="section-index">{o.newIndex}</span><h2 id="new-title">{o.newTitle}</h2><small>{o.starsNote}</small></div>
           <div className="featured-grid">{featuredSlugs.map(slug => { const f = o.featured[slug]; const m = featuredMedia[slug]; return <article className="featured-card px hop" key={slug}>
             {m.image ? <Image className="featured-art" src={m.image} alt={m.alt[locale]} width={1600} height={900} unoptimized /> : <WorkbenchFlow locale={locale} compact />}
             <div className="featured-copy"><span className="micro-label">{f.kicker}</span><h3>{f.title}</h3>
@@ -89,7 +87,7 @@ export function PersonalHome({ locale }: { locale: Locale }) {
         </section>
 
         <section className="px-section" aria-labelledby="all-title">
-          <div className="px-heading"><span className="section-index">{o.allIndex}</span><h2 id="all-title">{o.allTitle}</h2></div>
+          <div className="px-heading has-art"><Image className="section-art pixelated px" src="/visuals/heroes/giraffe.webp" width={88} height={88} alt="" unoptimized /><span className="section-index">{o.allIndex}</span><h2 id="all-title">{o.allTitle}</h2></div>
           <div className="repo-groups">{repoGroups.map(group => <div className="repo-group" key={group.id}>
             <h3>{group.name[locale]}<span>{String(group.items.length).padStart(2, '0')}</span></h3>
             {group.items.map(item => { const inner = <><span className="repo-top"><strong>{item.title}</strong>{item.stars !== undefined && <span className="repo-stars">★ {item.stars}</span>}</span><span className="repo-path">{item.repo}</span><span className="repo-line">{item.line[locale]}</span><span className="repo-platforms">{item.platforms[locale]}</span></>;
@@ -99,7 +97,7 @@ export function PersonalHome({ locale }: { locale: Locale }) {
         </section>
 
         <section className="px-section" id="keyboard" aria-labelledby="kb-title">
-          <div className="px-heading"><span className="section-index">{o.kbIndex}</span><h2 id="kb-title">{o.kbTitle}</h2></div>
+          <div className="px-heading has-art"><Image className="section-art pixelated px" src="/visuals/heroes/zebra.webp" width={88} height={88} alt="" unoptimized /><span className="section-index">{o.kbIndex}</span><h2 id="kb-title">{o.kbTitle}</h2></div>
           <div className="workbench px"><SplitKeyboard locale={locale} /></div>
         </section>
 
@@ -109,7 +107,7 @@ export function PersonalHome({ locale }: { locale: Locale }) {
         </section>
 
         <section className="px-section" id="about" aria-labelledby="about-title">
-          <div className="about-row"><Image className="pixelated px-o" src="/visuals/heroes/rhino.webp" width={96} height={96} alt={heroes[0].name[locale]} unoptimized />
+          <div className="about-row"><Image className="pixelated px-o" src="/visuals/heroes/rhino.webp" width={96} height={96} alt="" unoptimized />
             <div className="px-heading"><span className="section-index">{o.aboutIndex}</span><h2 id="about-title">{t.aboutTitle}</h2></div></div>
         </section>
 
