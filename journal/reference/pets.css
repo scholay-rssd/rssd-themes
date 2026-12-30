@@ -1,12 +1,15 @@
-/* 小朱萌宠 — picture almanac: warm cream page, cocoa ink, rounded photo cards,
-   one colour per section (matching each category's article accent). This file
-   is pets' single visual source; the skin keeps only the same tokens.
+/* 小朱萌宠 — the piglet's planet: cream page, cornflower and orange, oversized
+   rounded headings and the logo's eyepatch piglet as host. One colour per
+   section (matching each category's article accent). This file is pets' single
+   visual source; the skin keeps only the same tokens.
    System fonts only: web fonts are slow or blocked for many readers in China. */
 body[data-site=pets][data-design]{
-  --paper:light-dark(#fffaf3,#1b1511);--card:light-dark(#fff,#241c16);--soft:light-dark(#fbeedd,#2e241c);
-  --ink:light-dark(#2e2118,#f6ece2);--muted:light-dark(#6e5b4b,#c7b4a3);--line:light-dark(#f0e1cc,#3a2e24);
-  --accent:light-dark(#b5501a,#ffab73);
-  --cat:light-dark(#b4532a,#ff9d70);--dog:light-dark(#3f7a52,#8fd3a3);--exotic:light-dark(#6a4fa3,#c3a8ff);--news:light-dark(#2f6690,#8cc4ef);
+  --paper:light-dark(#fdf8ea,#171525);--card:light-dark(#fff,#221f36);--soft:light-dark(#f4ecd6,#2c2844);
+  --ink:light-dark(#2b2350,#f3eefc);--muted:light-dark(#625b7c,#bdb5d2);--line:light-dark(#e6dcc2,#3b3657);
+  --accent:light-dark(#b8431a,#ff9c70);
+  --cat:light-dark(#c04a1c,#ff9c70);--dog:light-dark(#3f7a52,#8fd3a3);--exotic:light-dark(#6a4fa3,#c3a8ff);--news:light-dark(#3558b8,#9db8ff);
+  --sky:light-dark(#d5e3fc,#232a55);--blue:light-dark(#3f63cf,#a9bfff);--planet:light-dark(#f0713d,#c9532a);
+  --display:"Yuanti SC",ui-rounded,"SF Pro Rounded","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   --round:ui-rounded,"SF Pro Rounded","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
   background:var(--paper);color:var(--ink);font-family:var(--round)}
 [data-site=pets][data-design] [data-section]{--sec:var(--accent)}
@@ -17,14 +20,25 @@ body[data-site=pets][data-design]{
 [data-site=pets][data-design] a:hover{color:inherit}
 
 /* Header: rounded brand and pill navigation. */
-[data-site=pets][data-design] .site-header{min-height:80px;border-bottom:0}
+[data-site=pets][data-design] .site-header{min-height:96px;border-bottom:0}
 [data-site=pets][data-design] .brand{font:800 24px/1.2 var(--round);letter-spacing:.01em}
 [data-site=pets][data-design] .brand .site-logo,[data-site=pets][data-design] .brand .brand-monogram{border-radius:50%}
 [data-site=pets][data-design] .site-header nav{gap:6px;font-size:14px}
 [data-site=pets][data-design] .site-header nav a{padding:8px 16px;border-radius:999px;font-weight:700}
 [data-site=pets][data-design] .site-header nav a:hover{background:var(--soft)}
 [data-site=pets][data-design] .site-header nav a[aria-current=page]{background:var(--ink);color:var(--paper);text-decoration:none}
-[data-site=pets][data-design] .site-header nav a.github-mark{background:none}
+[data-site=pets][data-design] .site-header nav a.github-mark.github-mark{align-self:center;padding:0;background:none}
+/* The guestbook and about links sit under the site name, spanning exactly its width. Logo, name, menu and
+   language switch share one centre line (--mid); the links hang below it. They stay in the nav: only their place on the page changes. */
+[data-site=pets][data-design] .site-header{position:relative;--mid:calc(50% - 11px)}
+[data-site=pets][data-design] .site-header:has([data-nav=guestbook]) .brand{grid-template-columns:48px auto;column-gap:14px;min-height:48px}
+[data-site=pets][data-design] .site-header:has([data-nav=guestbook]) .brand .site-logo{width:48px;height:48px}
+[data-site=pets][data-design] .site-header:has([data-nav=guestbook]) .brand>span:not(.brand-monogram){line-height:26px}
+[data-site=pets][data-design] .site-header:has([data-nav=guestbook]){min-height:104px;padding-bottom:22px}
+[data-site=pets][data-design] .site-header nav{flex-wrap:nowrap}
+[data-site=pets][data-design] .site-header nav a:is([data-nav=guestbook],[data-nav=about]){position:absolute;z-index:1;top:calc(var(--mid) + 24px);left:62px;padding:2px 0;border-radius:4px;background:none;color:var(--muted);font:600 13px/18px var(--round)}
+[data-site=pets][data-design] .site-header nav a[data-nav=about]{left:calc(62px + 97px - 2em)}
+[data-site=pets][data-design] .site-header nav a:is([data-nav=guestbook],[data-nav=about]):is(:hover,[aria-current=page]){background:none;color:var(--accent)}
 
 /* Shared pieces. */
 [data-site=pets][data-design] .pt-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--sec) 13%,var(--card));color:var(--sec);font:700 12px/1.2 var(--round);letter-spacing:.02em}
@@ -34,53 +48,70 @@ body[data-site=pets][data-design]{
    size) minus the site-name band at the foot of published pictures, so only
    that band is trimmed. */
 [data-site=pets][data-design] .pt-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .35s ease}
-[data-site=pets][data-design] a:hover .pt-photo img,[data-site=pets][data-design] .pt-daily:hover img{transform:scale(1.04)}
+[data-site=pets][data-design] a:hover .pt-photo img{transform:scale(1.04)}
 
-/* Home: greeting and today's cat and dog. */
-[data-site=pets][data-design] .pt-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center;padding:40px 0 48px}
-[data-site=pets][data-design] .pt-kicker{display:inline-block;margin:0 0 20px;padding:7px 14px;border-radius:999px;background:var(--soft);color:var(--accent);font:800 13px/1 var(--round)}
-[data-site=pets][data-design] .pt-greeting h1{margin:0 0 18px;font:800 clamp(34px,4.4vw,54px)/1.18 var(--round);letter-spacing:-.01em}
-[data-site=pets][data-design] .pt-greeting p:last-child{margin:0;max-width:24em;font-size:17px;line-height:1.85;color:var(--muted)}
-[data-site=pets][data-design] .pt-dailies{display:flex;gap:18px;align-items:flex-start}
-[data-site=pets][data-design] .pt-daily{position:relative;display:block;flex:var(--ar,1) 1 0;min-width:0;aspect-ratio:var(--ar,1);overflow:hidden;border-radius:14px;background:var(--soft);color:#fff;box-shadow:0 18px 40px -24px rgba(46,33,24,.55)}
-[data-site=pets][data-design] .pt-daily:hover{color:#fff;text-decoration:none}
-[data-site=pets][data-design] .pt-daily img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .35s ease}
-[data-site=pets][data-design] .pt-daily>div{position:absolute;inset:auto 0 0;padding:70px 20px 20px;background:linear-gradient(transparent,rgba(20,12,6,.78))}
-[data-site=pets][data-design] .pt-daily .pt-chip{background:light-dark(#fff,#2a2019);color:var(--sec)}
-[data-site=pets][data-design] .pt-daily h2{margin:12px 0 6px;font:800 21px/1.4 var(--round);color:#fff}
-[data-site=pets][data-design] .pt-daily time{font-size:12px;font-weight:600;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+/* Home hero: a full-width sky, the slogan across it, and the piglet on its planet between today's cat and dog.
+   The border image paints the band past the page column, edge to edge, without a seam. */
+body[data-site=pets][data-design]:has(.pt-hero) .site-header,[data-site=pets][data-design] .pt-hero,[data-site=pets][data-design] .pt-band{border-image:conic-gradient(var(--band) 0 0) fill 0/0/0 100vmax}
+body[data-site=pets][data-design]:has(.pt-hero) .site-header,[data-site=pets][data-design] .pt-hero{--band:var(--sky)}
+/* The planet is drawn inside the page width (a wider box makes phones zoom the page out); 100vw still
+   counts a desktop scrollbar, so the page clips those few pixels. */
+body[data-site=pets][data-design]:has(.pt-hero){overflow-x:clip}
+[data-site=pets][data-design] .pt-hero{position:relative;isolation:isolate;padding:29px 0 56px;margin:-1px 0 56px;text-align:center}
+[data-site=pets][data-design] .pt-hero::after{content:"";position:absolute;z-index:-1;left:50%;bottom:0;width:100vw;height:170px;transform:translateX(-50%);background:radial-gradient(max(750px,65vw) 100% at 50% 100%,var(--planet) 99.7%,transparent)}
+[data-site=pets][data-design] .pt-greeting h1{margin:0;font:900 clamp(46px,8vw,100px)/1.12 var(--display);letter-spacing:-.02em;color:var(--blue);text-wrap:balance}
+[data-site=pets][data-design] .pt-greeting h1 span{display:inline-block}
+[data-site=pets][data-design] .pt-greeting p{margin:14px auto 0;font-size:18px;line-height:1.7;color:var(--ink)}
+[data-site=pets][data-design] .pt-stage{display:grid;grid-template:1fr repeat(4,auto)/minmax(0,1fr) 400px minmax(0,1fr);gap:0 4px;align-items:end;margin-top:30px}
+[data-site=pets][data-design] .pt-pig{grid-area:1/2/-1/3;display:block;width:100%;height:auto;margin-bottom:36px}
+[data-site=pets][data-design] .pt-pig{transform-origin:50% 94%;animation:pt-sway 5s ease-in-out infinite}
+@keyframes pt-sway{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+/* Both cards share the stage rows, so label, picture, title and date line up however long a title is. */
+[data-site=pets][data-design] .pt-daily{display:grid;grid-row:2/6;grid-template-rows:subgrid;justify-self:center;box-sizing:border-box;width:min(100%,264px);margin-bottom:36px;padding:16px 14px 18px;border-radius:22px;background:var(--card);color:var(--ink);text-align:center;box-shadow:0 18px 34px -22px rgba(43,35,80,.6);transition:transform .2s ease}
+[data-site=pets][data-design] .pt-daily:first-child{grid-column:1}
+[data-site=pets][data-design] .pt-daily:last-child{grid-column:3}
+[data-site=pets][data-design] .pt-daily:hover{transform:translateY(-4px);text-decoration:none}
+[data-site=pets][data-design] .pt-label{color:var(--sec);font:800 20px/1.3 var(--round)}
+/* Square mat; the picture keeps its own shape on it, whichever side is longer. */
+[data-site=pets][data-design] .pt-daily .pt-photo{display:grid;place-items:center;box-sizing:border-box;width:100%;aspect-ratio:1;margin-top:12px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--sec) 16%,var(--card))}
+[data-site=pets][data-design] .pt-daily .pt-photo img{width:min(100%,calc(100%*var(--ar,1)));height:auto;aspect-ratio:var(--ar,1);border-radius:8px}
+[data-site=pets][data-design] .pt-daily h2{align-self:start;margin:14px 0 6px;font:800 17px/1.4 var(--round);text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+[data-site=pets][data-design] .pt-daily time{font-size:12px;font-weight:600;color:var(--muted)}
 
-/* Home: sections as coloured cards. */
-[data-site=pets][data-design] .pt-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 56px;padding:0;border:0}
-[data-site=pets][data-design] .pt-section{display:grid;gap:6px;padding:20px 20px 18px;border-radius:12px;background:color-mix(in srgb,var(--sec) 9%,var(--card));border:1px solid color-mix(in srgb,var(--sec) 22%,transparent);color:inherit;transition:transform .15s ease}
-[data-site=pets][data-design] .pt-section:hover{transform:translateY(-3px);text-decoration:none}
-[data-site=pets][data-design] .pt-section b{font:800 18px/1.3 var(--round);color:var(--sec)}
-[data-site=pets][data-design] .pt-section small{font-size:13px;line-height:1.6;color:var(--muted)}
-[data-site=pets][data-design] .pt-section em{font:700 12px/1.4 var(--round);font-style:normal;color:var(--sec)}
+/* Home: sections as solid colour blocks, the count as large as the name. */
+[data-site=pets][data-design] .pt-sections{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 72px;padding:0;border:0}
+[data-site=pets][data-design] .pt-section{display:grid;grid-template-rows:auto 1fr auto;gap:6px;min-height:168px;box-sizing:border-box;padding:22px;border-radius:18px;background:var(--sec);color:var(--paper);transition:transform .15s ease}
+[data-site=pets][data-design] .pt-section:hover{transform:translateY(-4px);color:var(--paper);text-decoration:none}
+[data-site=pets][data-design] .pt-section b{font:900 26px/1.2 var(--display)}
+[data-site=pets][data-design] .pt-section small{font-size:14px;line-height:1.6;color:inherit}
+[data-site=pets][data-design] .pt-section em{justify-self:end;font:900 30px/1 var(--display);font-style:normal}
 
-/* Home: latest stories and the exotic pets picture index. */
-[data-site=pets][data-design] .pt-block{margin:0 0 56px}
-[data-site=pets][data-design] .pt-head{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 20px}
-[data-site=pets][data-design] .pt-head h2{margin:0;font:800 26px/1.3 var(--round)}
-[data-site=pets][data-design] .pt-head a{font-weight:700;color:var(--accent)}
-[data-site=pets][data-design] .pt-gallery{display:grid;gap:18px}
-[data-site=pets][data-design] .pt-card{position:relative;display:block;flex:var(--ar,1.33) 1 0;min-width:0;aspect-ratio:var(--ar,1.33);overflow:hidden;border-radius:12px;background:color-mix(in srgb,var(--sec,var(--accent)) 14%,var(--soft));color:#fff;box-shadow:0 14px 30px -24px rgba(46,33,24,.6)}
-[data-site=pets][data-design] .pt-card:hover{color:#fff;text-decoration:none}
-[data-site=pets][data-design] .pt-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .35s ease}
-[data-site=pets][data-design] .pt-card:hover>img{transform:scale(1.04)}
-[data-site=pets][data-design] .pt-card:not(:has(img))::before{content:"🐾";position:absolute;top:22%;left:50%;transform:translateX(-50%);font-size:44px;opacity:.5}
-[data-site=pets][data-design] .pt-mask{position:absolute;inset:auto 0 0;display:grid;justify-items:start;gap:6px;padding:56px 16px 16px;background:linear-gradient(transparent,rgba(20,12,6,.82))}
-[data-site=pets][data-design] .pt-mask .pt-chip{background:light-dark(#fff,#2a2019)}
-[data-site=pets][data-design] .pt-mask h3{margin:0;font:800 17px/1.4 var(--round);color:#fff;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-[data-site=pets][data-design] .pt-mask p{margin:0;font-size:13px;line-height:1.6;color:rgba(255,255,255,.85);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-[data-site=pets][data-design] .pt-tiles{display:grid;gap:22px}
-[data-site=pets][data-design] .pt-row{display:flex;gap:18px;align-items:flex-start}
-[data-site=pets][data-design] .pt-pair{display:contents}
-[data-site=pets][data-design] .pt-tile{display:grid;gap:10px;justify-items:center;flex:var(--ar,1) 1 0;min-width:0;text-align:center;color:inherit}
-[data-site=pets][data-design] .pt-tile:hover{text-decoration:none;color:var(--exotic)}
-[data-site=pets][data-design] .pt-tile .pt-photo{width:100%;aspect-ratio:var(--ar,1);border-radius:12px;border:4px solid var(--card);box-shadow:0 0 0 1px var(--line)}
-[data-site=pets][data-design] .pt-tile b{font:800 15px/1.4 var(--round)}
+/* Home: latest stories, and the exotic pets picture index on its own band. */
+[data-site=pets][data-design] .pt-block{margin:0 0 72px}
+[data-site=pets][data-design] .pt-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:0 0 28px}
+[data-site=pets][data-design] .pt-head h2{margin:0;font:900 clamp(34px,4.6vw,56px)/1.15 var(--display);letter-spacing:-.01em;color:var(--blue)}
+[data-site=pets][data-design] .pt-head a{flex:none;font-weight:700;color:var(--accent)}
+[data-site=pets][data-design] .pt-gallery{display:grid;gap:40px}
+[data-site=pets][data-design] .pt-card{display:block;flex:var(--ar,1.33) 1 0;min-width:0;color:inherit}
+[data-site=pets][data-design] .pt-card:hover{text-decoration:none}
+[data-site=pets][data-design] .pt-card:hover h3{color:var(--sec)}
+[data-site=pets][data-design] .pt-card .pt-photo{aspect-ratio:var(--ar,1.33);border-radius:16px}
+[data-site=pets][data-design] .pt-copy{display:grid;justify-items:start;gap:8px;padding:14px 2px 0}
+[data-site=pets][data-design] .pt-copy h3{margin:0;font:800 20px/1.4 var(--round)}
+[data-site=pets][data-design] .pt-copy p{margin:0;font-size:14px;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+[data-site=pets][data-design] .pt-card:not(:has(img)) .pt-copy{padding:22px;border-radius:16px;background:color-mix(in srgb,var(--sec) 12%,var(--card))}
+[data-site=pets][data-design] .pt-band{--band:var(--sky);margin-bottom:0;padding:56px 0 64px}
+[data-site=pets][data-design] .pt-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:22px}
+[data-site=pets][data-design] .pt-row{display:flex;gap:22px;align-items:flex-start}
+/* Specimen cards: one size, and every picture whole on a 4:3 mat. The mat is content-box, so the
+   picture's share of its width follows from the two ratios alone. */
+[data-site=pets][data-design] .pt-tile{display:grid;grid-template-rows:auto 1fr;gap:14px;box-sizing:border-box;padding:12px 12px 18px;border-radius:20px;background:var(--card);color:var(--ink);text-align:center;transition:transform .2s ease}
+[data-site=pets][data-design] .pt-tile:hover{transform:translateY(-4px);text-decoration:none}
+[data-site=pets][data-design] .pt-tile .pt-photo{display:grid;place-items:center;justify-self:stretch;box-sizing:content-box;aspect-ratio:4/3;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--sec) 14%,var(--card))}
+[data-site=pets][data-design] .pt-tile .pt-photo img{width:min(100%,calc(75%*var(--ar,1)));height:auto;aspect-ratio:var(--ar,1);border-radius:7px}
+[data-site=pets][data-design] .pt-tile b{padding:0 4px;font:800 16px/1.45 var(--round);text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
 [data-site=pets][data-design] .pt-block~.home-directory{display:none}
+body[data-site=pets][data-design]:has(.pt-band) footer{margin-top:0;border-top:0}
 
 /* Listing pages: photo cards. */
 [data-site=pets][data-design] .content-feed h1,[data-site=pets][data-design] :is(.hero.compact,.ref-title) h1{font:800 40px/1.25 var(--round)}
@@ -91,20 +122,21 @@ body[data-site=pets][data-design]{
 [data-site=pets][data-design] .feed-filters a:is(.active,[aria-current]){background:var(--ink);color:var(--paper)}
 [data-site=pets][data-design] #feed-search-form{max-width:480px}
 [data-site=pets][data-design] #feed-search{border-radius:999px}
-/* Note waterfall, after Xiaohongshu: every card is its cover at the picture's
-   own shape (less the site-name band at its foot, kept within 3:4 to 4:3), a
-   two-line title and a foot row with the section and date. Columns fill top to
-   bottom, newest first. Cards without a cover show their summary instead. */
-[data-site=pets][data-design] #feed-entries{display:block;columns:4 210px;column-gap:16px}
-[data-site=pets][data-design] #feed-entries>.empty{column-span:all}
-[data-site=pets][data-design] .feed-entry{display:flex;flex-direction:column;gap:8px;break-inside:avoid;margin:0 0 16px;padding:0 0 12px;border:0;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 1px 0 var(--line),0 14px 30px -26px rgba(46,33,24,.6);transition:transform .2s ease,box-shadow .2s ease}
+/* Justified rows: every picture is shown whole at its own shape. A card's width follows its picture's
+   ratio (--feed-ar), and growth is shared in the same proportion, so all cards of a row end up the same
+   height and every row fills the page edge to edge. --row is the least height of a row; the ::after takes
+   up the slack of the last row. Newest first, left to right. */
+[data-site=pets][data-design] #feed-entries{--row:215px;display:flex;flex-wrap:wrap;gap:16px}
+[data-site=pets][data-design] #feed-entries::after{content:"";flex:20 1 0}
+[data-site=pets][data-design] #feed-entries>.empty{flex:1 0 100%}
+[data-site=pets][data-design] .feed-entry{display:flex;flex-direction:column;gap:8px;box-sizing:border-box;flex:var(--feed-ar,1.4) 1 calc(var(--feed-ar,1.4)*var(--row));min-width:0;aspect-ratio:var(--feed-ar,1.4);margin:0;padding:0 0 12px;border:0;border-radius:10px;overflow:hidden;background:var(--card);box-shadow:0 1px 0 var(--line),0 14px 30px -26px rgba(46,33,24,.6);transition:transform .2s ease,box-shadow .2s ease}
 [data-site=pets][data-design] .feed-entry:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--line),0 18px 34px -24px rgba(46,33,24,.7)}
 [data-site=pets][data-design] .feed-entry>:not(.feed-cover){margin-left:12px;margin-right:12px}
 [data-site=pets][data-design] .feed-entry:not(:has(.feed-cover:not(.feed-cover-text))){padding-top:16px;background:color-mix(in srgb,var(--accent) 8%,var(--card))}
 /* A work without a picture keeps pets' summary card rather than the shared text cover. */
 [data-site=pets][data-design] .feed-cover.feed-cover-text{display:none}
-[data-site=pets][data-design] .feed-cover{display:block;overflow:hidden;aspect-ratio:clamp(.75,var(--ar,1.3333),1.5);background:var(--soft)}
-[data-site=pets][data-design] .feed-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%;transition:transform .35s ease}
+[data-site=pets][data-design] .feed-cover{display:block;overflow:hidden;min-height:0;background:var(--soft)}
+[data-site=pets][data-design] .feed-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
 [data-site=pets][data-design] .feed-entry:hover .feed-cover img{transform:scale(1.03)}
 [data-site=pets][data-design] .feed-entry h2{order:1;margin:2px 12px 0;font:700 15px/1.5 var(--round);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 [data-site=pets][data-design] .feed-entry h2 a{color:inherit}
@@ -112,7 +144,7 @@ body[data-site=pets][data-design]{
 [data-site=pets][data-design] .feed-entry{position:relative}
 [data-site=pets][data-design] .feed-entry p{order:2;margin:0;font-size:13px;line-height:1.7;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 [data-site=pets][data-design] .feed-entry:has(.feed-cover:not(.feed-cover-text)) p{display:none}
-[data-site=pets][data-design] .feed-entry .entry-meta{order:3;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;font:600 12px/1.4 var(--round);color:var(--muted)}
+[data-site=pets][data-design] .feed-entry .entry-meta{order:3;display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;font:600 12px/1.4 var(--round);color:var(--muted)}
 [data-site=pets][data-design] .feed-entry .entry-meta span{display:inline-flex;align-items:center;gap:6px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--sec,var(--accent))}
 [data-site=pets][data-design] .feed-entry .entry-meta span::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
 /* The blog theme sets list dates in small muted monospace; on these cards the date takes the card's own colour and type. */
@@ -148,33 +180,61 @@ body[data-site=pets][data-design]:has(.rssd-article),body[data-site=pets][data-d
 
 [data-site=pets][data-design] footer{border-top:1px solid var(--line)}
 
+@media(max-width:1000px){
+  [data-site=pets][data-design] .site-header nav a:not([data-nav=guestbook],[data-nav=about],.github-mark){padding-inline:11px}
+}
+/* Up to this width the menu is a row of its own under the brand. */
+@media(max-width:850px){
+  [data-site=pets][data-design] .site-header{--mid:44px}
+  [data-site=pets][data-design] .site-header:has([data-nav=guestbook]){min-height:0;padding-bottom:20px}
+  [data-site=pets][data-design] .site-header:has([data-nav=guestbook]) nav{margin-top:14px}
+}
 @media(max-width:900px){
-  [data-site=pets][data-design] .pt-hero{grid-template-columns:1fr;gap:28px;padding:24px 0 36px}
+  [data-site=pets][data-design] .pt-stage{grid-template-columns:minmax(0,1fr) 260px minmax(0,1fr);gap:0}
   [data-site=pets][data-design] .pt-sections{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:650px){
-  [data-site=pets][data-design] .site-header nav a{padding:6px 11px}
-  [data-site=pets][data-design] .pt-dailies{gap:12px}
-  [data-site=pets][data-design] .pt-daily{border-radius:12px}
-  [data-site=pets][data-design] .pt-daily>div{padding:50px 14px 14px}
-  [data-site=pets][data-design] .pt-daily h2{font-size:16px}
-  [data-site=pets][data-design] .pt-sections{gap:10px;margin-bottom:40px}
-  [data-site=pets][data-design] .pt-section{padding:16px}
+  [data-site=pets][data-design] .pt-hero{padding:17px 0 32px;margin-bottom:36px}
+  [data-site=pets][data-design] .pt-hero::after{height:390px}
+  [data-site=pets][data-design] .pt-greeting h1{font-size:clamp(44px,14.4vw,76px)}
+  [data-site=pets][data-design] .pt-greeting p{font-size:16px}
+  [data-site=pets][data-design] .pt-stage{grid-template:repeat(5,auto)/repeat(2,minmax(0,1fr));gap:0 12px;align-items:start;margin-top:18px}
+  [data-site=pets][data-design] .pt-pig{grid-area:1/1/2/3;justify-self:center;width:min(270px,76vw);margin:0 0 6px}
+  [data-site=pets][data-design] .pt-daily{width:100%;margin-bottom:0;padding:12px 8px 14px;border-radius:16px}
+  [data-site=pets][data-design] .pt-daily:last-child{grid-column:2}
+  [data-site=pets][data-design] .pt-label{font-size:18px}
+  [data-site=pets][data-design] .pt-daily .pt-photo{margin-top:8px;padding:7px;border-radius:11px}
+  [data-site=pets][data-design] .pt-daily h2{margin-top:10px;font-size:15px}
+  [data-site=pets][data-design] .pt-sections{gap:10px;margin-bottom:48px}
+  [data-site=pets][data-design] .pt-section{grid-template-rows:1fr auto;min-height:112px;padding:16px}
+  [data-site=pets][data-design] .pt-section b{font-size:22px}
   [data-site=pets][data-design] .pt-section small{display:none}
-  [data-site=pets][data-design] #feed-entries{columns:2;column-gap:10px}
-  [data-site=pets][data-design] .feed-entry{margin-bottom:10px;border-radius:8px;gap:6px;padding-bottom:10px}
+  [data-site=pets][data-design] .pt-section em{font-size:24px}
+  [data-site=pets][data-design] .pt-block{margin-bottom:48px}
+  [data-site=pets][data-design] .pt-band{margin-bottom:0;padding:40px 0 48px}
+  [data-site=pets][data-design] .pt-card{flex:none;width:100%}
+  [data-site=pets][data-design] .site-header{--mid:42px}
+  [data-site=pets][data-design] .site-header:has([data-nav=guestbook]){padding-bottom:18px}
+  [data-site=pets][data-design] .site-header nav a:not([data-nav=guestbook],[data-nav=about],.github-mark){padding:6px 11px}
+  /* Phones: always two cards to a row. The least width lets exactly two fit; growth from zero then shares the row by shape. */
+  [data-site=pets][data-design] #feed-entries{gap:8px}
+  [data-site=pets][data-design] .feed-entry{flex-basis:0;min-width:33.4%}
+  [data-site=pets][data-design] #feed-entries::after{flex-grow:1.4;min-width:33.4%}
+  [data-site=pets][data-design] .feed-entry{border-radius:8px;gap:6px;padding-bottom:10px}
   [data-site=pets][data-design] .feed-entry>:not(.feed-cover){margin-left:9px;margin-right:9px}
   [data-site=pets][data-design] .feed-entry h2{margin:0 9px;font-size:14px}
   [data-site=pets][data-design] .feed-entry:has(.feed-cover:not(.feed-cover-text))>h2{margin:0 10px 4px}
   [data-site=pets][data-design] .feed-entry:has(.feed-cover:not(.feed-cover-text))>.entry-meta{margin:0 10px 10px}
   [data-site=pets][data-design] .feed-type{top:8px;right:8px}
+  /* Small cards: a lower shade, and the section shown by its colour dot alone, so the picture stays visible. */
+  [data-site=pets][data-design] .feed-entry:has(.feed-cover:not(.feed-cover-text))>.feed-cover::after{height:min(78%,96px)}
+  [data-site=pets][data-design] .feed-entry:has(.feed-cover:not(.feed-cover-text)) .entry-meta span{font-size:0;padding:2px;overflow:visible}
   [data-site=pets][data-design] .pt-gallery .pt-row{flex-direction:column}
-  [data-site=pets][data-design] .pt-card{flex:none;width:100%}
-  [data-site=pets][data-design] .pt-dailies{gap:12px}
   [data-site=pets][data-design] .pt-row{display:grid;gap:22px}
-  [data-site=pets][data-design] .pt-pair{display:flex;gap:14px;align-items:flex-start}
-  [data-site=pets][data-design] .pt-dailies{flex-direction:column;align-items:stretch}
-  [data-site=pets][data-design] .pt-daily{flex:none;width:100%}
+  [data-site=pets][data-design] .pt-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  [data-site=pets][data-design] .pt-tile{gap:10px;padding:8px 8px 14px;border-radius:16px}
+  [data-site=pets][data-design] .pt-tile .pt-photo{padding:6px;border-radius:11px}
+  [data-site=pets][data-design] .pt-tile b{padding:0;font-size:15px}
   [data-site=pets][data-design] .content-feed h1{font-size:30px}
 }
-@media(prefers-reduced-motion:reduce){[data-site=pets][data-design] :is(.pt-photo img,.pt-daily img,.pt-section,.feed-entry,.feed-cover img){transition:none}}
+@media(prefers-reduced-motion:reduce){[data-site=pets][data-design] :is(.pt-photo img,.pt-daily,.pt-tile,.pt-section,.feed-entry,.feed-cover img){transition:none}[data-site=pets][data-design] .pt-pig{animation:none}}
