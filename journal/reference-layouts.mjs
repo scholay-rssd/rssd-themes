@@ -11,6 +11,8 @@ export const referenceSites=new Set(['xsime','piggytuck','personal','pets','legi
 export function referencePage(site,path){
   return referenceSites.has(site.id)&&!(site.id==='xsiching'&&path==='/');
 }
+// The site's eyepatch piglet (from its logo) as a felt toy, waving from the top of its planet.
+const petsMascot='<img class="pt-pig" src="/design/pets-pig.webp" alt="" width="800" height="870" loading="eager" decoding="async">';
 export function referenceHome({site,records,sections,directory,pictureRatio=()=>undefined}){
   const recent=records.slice().sort((a,b)=>String(b.publication.date||'').localeCompare(String(a.publication.date||''))||a.id.localeCompare(b.id));
   const first=recent.find(r=>r.media?.length)||recent[0];
@@ -27,15 +29,21 @@ export function referenceHome({site,records,sections,directory,pictureRatio=()=>
     case 'pets':{
       // Picture almanac. Every picture box takes its picture's own shape (less
       // the site-name band at the foot of published pictures), so differently
-      // shaped pictures are never cropped to one box: today's cat and dog share
-      // a row height, stories form a masonry, exotic pets form justified rows.
+      // shaped pictures are never cropped to one box: the newest cat and dog sit
+      // on equal mats, stories form justified rows, exotic pets sit on equal mats.
       const withPhoto=r=>r?.media?.length;
       const ratio=r=>{const value=withPhoto(r)&&pictureRatio(r.media[0].src);return Number.isFinite(value)?Math.min(2.4,Math.max(.55,value)):4/3;};
       const box=r=>(ratio(r)/.96).toFixed(4);
       const photo=(r,eager=false)=>withPhoto(r)?`<img src="${esc(r.media[0].src)}" alt="${esc(r.media[0].alt||'')}" width="1000" height="${Math.round(1000/ratio(r))}" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`:'';
-      const chip=(r,label=sectionName(r))=>`<span class="pt-chip" data-section="${esc(r.collectionId||'')}">${esc(label)}</span>`;
+      const chip=r=>`<span class="pt-chip" data-section="${esc(r.collectionId||'')}">${esc(sectionName(r))}</span>`;
       const cat=recent.find(r=>r.collectionId==='daily-cat'&&withPhoto(r)),dog=recent.find(r=>r.collectionId==='daily-dog'&&withPhoto(r));
-      const daily=(r,label)=>r?`<a class="pt-daily" style="--ar:${box(r)}" href="${esc(r.route)}">${photo(r,true)}<div>${chip(r,label)}<h2>${esc(r.title)}</h2><time>${esc(r.publication.date||'')}</time></div></a>`:'';
+      // Card titles are short centred lines: they may break between words, not inside one.
+      const words=new Intl.Segmenter('zh',{granularity:'word'}),byWord=text=>[...words.segment(text)].map((part,i)=>(i&&part.isWordLike?'<wbr>':'')+esc(part.segment)).join('');
+      // The two cards beside the piglet are twins: same size, a line saying what
+      // the card is, then the whole picture mounted on a square mat.
+      const daily=(r,label)=>r?`<a class="pt-daily" data-section="${esc(r.collectionId||'')}" style="--ar:${box(r)}" href="${esc(r.route)}"><b class="pt-label">${esc(label)}</b><span class="pt-photo">${photo(r,true)}</span><h2>${byWord(r.title)}</h2><time>${esc(r.publication.date||'')}</time></a>`:'';
+      // The slogan may only break after its comma, never inside a phrase.
+      const slogan=String(site.slogan||site.name).split(/(?<=，)|(?<=,)(?=\s)/).map(part=>`<span>${esc(part.trim())}</span>`).join(/，/.test(site.slogan||'')?'':' ');
       const shown=new Set([cat,dog].filter(Boolean));
       // Every recent story can appear here, with or without a picture; exotic
       // pets with pictures have their own index below.
@@ -44,15 +52,13 @@ export function referenceHome({site,records,sections,directory,pictureRatio=()=>
       const speciesName=r=>{const head=r.title.split(/[：:]/)[0].trim(),short=head.split('的')[0];return short.length>=2&&short.length<=8?short:head;},seen=new Set();
       const exotic=recent.filter(r=>r.collectionId==='exotic-pets'&&withPhoto(r)&&!seen.has(speciesName(r))&&seen.add(speciesName(r))).slice(0,8);
       // Gallery: each story is its picture at its own shape, in justified rows of
-      // three; chip, title and summary sit on a mask over the picture.
-      const story=r=>`<a class="pt-card" data-section="${esc(r.collectionId||'')}" style="--ar:${box(r)}" href="${esc(r.route)}">${photo(r)}<div class="pt-mask">${chip(r)}<h3>${esc(r.title)}</h3><p>${esc(blogExcerpt(r))}</p></div></a>`;
+      // three, with chip, title and summary below it.
+      const story=r=>`<a class="pt-card" data-section="${esc(r.collectionId||'')}" style="--ar:${box(r)}" href="${esc(r.route)}">${withPhoto(r)?`<span class="pt-photo">${photo(r)}</span>`:''}<div class="pt-copy">${chip(r)}<h3>${esc(r.title)}</h3><p>${esc(blogExcerpt(r))}</p></div></a>`;
       const gallery=[];for(let i=0;i<stories.length;i+=3)gallery.push(`<div class="pt-row">${stories.slice(i,i+3).map(story).join('')}</div>`);
-      const tile=r=>`<a class="pt-tile" style="--ar:${box(r)}" href="${esc(r.route)}"><span class="pt-photo">${photo(r)}</span><b>${esc(speciesName(r))}</b></a>`;
-      // Rows of four on wide screens, each made of two pairs that become their own rows on phones.
-      const pair=list=>`<div class="pt-pair">${list.map(tile).join('')}</div>`;
-      const rows=[];for(let i=0;i<exotic.length;i+=4)rows.push(`<div class="pt-row">${pair(exotic.slice(i,i+2))}${exotic.length>i+2?pair(exotic.slice(i+2,i+4)):''}</div>`);
+      // Specimen cards: one size for all, each picture whole on its mat.
+      const tile=r=>`<a class="pt-tile" data-section="exotic-pets" style="--ar:${box(r)}" href="${esc(r.route)}"><span class="pt-photo">${photo(r)}</span><b>${byWord(speciesName(r))}</b></a>`;
       const exoticRoute=sections.find(s=>s.id==='exotic-pets')?.route||'/archive/';
-      return `<section class="pt-hero"><div class="pt-greeting"><p class="pt-kicker">🐾 ${esc(site.name)}</p><h1>${esc(site.slogan||site.name)}</h1><p>${esc(site.description||'')}</p></div><div class="pt-dailies">${daily(cat,'今日一猫')}${daily(dog,'今日一狗')}</div></section><nav class="pt-sections" aria-label="内容栏目">${sections.map(s=>`<a class="pt-section" data-section="${esc(s.id)}" href="${esc(s.route)}"><b>${esc(s.name)}</b><small>${esc(s.description||'')}</small><em>${count(s)} 篇</em></a>`).join('')}</nav><section class="pt-block" aria-labelledby="pt-latest"><div class="pt-head"><h2 id="pt-latest">最近的故事</h2><a href="/archive/">全部文章 →</a></div><div class="pt-gallery">${gallery.join('')}</div></section>${exotic.length?`<section class="pt-block" aria-labelledby="pt-exotic"><div class="pt-head"><h2 id="pt-exotic">异宠图鉴</h2><a href="${esc(exoticRoute)}">查看全部 →</a></div><div class="pt-tiles">${rows.join('')}</div></section>`:''}${directory}`;
+      return `<section class="pt-hero"><div class="pt-greeting"><h1>${slogan}</h1><p>${esc(site.description||'')}</p></div><div class="pt-stage">${daily(cat,'猫咪图鉴')}${petsMascot}${daily(dog,'狗狗图鉴')}</div></section><nav class="pt-sections" aria-label="内容栏目">${sections.map(s=>`<a class="pt-section" data-section="${esc(s.id)}" href="${esc(s.route)}"><b>${esc(s.name)}</b><small>${esc(s.description||'')}</small><em>${count(s)} 篇</em></a>`).join('')}</nav><section class="pt-block" aria-labelledby="pt-latest"><div class="pt-head"><h2 id="pt-latest">最近的故事</h2><a href="/archive/">全部文章 →</a></div><div class="pt-gallery">${gallery.join('')}</div></section>${exotic.length?`<section class="pt-block pt-band" aria-labelledby="pt-exotic"><div class="pt-head"><h2 id="pt-exotic">异宠图鉴</h2><a href="${esc(exoticRoute)}">查看全部 →</a></div><div class="pt-tiles">${exotic.map(tile).join('')}</div></section>`:''}${directory}`;
     }
     case 'legis':{
       // Law review in issues: every publication date is an issue of one article
