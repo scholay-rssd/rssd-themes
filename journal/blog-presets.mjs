@@ -19,7 +19,7 @@ export const BLOG_SITES = Object.freeze({
   piggytuck: {theme:'archie',feed:{all:'waterfall',section:'waterfall'},label:'DESIGN NOTEBOOK',mark:'猪',heading:'创作手记',color:'#3949ac',structures:['image-rows','wide-figures']},
   personal: {theme:'bear',feed:{all:'list',section:'list'},label:'A PERSONAL JOURNAL',mark:'海',heading:'最近写下的',color:'#376c68',structures:['post-meta','reading-progress','neighbors']},
   pets: {theme:'bear',feed:{all:'waterfall',section:'waterfall'},label:'LITTLE COMPANIONS',mark:'伴',heading:'共同生活的小事',color:'#855434',structures:['infobox','see-also']},
-  legis: {theme:'xmin',feed:{all:'list',section:'list'},label:'LAW & SOCIETY',mark:'法',heading:'法律观察',color:'#46596e',structures:['fact-sheet','citations','toc']},
+  legis: {theme:'xmin',feed:{all:'waterfall',section:'waterfall'},label:'LAW & SOCIETY',mark:'法',heading:'法律观察',color:'#46596e',structures:['fact-sheet','citations','toc']},
   metho: {theme:'archie',feed:{all:'mixed',section:'list'},label:'METHODS & PRACTICE',mark:'研',heading:'方法与发现',color:'#316b5c',structures:['byline','wide-figures','appendix'],searchTitle:'研究方法｜研究设计、统计分析与实验实践',description:'面向研究者的研究方法学习与实践指南，涵盖研究设计、统计分析、实验复现与方法前沿，通过概念讲解、可复算示例和资料链接理解证据。'},
   enter: {theme:'archie',feed:{all:'list',section:'list'},label:'AN OPEN NOTEBOOK',mark:'知',heading:'探索与记录',color:'#405e8b',structures:['link-directory','source-action'],searchTitle:'学术之门｜科研软件、文献检索与课程资源',description:'面向研究者的学术资源导航与使用指南，整理学术论坛、科研软件、文献检索和课程资源，提供工具介绍、操作步骤与官方入口。'},
   xsiching: {theme:'xmin',feed:{all:'mixed',section:'list',sections:{classics:'waterfall'}},label:'读书 · 观象 · 明理',mark:'易',heading:'案头新读',color:'#8a4437',structures:['epigraph','title-seal','toc']},
