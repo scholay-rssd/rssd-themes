@@ -62,3 +62,13 @@ export function legisArtNumbers(records){
   }
   return numbers;
 }
+
+// Small signs for the same four sections, in the text's own colour, and one for past issues.
+const ICONS={
+  frontiers:'<path fill-rule="evenodd" d="M6 5h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm3 4v6h6V9z"/><path d="M8 1.5h2V4H8zM14 1.5h2V4h-2zM8 20h2v2.5H8zM14 20h2v2.5h-2zM1.5 8H4v2H1.5zM1.5 14H4v2H1.5zM20 8h2.5v2H20zM20 14h2.5v2H20z"/>',
+  cases:'<path d="M3 20h12v2.5H3z"/><g transform="rotate(-45 12 9)"><path d="M7.5 5.5h9v7h-9zM5 4h2v10H5zM17 4h2v10h-2zM10.9 13.5h2.2V24h-2.2z"/></g>',
+  ip:'<path d="M12 1.5a7.2 7.2 0 0 1 4 13.2V17H8v-2.3A7.2 7.2 0 0 1 12 1.5zM8 18.3h8v1.9H8zM9.5 21.3h5v1.7h-5z"/>',
+  regulations:'<path fill-rule="evenodd" d="M5 1.5h10l4.5 4.5V22.5H5zM8 8v1.800h8V8zm0 4v1.800h8V12zm0 4v1.800h5V16z"/>',
+  issues:'<path d="M6 1.5h12v2H6zM4 5h16v2H4z"/><path fill-rule="evenodd" d="M2.5 8.5h19v14h-19zM6 12v2h12v-2zm0 4.5v2h8v-2z"/>',
+};
+export const legisIcon=id=>`<svg class="lx-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">${ICONS[id]||ICONS.regulations}</svg>`;
