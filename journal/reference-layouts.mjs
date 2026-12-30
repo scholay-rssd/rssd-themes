@@ -70,7 +70,9 @@ export function referenceHome({site,records,sections,directory,pictureRatio=()=>
       const issueNo=d=>dates.length-dates.indexOf(d),longDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[1]} 年 ${Number(m[2])} 月 ${Number(m[3])} 日`:esc(d||'');};
       const lead=recent[0];if(!lead)return null;
       const numbers=legisArtNumbers(records),number=r=>numbers.get(r.id)||0;
-      const art=(r,eager=false)=>`<img src="${esc(legisArtPath(r.collectionId,number(r)))}" alt="" width="640" height="480" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`;
+      // The lead's drawing sits a little above the middle, clear of the title box; its ground still fills the frame.
+      const LEAD_VIEW='#svgView(viewBox(0,16,320,240))';
+      const art=(r,eager=false)=>`<img src="${esc(legisArtPath(r.collectionId,number(r)))}${eager?LEAD_VIEW:''}" alt="" width="640" height="480" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`;
       const panels=sections.filter(s=>s.id!==lead.collectionId).map(s=>recent.find(r=>r!==lead&&r.collectionId===s.id)).filter(Boolean).sort((x,y)=>recent.indexOf(x)-recent.indexOf(y)).slice(0,3);
       const panel=r=>`<article class="lx-panel"><a class="lx-art" href="${esc(r.route)}" tabindex="-1" aria-hidden="true">${art(r)}</a><div><p class="lx-section">${esc(sectionName(r))}</p><h2><a href="${esc(r.route)}">${esc(r.title)}</a></h2><p class="lx-text">${esc(blogExcerpt(r))}</p></div></article>`;
       const list=s=>{const items=recent.filter(r=>r.collectionId===s.id).slice(0,4);return `<section class="lx-list"><h2><a href="${esc(s.route)}">${esc(s.name)}</a></h2><ul>${items.map(r=>`<li><a href="${esc(r.route)}">${esc(r.title)}</a></li>`).join('')}</ul><a class="lx-more" href="${esc(s.route)}">全部 ${count(s)} 篇</a></section>`;};

@@ -35,7 +35,7 @@ body[data-site=legis][data-design] footer{width:100%;max-width:none;margin-top:0
 
 /* Lead: its picture across the page, the title in a white box over the corner. */
 [data-site=legis][data-design] .lx-hero{position:relative;padding-bottom:44px}
-[data-site=legis][data-design] .lx-hero .lx-art{height:clamp(420px,44vw,620px);background:var(--lx-ground)}
+[data-site=legis][data-design] .lx-hero .lx-art{margin-top:-1px;height:clamp(420px,44vw,620px);background:var(--lx-ground)}
 [data-site=legis][data-design] .lx-hero .lx-art img{width:140%;max-width:none}
 [data-site=legis][data-design] .lx-title{position:relative;box-sizing:border-box;width:min(700px,58%);margin:-120px 0 0 var(--lx-gutter);padding:34px 40px 0 0;background:var(--paper);box-shadow:-40px 0 0 var(--paper)}
 [data-site=legis][data-design] .lx-title h1{margin:0;max-width:none;font:900 clamp(34px,3.7vw,52px)/1.25 var(--serif);letter-spacing:0}
