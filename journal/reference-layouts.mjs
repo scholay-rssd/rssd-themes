@@ -3,6 +3,7 @@
 import {escapeHtml as esc} from '../../modules/shared.mjs';
 import {recordsInCollection} from '../../engine/site-organization.mjs';
 import {blogExcerpt} from './blog-presets.mjs';
+import {legisIcon,legisArtStyle,legisArtNumbers,legisArtPath} from './legis-art.mjs';
 
 export const referenceSites=new Set(['xsime','piggytuck','personal','pets','legis','metho','enter','xsiching','study']);
 // Every page of a reference site loads its reference stylesheet, the site's single visual
@@ -61,20 +62,22 @@ export function referenceHome({site,records,sections,directory,pictureRatio=()=>
       return `<section class="pt-hero"><div class="pt-greeting"><h1>${slogan}</h1><p>${esc(site.description||'')}</p></div><div class="pt-stage">${daily(cat,'猫咪图鉴')}${petsMascot}${daily(dog,'狗狗图鉴')}</div></section><nav class="pt-sections" aria-label="内容栏目">${sections.map(s=>`<a class="pt-section" data-section="${esc(s.id)}" href="${esc(s.route)}"><b>${esc(s.name)}</b><small>${esc(s.description||'')}</small><em>${count(s)} 篇</em></a>`).join('')}</nav><section class="pt-block" aria-labelledby="pt-latest"><div class="pt-head"><h2 id="pt-latest">最近的故事</h2><a href="/archive/">全部文章 →</a></div><div class="pt-gallery">${gallery.join('')}</div></section>${exotic.length?`<section class="pt-block pt-band" aria-labelledby="pt-exotic"><div class="pt-head"><h2 id="pt-exotic">异宠图鉴</h2><a href="${esc(exoticRoute)}">查看全部 →</a></div><div class="pt-tiles">${exotic.map(tile).join('')}</div></section>`:''}${directory}`;
     }
     case 'legis':{
-      // Law review in issues: every publication date is an issue of one article
-      // per section. The latest issue leads; sections read as dockets; past
-      // issues form a table of contents. The lead picture keeps its own shape.
+      // Picture magazine in issues: every publication date is an issue. Its lead
+      // fills the opening, the newest work of each other section follows as
+      // coloured panels, then the section lists and the past issues. Pictures are
+      // the section scenes of legis-art.mjs; an article's own photos stay in it.
       const dates=[...new Set(recent.map(r=>r.publication.date).filter(Boolean))];
       const issueNo=d=>dates.length-dates.indexOf(d),longDate=d=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');return m?`${m[1]} 年 ${Number(m[2])} 月 ${Number(m[3])} 日`:esc(d||'');};
-      const issue=recent.filter(r=>r.publication.date===dates[0]),lead=issue.find(r=>r.media?.length)||issue[0],others=issue.filter(r=>r!==lead);
-      const section=r=>`<span class="lx-section">§ ${esc(sectionName(r))}</span>`;
-      const ratio=r=>{const v=r?.media?.length&&pictureRatio(r.media[0].src);return Number.isFinite(v)?Math.min(2.4,Math.max(.6,v)):0;};
-      const figure=r=>ratio(r)?`<a class="lx-figure" href="${esc(r.route)}" style="--ar:${(ratio(r)/.96).toFixed(4)}" tabindex="-1" aria-hidden="true"><img src="${esc(r.media[0].src)}" alt="${esc(r.media[0].alt||'')}" width="1000" height="${Math.round(1000/ratio(r))}" loading="eager" fetchpriority="high" decoding="async"></a>`:'';
-      const leadHtml=lead?`<article class="lx-lead">${figure(lead)}${section(lead)}<h2><a href="${esc(lead.route)}">${esc(lead.title)}</a></h2><p>${esc(blogExcerpt(lead))}</p><a class="lx-more" href="${esc(lead.route)}">阅读全文 →</a></article>`:'';
-      const entryHtml=(r,i)=>`<article class="lx-entry"><span class="lx-no">${String(i+2).padStart(2,'0')}</span><div>${section(r)}<h3><a href="${esc(r.route)}">${esc(r.title)}</a></h3><p>${esc(blogExcerpt(r))}</p></div></article>`;
-      const docket=s=>{const items=recent.filter(r=>r.collectionId===s.id).slice(0,4);return `<section class="lx-docket"><h3><a href="${esc(s.route)}">${esc(s.name)}</a></h3><p>${esc(s.description||'')}</p><ol>${items.map(r=>`<li><a href="${esc(r.route)}">${esc(r.title)}</a><time>${esc(r.publication.date||'')}</time></li>`).join('')}</ol><a class="lx-more" href="${esc(s.route)}">全部 ${count(s)} 篇 →</a></section>`;};
-      const past=dates.slice(1,7).map(d=>`<tr><th scope="row"><b>第 ${issueNo(d)} 期</b><time>${esc(d)}</time></th><td>${recent.filter(r=>r.publication.date===d).map(r=>`<a href="${esc(r.route)}"><span>${esc(sectionName(r))}</span>${esc(r.title)}</a>`).join('')}</td></tr>`).join('');
-      return `<header class="lx-issue"><p class="lx-kicker">${esc(site.name)} · LAW &amp; AI REVIEW</p><h1>第 ${issueNo(dates[0])} 期</h1><p class="lx-date">${longDate(dates[0])}</p><p class="lx-motto">${esc(site.slogan||site.description||'')}</p></header><section class="lx-current" aria-label="本期文章">${leadHtml}<div class="lx-entries">${others.map(entryHtml).join('')}</div></section><section class="lx-dockets" aria-labelledby="lx-dockets-title"><h2 class="lx-label" id="lx-dockets-title">栏目 <span>DOCKETS</span></h2><div>${sections.map(docket).join('')}</div></section>${past?`<section class="lx-past" aria-labelledby="lx-past-title"><h2 class="lx-label" id="lx-past-title">往期 <span>PAST ISSUES</span></h2><table>${past}</table><a class="lx-more" href="/archive/">浏览全部法律资料 →</a></section>`:''}${directory}`;
+      const lead=recent[0];if(!lead)return null;
+      const numbers=legisArtNumbers(records),number=r=>numbers.get(r.id)||0;
+      // The lead's drawing fills its band closely; its ground carries on to both edges.
+      const LEAD_VIEW='#svgView(viewBox(0,14,320,218))';
+      const art=(r,eager=false)=>`<img src="${esc(legisArtPath(r.collectionId,number(r)))}${eager?LEAD_VIEW:''}" alt="" width="640" height="480" ${eager?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async">`;
+      const panels=sections.filter(s=>s.id!==lead.collectionId).map(s=>recent.find(r=>r!==lead&&r.collectionId===s.id)).filter(Boolean).sort((x,y)=>recent.indexOf(x)-recent.indexOf(y)).slice(0,3);
+      const panel=r=>`<article class="lx-panel"><a class="lx-art" href="${esc(r.route)}" tabindex="-1" aria-hidden="true">${art(r)}</a><div><p class="lx-section">${legisIcon(r.collectionId)}${esc(sectionName(r))}</p><h2><a href="${esc(r.route)}">${esc(r.title)}</a></h2><p class="lx-text">${esc(blogExcerpt(r))}</p></div></article>`;
+      const list=s=>{const items=recent.filter(r=>r.collectionId===s.id).slice(0,4);return `<section class="lx-list"><h2><a href="${esc(s.route)}"><span class="lx-tile">${legisIcon(s.id)}</span>${esc(s.name)}</a></h2><ul>${items.map(r=>`<li><a href="${esc(r.route)}">${esc(r.title)}</a></li>`).join('')}</ul><a class="lx-more" href="${esc(s.route)}">全部 ${count(s)} 篇</a></section>`;};
+      const past=dates.slice(1,7).map(d=>{const items=recent.filter(r=>r.publication.date===d);return `<li><h3>第 ${issueNo(d)} 期</h3><p><time datetime="${esc(d)}">${longDate(d)}</time><span>${items.length} 篇</span></p><ul>${items.slice(0,3).map(r=>`<li>${legisIcon(r.collectionId)}<a href="${esc(r.route)}">${esc(r.title)}</a></li>`).join('')}</ul></li>`;}).join('');
+      return `<article class="lx-hero" style="${legisArtStyle(lead.collectionId,number(lead))}"><a class="lx-art" href="${esc(lead.route)}" tabindex="-1" aria-hidden="true">${art(lead,true)}</a><div class="lx-title"><p class="lx-section">${legisIcon(lead.collectionId)}第 ${issueNo(lead.publication.date)} 期，${esc(sectionName(lead))}</p><h1><a href="${esc(lead.route)}">${esc(lead.title)}</a></h1><p class="lx-date">${longDate(lead.publication.date)}</p></div><p class="lx-text">${esc(blogExcerpt(lead))}</p></article>${panels.length?`<div class="lx-panels">${panels.map(panel).join('')}</div>`:''}<div class="lx-lists">${sections.map(list).join('')}</div>${past?`<section class="lx-past" aria-labelledby="lx-past-title"><h2 id="lx-past-title"><span class="lx-tile">${legisIcon('issues')}</span>往期</h2><ol>${past}</ol><a class="lx-more" href="/archive/">浏览全部文章</a></section>`:''}${directory}`;
     }
     case 'metho':{
       // Lab-notebook home: one figure-led lead, a numbered table of contents

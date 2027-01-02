@@ -1,103 +1,209 @@
-/* 犀术智法 — law review in issues: ivory paper, navy-black ink, one oxblood
-   accent, serif throughout, double rules. This file is legis' single visual
-   source; the skin keeps only the same tokens. System fonts only. */
+/* 犀术智法 — a picture magazine: deep teal, pink, sky and vermilion in large flat
+   areas, one illustration per work, black serif headings over plain text. This
+   file is legis' single visual source; the skin keeps only the same tokens.
+   The illustrations come from legis-art.mjs. System fonts only. */
 body[data-site=legis][data-design]{
-  --paper:light-dark(#fbf9f4,#13151c);--card:light-dark(#fff,#1a1d25);--soft:light-dark(#f1ede3,#1e212a);
-  --ink:light-dark(#161b2e,#ece8df);--muted:light-dark(#5a5f6e,#a9adb8);--line:light-dark(#d8d3c7,#2d313c);
-  --accent:light-dark(#8b1e2d,#e0898f);
-  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,Georgia,serif;
-  background:var(--paper);color:var(--ink);font-family:var(--serif)}
+  --paper:light-dark(#fff,#0a2628);--card:light-dark(#fff,#10383b);--soft:light-dark(#eef5f6,#123d40);--ink:light-dark(#0c2224,#eef6f5);--muted:light-dark(#4b6467,#a9c3c4);--line:light-dark(#d3dfe0,#28514f);--accent:light-dark(#b32a18,#ff9d8a);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,SimSun,Georgia,serif;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;
+  --lx-bar:light-dark(#06393c,#021a1c);--lx-teal:#06393c;--lx-red:light-dark(#b32a18,#7d2114);--lx-pink:light-dark(#ffc2cc,#4d2530);--lx-sky:light-dark(#9fd8e6,#164a56);
+  --lx-gutter:max(40px,calc((100% - 1200px)/2));
+  background:var(--paper);color:var(--ink);font-family:var(--sans)}
 [data-site=legis][data-design] a:hover{color:var(--accent)}
 
-/* Masthead: centred brand between double rules. */
-[data-site=legis][data-design] .site-header{min-height:76px;border-bottom:3px double var(--ink)}
-[data-site=legis][data-design] .brand{font:700 24px/1.3 var(--serif);letter-spacing:.08em}
-[data-site=legis][data-design] .site-header nav{gap:22px;font:15px/1 var(--serif)}
-[data-site=legis][data-design] .site-header nav a[aria-current=page]{color:var(--accent);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
+/* Header and footer: full-width teal bars. */
+body[data-site=legis][data-design] .site-header{width:100%;max-width:none;min-height:76px;padding:0 var(--lx-gutter);border:0;background:var(--lx-bar);color:#fff}
+body[data-site=legis][data-design][data-skin] .site-header.site-header :is(a,a:hover,nav a.active,span){color:#fff}
+[data-site=legis][data-design] .brand{font:900 23px/1.3 var(--serif);letter-spacing:.04em}
+[data-site=legis][data-design] .site-header nav{align-items:center;gap:22px;font:600 15px/1 var(--sans)}
+[data-site=legis][data-design] .site-header nav a:not(.github-mark){padding:28px 0 25px;border-bottom:3px solid transparent;text-decoration:none}
+[data-site=legis][data-design] .site-header nav a:not(.github-mark):is(:hover,[aria-current=page]){border-bottom-color:#ff8a73}
+[data-site=legis][data-design] .site-header .site-language-control{border-color:rgb(255 255 255/.35)}
+[data-site=legis][data-design] .site-header :focus-visible{outline-color:#fff}
+body[data-site=legis][data-design] footer{width:100%;max-width:none;margin-top:0;padding:36px var(--lx-gutter);border:0;background:var(--lx-bar);color:#fff}
+[data-site=legis][data-design] footer :is(a,span){color:#fff}
+[data-site=legis][data-design] footer a:hover{text-decoration:underline}
 
-[data-site=legis][data-design] .lx-label{display:flex;align-items:baseline;gap:12px;margin:0 0 18px;padding-bottom:10px;border-bottom:1px solid var(--ink);font:700 22px/1.3 var(--serif)}
-[data-site=legis][data-design] .lx-label span{font:500 11px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.24em;color:var(--muted)}
-[data-site=legis][data-design] .lx-section{display:inline-block;margin-bottom:8px;font:600 13px/1.4 var(--serif);letter-spacing:.12em;color:var(--accent)}
-[data-site=legis][data-design] .lx-more{font:600 14px/1.4 var(--serif);color:var(--accent)}
+/* Home and article pages run edge to edge; other pages keep the column and pad it. */
+[data-site=legis][data-design] main{padding-bottom:64px}
+[data-site=legis][data-design] main:is(:has(.lx-hero),:has(.rssd-article)){width:100%;max-width:none;padding:0}
 
-/* Issue header. */
-[data-site=legis][data-design] .lx-issue{padding:46px 0 30px;text-align:center;border-bottom:1px solid var(--line)}
-[data-site=legis][data-design] .lx-kicker{margin:0 0 14px;font:500 11px/1 ui-sans-serif,system-ui,sans-serif;letter-spacing:.3em;color:var(--muted)}
-[data-site=legis][data-design] .lx-issue h1{margin:0;font:900 clamp(40px,5.4vw,64px)/1.15 var(--serif);letter-spacing:.06em}
-[data-site=legis][data-design] .lx-date{margin:10px 0 0;font-size:16px;color:var(--muted);letter-spacing:.12em}
-[data-site=legis][data-design] .lx-motto{display:inline-block;margin:22px 0 0;padding:8px 22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:17px;font-style:italic;letter-spacing:.08em}
+[data-site=legis][data-design] :is(h1,h2){text-wrap:balance}
+[data-site=legis][data-design] .lx-icon{flex:none;width:1.35em;height:1.35em}
+[data-site=legis][data-design] .lx-tile{display:grid;flex:none;place-items:center;width:60px;height:60px;background:var(--lx-teal);color:#fff}
+[data-site=legis][data-design] .lx-tile .lx-icon{width:34px;height:34px}
+[data-site=legis][data-design] .lx-section{display:flex;align-items:center;gap:8px;margin:0 0 10px;font:700 14px/1.4 var(--sans);color:var(--accent)}
+[data-site=legis][data-design] .lx-more{display:inline-block;font:700 15px/1.4 var(--sans);color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+[data-site=legis][data-design] .lx-art{display:block;overflow:hidden}
+[data-site=legis][data-design] .lx-art img{display:block;width:100%;height:100%}
 
-/* Current issue: lead with its picture at its own shape, then numbered entries. */
-[data-site=legis][data-design] .lx-current{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:48px;padding:40px 0 52px;border-bottom:3px double var(--ink)}
-[data-site=legis][data-design] .lx-figure{display:block;aspect-ratio:var(--ar,1.5);overflow:hidden;margin-bottom:20px;background:var(--soft);border:1px solid var(--line)}
-[data-site=legis][data-design] .lx-figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
-[data-site=legis][data-design] .lx-lead h2{margin:0 0 14px;font:800 clamp(26px,2.8vw,34px)/1.35 var(--serif)}
-[data-site=legis][data-design] .lx-lead p{margin:0 0 16px;font-size:17px;line-height:1.95;color:var(--muted)}
-[data-site=legis][data-design] .lx-entries{display:grid;align-content:start;border-top:2px solid var(--ink)}
-[data-site=legis][data-design] .lx-entry{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:20px 0;border-bottom:1px solid var(--line)}
-[data-site=legis][data-design] .lx-no{font:300 30px/1 Georgia,var(--serif);color:var(--accent)}
-[data-site=legis][data-design] .lx-entry h3{margin:0 0 8px;font:700 20px/1.45 var(--serif)}
-[data-site=legis][data-design] .lx-entry p{margin:0;font-size:14px;line-height:1.85;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+/* Lead: its picture across the page, the title and excerpt side by side below. */
+[data-site=legis][data-design] .lx-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 48px;align-items:center;padding:0 var(--lx-gutter) 48px}
+[data-site=legis][data-design] .lx-hero .lx-art{grid-column:1/-1;margin:-1px calc(-1*var(--lx-gutter)) 40px;height:clamp(340px,38vw,540px);background:var(--lx-ground)}
+[data-site=legis][data-design] .lx-hero .lx-art img{width:140%;max-width:none}
+[data-site=legis][data-design] .lx-title{min-width:0}
+[data-site=legis][data-design] .lx-title h1{margin:0;max-width:none;font:900 clamp(34px,3.7vw,52px)/1.25 var(--serif);letter-spacing:0}
+[data-site=legis][data-design] .lx-date{margin:16px 0 0;font-size:15px;color:var(--muted)}
+[data-site=legis][data-design] .lx-hero>.lx-text{margin:0;font-size:18px;line-height:1.9}
 
-/* Sections as dockets. */
-[data-site=legis][data-design] .lx-dockets{padding:44px 0 8px}
-[data-site=legis][data-design] .lx-dockets>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
-[data-site=legis][data-design] .lx-docket{padding:0 20px 24px;border-left:1px solid var(--line)}
-[data-site=legis][data-design] .lx-docket:first-child{padding-left:0;border-left:0}
-[data-site=legis][data-design] .lx-docket h3{margin:4px 0 6px;font:800 20px/1.3 var(--serif)}
-[data-site=legis][data-design] .lx-docket>p{margin:0 0 14px;font-size:13px;line-height:1.7;color:var(--muted)}
-[data-site=legis][data-design] .lx-docket ol{margin:0 0 14px;padding:0;list-style:none;counter-reset:dk}
-[data-site=legis][data-design] .lx-docket li{counter-increment:dk;display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 6px;padding:10px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.55}
-[data-site=legis][data-design] .lx-docket li::before{content:counter(dk) ".";grid-row:span 2;font:600 13px/1.9 Georgia,var(--serif);color:var(--accent)}
-[data-site=legis][data-design] .lx-docket li time{font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+/* Newest work of the other sections: two colour blocks and a wide band. */
+[data-site=legis][data-design] .lx-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+[data-site=legis][data-design] .lx-panel{display:grid;grid-template-rows:auto 1fr;min-width:0;background:var(--lx-teal);color:#fff}
+[data-site=legis][data-design] .lx-panel .lx-art{aspect-ratio:16/10}
+[data-site=legis][data-design] .lx-panel>div{padding:34px 40px 42px}
+[data-site=legis][data-design] .lx-panel:first-child>div{padding-left:max(40px,calc((100vw - 1200px)/2))}
+[data-site=legis][data-design] .lx-panel:nth-child(2){background:var(--lx-red)}
+[data-site=legis][data-design] .lx-panel:nth-child(2)>div{padding-right:max(40px,calc((100vw - 1200px)/2))}
+[data-site=legis][data-design] .lx-panel h2{margin:0 0 14px;font:900 clamp(25px,2.4vw,33px)/1.4 var(--serif)}
+[data-site=legis][data-design] .lx-panel .lx-text{margin:0;font-size:16px;line-height:1.85;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+[data-site=legis][data-design] .lx-panel:not(:nth-child(3)) :is(.lx-section,a:hover){color:#fff}
+[data-site=legis][data-design] .lx-panel:nth-child(3) .lx-section{color:inherit}
+[data-site=legis][data-design] .lx-panel h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+[data-site=legis][data-design] .lx-panel:nth-child(3){grid-column:1/-1;grid-template:auto/repeat(2,minmax(0,1fr));align-items:center;background:var(--lx-pink);color:var(--ink)}
+[data-site=legis][data-design] .lx-panel:nth-child(3)>div{order:-1;padding-left:max(40px,calc((100vw - 1200px)/2))}
 
-/* Past issues as a table of contents. */
-[data-site=legis][data-design] .lx-past{padding:44px 0 24px}
-[data-site=legis][data-design] .lx-past table{width:100%;border-collapse:collapse;margin-bottom:18px}
-[data-site=legis][data-design] .lx-past th{width:130px;padding:16px 16px 16px 0;vertical-align:top;text-align:left;font-weight:400}
-[data-site=legis][data-design] .lx-past th b{display:block;font:800 17px/1.4 var(--serif)}
-[data-site=legis][data-design] .lx-past th time{font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
-[data-site=legis][data-design] .lx-past tr{border-top:1px solid var(--line)}
-[data-site=legis][data-design] .lx-past td{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;padding:16px 0}
-[data-site=legis][data-design] .lx-past td a{font-size:15px;line-height:1.55}
-[data-site=legis][data-design] .lx-past td span{margin-right:8px;font-size:12px;letter-spacing:.08em;color:var(--accent)}
+/* Section lists and past issues: a sign for every section, columns of equal weight. */
+[data-site=legis][data-design] .lx-lists{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 34px;padding:64px var(--lx-gutter)}
+[data-site=legis][data-design] .lx-list{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+[data-site=legis][data-design] .lx-list h2{width:100%;margin:0 0 8px;font:900 25px/1.3 var(--serif)}
+[data-site=legis][data-design] .lx-list h2 a{display:flex;align-items:center;gap:14px}
+[data-site=legis][data-design] .lx-list:nth-child(2) .lx-tile{background:#b32a18}
+[data-site=legis][data-design] .lx-list:nth-child(3) .lx-tile{background:#ffc2cc;color:#06393c}
+[data-site=legis][data-design] .lx-list:nth-child(4) .lx-tile{background:#9fd8e6;color:#06393c}
+[data-site=legis][data-design] .lx-list ul{flex:1;display:grid;grid-auto-rows:1fr;width:100%;margin:0 0 20px;padding:0;list-style:none}
+[data-site=legis][data-design] .lx-list li{display:flex;align-items:center;min-height:52px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6}
+[data-site=legis][data-design] .lx-past{padding:56px var(--lx-gutter) 64px;background:var(--soft)}
+[data-site=legis][data-design] .lx-past h2{display:flex;align-items:center;gap:14px;margin:0 0 28px;font:900 30px/1.3 var(--serif)}
+[data-site=legis][data-design] .lx-past ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0 0 30px;padding:0;list-style:none}
+[data-site=legis][data-design] .lx-past ol>li{min-width:0;padding:24px 24px 14px;background:var(--card)}
+[data-site=legis][data-design] .lx-past h3{margin:0;font:900 22px/1.4 var(--serif)}
+[data-site=legis][data-design] .lx-past li>p{display:flex;justify-content:space-between;gap:12px;margin:2px 0 12px;font-size:14px;color:var(--muted)}
+[data-site=legis][data-design] .lx-past ul{margin:0;padding:0;list-style:none}
+[data-site=legis][data-design] .lx-past ul li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.6}
+[data-site=legis][data-design] .lx-past ul .lx-icon{width:22px;height:22px;margin-top:2px;color:var(--accent)}
 [data-site=legis][data-design] .lx-past~.home-directory{display:none}
 
-/* Listing pages: a ruled docket with a small whole picture on the right. */
-[data-site=legis][data-design] .content-feed h1,[data-site=legis][data-design] :is(.hero.compact,.ref-title) h1{font:900 40px/1.25 var(--serif);letter-spacing:.04em}
-[data-site=legis][data-design] .feed-filters a{font:15px/1.6 var(--serif)}
-[data-site=legis][data-design] .feed-filters a:is(.active,[aria-current]){color:var(--accent);font-weight:700}
-[data-site=legis][data-design] .feed-results{border-top:3px double var(--ink)}
-/* Waterfall listing (shared.css): this site's cards. */
-/* Documents and screenshots are shown whole. */
-[data-site=legis][data-design] .content-feed{--wf-radius:0;--wf-fit:contain;--wf-title:var(--serif);--wf-meta:var(--serif)}
-[data-site=legis][data-design] .content-feed .feed-entry h2{font-weight:800}
-[data-site=legis][data-design] .content-feed .feed-entry .entry-meta span{font-weight:600;letter-spacing:.06em}
-/* List rows (shared.css): this site's own row design. */
-[data-site=legis][data-design] :is([data-feed-layout=list],[data-feed-layout=mixed]) .feed-results>div>.feed-entry{--wf-thumb:168px;column-gap:28px;padding:24px 0}
-[data-site=legis][data-design] :is([data-feed-layout=list],[data-feed-layout=mixed]) .feed-results>div>.feed-entry .entry-meta{font:600 13px/1.6 var(--serif);letter-spacing:.08em}
-[data-site=legis][data-design] :is([data-feed-layout=list],[data-feed-layout=mixed]) .feed-results>div>.feed-entry h2{margin:6px 0 8px;font:800 22px/1.45 var(--serif)}
-[data-site=legis][data-design] :is([data-feed-layout=list],[data-feed-layout=mixed]) .feed-results>div>.feed-entry p{font-size:15px;line-height:1.85}
-[data-site=legis][data-design] :is([data-feed-layout=list],[data-feed-layout=mixed]) .feed-results>div>.feed-entry .feed-cover{border:1px solid var(--line);border-radius:0}
-@media(max-width:650px){[data-site=legis][data-design] :is([data-feed-layout=list],[data-feed-layout=mixed]) .feed-results>div>.feed-entry{--wf-thumb:96px;column-gap:16px}[data-site=legis][data-design] :is([data-feed-layout=list],[data-feed-layout=mixed]) .feed-results>div>.feed-entry h2{font-size:18px}}
+/* Title bands. The shadow carries the colour to both edges of the window. */
+[data-site=legis][data-design] :is(.hero.compact,.ref-title){padding:56px 0 34px;background:var(--lx-sky);box-shadow:0 0 0 100vmax var(--lx-sky);clip-path:inset(0 -100vmax)}
+[data-site=legis][data-design] :is(.hero.compact,.ref-title) h1{margin:0;font:900 clamp(38px,5vw,64px)/1.2 var(--serif);letter-spacing:0}
+[data-site=legis][data-design] :is(.hero.compact,.ref-title)>p{margin:14px 0 0;font-size:17px;color:var(--ink)}
+[data-site=legis][data-design] .hero.compact>.eyebrow{display:none}
+[data-site=legis][data-design] :is(.hero.compact,.ref-title)~:not(.feed-layout,.entries){margin-top:32px}
+[data-site=legis][data-design] :is(.hero.compact,.ref-title)~:not(.feed-layout,.entries)~*{margin-top:0}
+[data-site=legis][data-design] .content-feed:is([data-feed-section=cases],[data-feed-section=ip]){--lx-sky:var(--lx-pink)}
 
-/* Article pages: the category template keeps its accent; paper and ink follow the site. */
-body[data-site=legis][data-design]:has(.rssd-article),body[data-site=legis][data-design] article.rssd-article.rssd-article{--read-paper:var(--card);--read-canvas:var(--paper);--read-ink:var(--ink);--read-muted:var(--muted);--read-line:var(--line)}
-[data-site=legis][data-design] .rssd-article-heading h1{font-family:var(--serif);font-weight:800}
+/* The English directory is rows of text: its records carry no section to draw. */
+[data-site=legis][data-design] .hero.compact~.entries{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;padding-top:44px}
+[data-site=legis][data-design] .hero.compact~.entries .entry{margin:0;padding:16px 0 0;border:0;border-top:6px solid var(--lx-teal);background:none}
+[data-site=legis][data-design] .hero.compact~.entries .entry:nth-child(3n+2){border-top-color:#ffc2cc}
+[data-site=legis][data-design] .hero.compact~.entries .entry:nth-child(3n){border-top-color:#9fd8e6}
+[data-site=legis][data-design] .entries .entry h2{margin:8px 0;font:900 22px/1.4 var(--serif)}
+[data-site=legis][data-design] .entries .entry p{font-size:16px;line-height:1.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+[data-site=legis][data-design] .entries .entry .read{font-weight:700;color:var(--accent)}
 
-[data-site=legis][data-design] footer{border-top:3px double var(--ink)}
+/* Listings: search and sections stay in the band; then two large covers, one
+   wide feature, and rows of three. */
+[data-site=legis][data-design] .feed-layout{display:block}
+[data-site=legis][data-design] .feed-sidebar{position:static;display:flex;flex-wrap:wrap;align-items:center;gap:20px 36px;padding:0 0 40px;background:var(--lx-sky);box-shadow:0 0 0 100vmax var(--lx-sky);clip-path:inset(0 -100vmax)}
+[data-site=legis][data-design] .feed-sidebar form{flex:0 1 380px;margin:0}
+[data-site=legis][data-design] .feed-sidebar form label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-site=legis][data-design] #feed-search{min-height:46px;padding:0 14px;border:0;border-radius:0;background:var(--paper);color:var(--ink);font-size:16px}
+[data-site=legis][data-design] .feed-search-control button{min-height:46px;padding:0 22px;border:0;border-radius:0;background:var(--lx-bar);color:#fff;font-weight:700;white-space:nowrap}
+[data-site=legis][data-design] .feed-filters{display:flex;flex-flow:row wrap;gap:6px 22px;margin:0;padding:0;border:0}
+[data-site=legis][data-design] .feed-filters a{display:inline-flex;align-items:baseline;gap:6px;padding:8px 0 5px;border:0;border-bottom:3px solid transparent;background:none;color:var(--ink);font:600 16px/1.5 var(--sans)}
+[data-site=legis][data-design] .feed-filters a small{color:inherit;font-size:12px;opacity:.75}
+[data-site=legis][data-design] .feed-filters a:is(:hover,[aria-current]){border-bottom-color:currentColor;background:none;color:var(--ink)}
+[data-site=legis][data-design] .feed-legacy{margin:0;padding:0;border:0;font-size:14px;color:var(--ink)}
+[data-site=legis][data-design] .feed-results{padding-top:26px;border:0}
+[data-site=legis][data-design] #feed-count{margin:0 0 18px;padding:0;border:0;font-size:14px;color:var(--muted)}
+[data-site=legis][data-design] .content-feed{--wf-gap:0px;--wf-radius:0;--wf-title:var(--serif);--wf-meta:var(--sans)}
+[data-site=legis][data-design] [data-feed-layout=waterfall] #feed-entries{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:44px 28px;columns:auto}
+[data-site=legis][data-design] [data-feed-layout=waterfall] #feed-entries>.empty{grid-column:1/-1}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry{grid-column:span 2;gap:0;margin:0;padding:0;border:0;overflow:visible;background:none}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:hover{box-shadow:none}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry>:not(.feed-cover,.feed-type){margin-left:0;margin-right:0}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry .feed-cover{aspect-ratio:4/3}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry h2{margin:16px 0 8px;font-weight:900;font-size:21px;line-height:1.5;-webkit-line-clamp:3}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:hover h2 a{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry .entry-meta{justify-content:flex-start;gap:14px;font-size:14px}
+[data-site=legis][data-design] .entry-meta time{font:inherit}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry p{margin:0 0 12px;font-size:16px;line-height:1.85;-webkit-line-clamp:3}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(-n+2){grid-column:span 3}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(-n+2) .feed-cover{aspect-ratio:16/10}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(-n+3) h2{font-size:clamp(24px,2.5vw,32px);line-height:1.4}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(-n+3) p{display:-webkit-box}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3){grid-column:1/-1;display:grid;grid-template:1fr auto auto auto 1fr/repeat(2,minmax(0,1fr));column-gap:40px;padding-right:40px;background:var(--lx-pink)}
+[data-site=legis][data-design] .content-feed:is([data-feed-section=cases],[data-feed-section=ip]) .feed-entry.feed-entry:nth-child(3){background:light-dark(#9fd8e6,#164a56)}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3) .feed-cover{grid-area:1/1/-1/2}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3) h2{grid-area:2/2}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3) p{grid-area:3/2;color:inherit}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3) .entry-meta{grid-area:4/2;color:inherit}
+[data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3) .entry-meta span{color:inherit}
+[data-site=legis][data-design] .feed-pagination :is(a,button){padding:12px 26px;border:0;border-radius:0;background:var(--lx-bar);color:#fff;font-weight:700}
 
+/* Article pages: the work's cover, a title band, then one column of text. */
+body[data-site=legis][data-design]:has(.rssd-article),body[data-site=legis][data-design] article.rssd-article.rssd-article{--read-paper:var(--paper);--read-canvas:var(--paper);--read-ink:var(--ink);--read-muted:var(--muted);--read-line:var(--line);--read-accent:var(--accent);--read-soft:var(--soft)}
+[data-site=legis][data-design] .rssd-reading-nav{box-sizing:border-box;max-width:none;margin:0;padding:4px var(--lx-gutter)}
+body[data-site=legis][data-design] article.rssd-article.rssd-article{max-width:none;margin:0;padding:0 0 80px;font-family:var(--sans);font-size:18px}
+body[data-site=legis][data-design] article.rssd-article.rssd-article>*{box-sizing:border-box;width:auto;max-width:720px;margin-inline:max(24px,calc((100% - 720px)/2))}
+body[data-site=legis][data-design] article.rssd-article.rssd-article>.rssd-article-heading{max-width:none;margin:0 0 48px;padding:0 var(--lx-gutter) 40px;border:0;background:var(--lx-band,var(--lx-sky))}
+[data-site=legis][data-design] .rssd-article-heading::before{content:"";display:block;height:clamp(240px,34vw,460px);margin:0 calc(-1*var(--lx-gutter)) 40px;background:var(--lx-cover,none) center/100% 100% no-repeat var(--lx-ground,var(--lx-teal))}
+body[data-site=legis][data-design] article.rssd-article.rssd-article h1{max-width:980px;margin:0 0 18px;font:900 clamp(32px,4.2vw,54px)/1.3 var(--serif);letter-spacing:0}
+body[data-site=legis][data-design] article.rssd-article.rssd-article .rssd-kicker{margin:0 0 12px;padding:0;background:none;font:700 15px/1.5 var(--sans);letter-spacing:0;color:var(--ink)}
+body[data-site=legis][data-design] article.rssd-article.rssd-article .rssd-byline{font-size:15px;color:var(--ink)}
+body[data-site=legis][data-design] article.rssd-article.rssd-article :is(.article-body h2,h2){margin-top:52px;padding:0;border:0;font:900 28px/1.5 var(--serif)}
+body[data-site=legis][data-design] article.rssd-article.rssd-article .article-body h3{font:900 21px/1.6 var(--serif)}
+body[data-site=legis][data-design] article.rssd-article.rssd-article blockquote{padding:4px 0 4px 26px;border-left:6px solid #e8432e;border-radius:0;background:none;font:700 21px/1.8 var(--serif);color:var(--accent)}
+body[data-site=legis][data-design] article.rssd-article.rssd-article th{background:var(--lx-teal);color:#fff}
+body[data-site=legis][data-design] article.rssd-article.rssd-article .record-facts{padding:24px;background:var(--lx-pink)}
+body[data-site=legis][data-design] article.rssd-article.rssd-article .article-endnotes h2{font:900 20px/1.6 var(--serif)}
+
+@media(prefers-color-scheme:dark){[data-site=legis][data-design] :is(.lx-art img,.feed-cover img){filter:brightness(.82)}[data-site=legis][data-design] .rssd-article-heading::before{filter:brightness(.82)}}
+
+@media(max-width:1100px){[data-site=legis][data-design] .site-header nav{gap:16px;font-size:14px}}
 @media(max-width:900px){
-  [data-site=legis][data-design] .lx-current{grid-template-columns:1fr;gap:28px}
-  [data-site=legis][data-design] .lx-dockets>div{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
-  [data-site=legis][data-design] .lx-docket:nth-child(3){padding-left:0;border-left:0}
+  body[data-site=legis][data-design]{--lx-gutter:24px}
+  body[data-site=legis][data-design] .site-header{min-height:0;padding-block:12px 0}
+  [data-site=legis][data-design] .site-header nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
+  [data-site=legis][data-design] .site-header nav a{flex:none}
+  [data-site=legis][data-design] .site-header nav a:not(.github-mark){padding:12px 0 11px}
+  [data-site=legis][data-design] :is(.lx-lists,.lx-past ol){grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-site=legis][data-design] .hero.compact~.entries{grid-template-columns:repeat(2,minmax(0,1fr))}
+  [data-site=legis][data-design] .lx-hero{grid-template-columns:minmax(0,1fr);gap:18px}
+  [data-site=legis][data-design] .lx-hero .lx-art{margin-bottom:14px}
 }
 @media(max-width:650px){
-  [data-site=legis][data-design] .site-header nav{gap:14px;font-size:14px}
-  [data-site=legis][data-design] .lx-issue{padding:32px 0 24px}
-  [data-site=legis][data-design] .lx-dockets>div{grid-template-columns:1fr}
-  [data-site=legis][data-design] .lx-docket{padding:0 0 20px;border-left:0}
-  [data-site=legis][data-design] .lx-past th{width:92px}
-  [data-site=legis][data-design] .lx-past td{grid-template-columns:1fr}
-  [data-site=legis][data-design] .content-feed h1{font-size:30px}
+  body[data-site=legis][data-design]{--lx-gutter:18px}
+  [data-site=legis][data-design] .hero.compact~.entries{grid-template-columns:minmax(0,1fr)}
+  [data-site=legis][data-design] .lx-hero .lx-art{height:auto;aspect-ratio:4/3}
+  [data-site=legis][data-design] .lx-hero .lx-art img{width:100%}
+  [data-site=legis][data-design] .lx-title h1{font-size:30px}
+  [data-site=legis][data-design] .lx-hero>.lx-text{font-size:17px}
+  [data-site=legis][data-design] .lx-panels,[data-site=legis][data-design] .lx-panel:nth-child(3){grid-template:none;grid-template-columns:minmax(0,1fr)}
+  [data-site=legis][data-design] .lx-panel:nth-child(3)>div{order:0}
+  [data-site=legis][data-design] .lx-panel.lx-panel.lx-panel>div{padding:24px var(--lx-gutter) 32px}
+  [data-site=legis][data-design] .lx-panel .lx-art{aspect-ratio:4/3}
+  [data-site=legis][data-design] .lx-lists{padding-block:40px}
+  [data-site=legis][data-design] .lx-lists{gap:40px 20px}
+  [data-site=legis][data-design] .lx-list h2{font-size:20px}
+  [data-site=legis][data-design] .lx-list h2 a{gap:10px}
+  [data-site=legis][data-design] .lx-list .lx-tile{width:44px;height:44px}
+  [data-site=legis][data-design] .lx-list .lx-icon{width:26px;height:26px}
+  [data-site=legis][data-design] .lx-past ol{grid-template-columns:minmax(0,1fr);gap:16px}
+  [data-site=legis][data-design] :is(.hero.compact,.ref-title){padding:34px 0 24px}
+  [data-site=legis][data-design] .feed-sidebar{gap:16px;padding-bottom:26px}
+  [data-site=legis][data-design] .feed-sidebar form{flex-basis:100%}
+  [data-site=legis][data-design] .feed-filters{flex-flow:row nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none}
+  [data-site=legis][data-design] .feed-filters a{flex:none;padding:8px 0 5px;font-size:15px}
+  [data-site=legis][data-design] [data-feed-layout=waterfall] #feed-entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 16px}
+  [data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry{grid-column:span 1}
+  [data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry h2{margin-top:12px;font-size:17px}
+  [data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry .entry-meta{font-size:12px;gap:8px}
+  [data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(-n+3){grid-column:1/-1}
+  [data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3){display:flex;padding:0 0 20px}
+  [data-site=legis][data-design] [data-feed-layout=waterfall] .feed-entry.feed-entry:nth-child(3)>:not(.feed-cover){margin-inline:16px}
+  body[data-site=legis][data-design] article.rssd-article.rssd-article{font-size:17px}
+  body[data-site=legis][data-design] article.rssd-article.rssd-article>*{margin-inline:var(--lx-gutter)}
+  body[data-site=legis][data-design] article.rssd-article.rssd-article>.rssd-article-heading{margin-bottom:32px;padding-bottom:28px}
+  [data-site=legis][data-design] .rssd-article-heading::before{height:62vw;margin-bottom:26px}
+  body[data-site=legis][data-design] article.rssd-article.rssd-article :is(.article-body h2,h2){font-size:24px;margin-top:40px}
 }
