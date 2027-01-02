@@ -38,11 +38,14 @@ body[data-site=legis][data-design] footer{width:100%;max-width:none;margin-top:0
 
 /* Lead: its picture across the page, the title and excerpt side by side below. */
 [data-site=legis][data-design] .lx-hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0 48px;align-items:center;padding:0 var(--lx-gutter) 48px}
-[data-site=legis][data-design] .lx-hero .lx-art{grid-column:1/-1;margin:-1px calc(-1*var(--lx-gutter)) 40px;height:clamp(340px,38vw,540px);background:var(--lx-ground)}
+[data-site=legis][data-design] .lx-band{position:relative;grid-column:1/-1;margin:-1px calc(-1*var(--lx-gutter)) 40px;background:var(--lx-ground);color:var(--lx-on-ground)}
+[data-site=legis][data-design] .lx-hero .lx-art{height:clamp(340px,38vw,540px)}
+[data-site=legis][data-design] .lx-motto{position:absolute;top:0;bottom:24%;left:var(--lx-gutter);display:flex;flex-direction:column;justify-content:center;gap:14px;pointer-events:none}
+[data-site=legis][data-design] .lx-motto p{margin:0;font:700 17px/1.5 var(--sans);color:inherit}
+[data-site=legis][data-design] .lx-motto .lx-slogan{font:900 clamp(26px,4vw,56px)/1.35 var(--serif)}
 [data-site=legis][data-design] .lx-hero .lx-art img{width:140%;max-width:none}
 [data-site=legis][data-design] .lx-title{min-width:0}
 [data-site=legis][data-design] .lx-title h1{margin:0;max-width:none;font:900 clamp(34px,3.7vw,52px)/1.25 var(--serif);letter-spacing:0}
-[data-site=legis][data-design] .lx-date{margin:16px 0 0;font-size:15px;color:var(--muted)}
 [data-site=legis][data-design] .lx-hero>.lx-text{margin:0;font-size:18px;line-height:1.9}
 
 /* Newest work of the other sections: two colour blocks and a wide band. */
@@ -157,8 +160,15 @@ body[data-site=legis][data-design] article.rssd-article.rssd-article th{backgrou
 body[data-site=legis][data-design] article.rssd-article.rssd-article .record-facts{padding:24px;background:var(--lx-pink)}
 body[data-site=legis][data-design] article.rssd-article.rssd-article .article-endnotes h2{font:900 20px/1.6 var(--serif)}
 
-@media(prefers-color-scheme:dark){[data-site=legis][data-design] :is(.lx-art img,.feed-cover img){filter:brightness(.82)}[data-site=legis][data-design] .rssd-article-heading::before{filter:brightness(.82)}}
+@media(prefers-color-scheme:dark){[data-site=legis][data-design] :is(.lx-art img,.feed-cover img){filter:brightness(.82)}[data-site=legis][data-design] .rssd-article-heading::before{filter:brightness(.82)}[data-site=legis][data-design] .lx-band{filter:brightness(.82)}[data-site=legis][data-design] .lx-band .lx-art img{filter:none}}
 
+/* The gutters are grid tracks here: a percentage margin inside the padded box would fall short of the edges on wide screens. */
+@media(min-width:901px){
+  [data-site=legis][data-design] .lx-hero{grid-template-columns:var(--lx-gutter) minmax(0,1.3fr) minmax(0,1fr) var(--lx-gutter);column-gap:0;padding-inline:0}
+  [data-site=legis][data-design] .lx-band{margin-inline:0}
+  [data-site=legis][data-design] .lx-title{grid-column:2;padding-right:48px}
+  [data-site=legis][data-design] .lx-title+*{grid-column:3}
+}
 @media(max-width:1100px){[data-site=legis][data-design] .site-header nav{gap:16px;font-size:14px}}
 @media(max-width:900px){
   body[data-site=legis][data-design]{--lx-gutter:24px}
@@ -169,12 +179,16 @@ body[data-site=legis][data-design] article.rssd-article.rssd-article .article-en
   [data-site=legis][data-design] :is(.lx-lists,.lx-past ol){grid-template-columns:repeat(2,minmax(0,1fr))}
   [data-site=legis][data-design] .hero.compact~.entries{grid-template-columns:repeat(2,minmax(0,1fr))}
   [data-site=legis][data-design] .lx-hero{grid-template-columns:minmax(0,1fr);gap:18px}
-  [data-site=legis][data-design] .lx-hero .lx-art{margin-bottom:14px}
+  [data-site=legis][data-design] .lx-band{margin-bottom:14px}
 }
 @media(max-width:650px){
   body[data-site=legis][data-design]{--lx-gutter:18px}
   [data-site=legis][data-design] .hero.compact~.entries{grid-template-columns:minmax(0,1fr)}
   [data-site=legis][data-design] .lx-hero .lx-art{height:auto;aspect-ratio:4/3}
+  [data-site=legis][data-design] .lx-band{display:flex;flex-direction:column-reverse}
+  [data-site=legis][data-design] .lx-motto{position:static;gap:6px;padding:26px var(--lx-gutter) 0}
+  [data-site=legis][data-design] .lx-motto p{font-size:15px}
+  [data-site=legis][data-design] .lx-motto .lx-slogan{font-size:31px}
   [data-site=legis][data-design] .lx-hero .lx-art img{width:100%}
   [data-site=legis][data-design] .lx-title h1{font-size:30px}
   [data-site=legis][data-design] .lx-hero>.lx-text{font-size:17px}

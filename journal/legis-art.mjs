@@ -43,8 +43,8 @@ const SCENES={
 const PER_SECTION=9;
 const sectionOf=id=>Object.hasOwn(SCENES,id)?id:'regulations';
 export const legisArtPath=(section,n)=>`/design/legis/${sectionOf(section)}-${n%PER_SECTION}.svg`;
-/** Custom properties for a page that opens with a work's cover: the picture, its ground, and a title band that differs from the ground. */
-export const legisArtStyle=(section,n)=>`--lx-cover:url(${legisArtPath(section,n)});--lx-ground:${COLOURS[n%COLOURS.length].g};--lx-band:var(${COLOURS[n%COLOURS.length].g===P?'--lx-sky':'--lx-pink'})`;
+/** Custom properties for a page that opens with a work's cover: the picture, its ground, the colour of text on that ground, and a title band that differs from it. */
+export const legisArtStyle=(section,n)=>`--lx-cover:url(${legisArtPath(section,n)});--lx-ground:${COLOURS[n%COLOURS.length].g};--lx-on-ground:${COLOURS[n%COLOURS.length].g===D?W:D};--lx-band:var(${COLOURS[n%COLOURS.length].g===P?'--lx-sky':'--lx-pink'})`;
 /** Neighbouring numbers change both the scene and the colouring. */
 export function legisArtSvg(section,n){
   const c=COLOURS[n%3],scene=SCENES[sectionOf(section)][(n+Math.floor(n%PER_SECTION/3))%3];
